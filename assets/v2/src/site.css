@@ -542,6 +542,10 @@ section:has(+ .footer) { padding-bottom: var(--sp-16); }
     font-size: 17px;
     color: var(--text-strong);
     line-height: 1.4;
+    /* the whole card is the tap target, not just the line of text (same look: padding in, margin out) */
+    margin: calc(var(--sp-6) * -1) calc(var(--sp-8) * -1);
+    padding: var(--sp-6) var(--sp-8);
+    border-radius: inherit;
 }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-chev {
@@ -566,7 +570,7 @@ section:has(+ .footer) { padding-bottom: var(--sp-16); }
     text-underline-offset: 2px;
 }
 .faq-group { margin-bottom: var(--sp-10); }
-.faq-group h3 {
+.faq-group h2, .faq-group h3 {
     font-family: var(--font-head);
     font-size: 22px;
     font-weight: 600;
