@@ -49,8 +49,12 @@
         .post-card a { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid #dcebe8; border-radius: 20px; overflow: hidden; color: inherit; transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
         .post-card a:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(13, 35, 64, 0.1); }
         .post-card-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--brand-mint); }
-        .cover-brand { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: radial-gradient(120% 140% at 0% 0%, #1b8b7d 0%, #0d5f57 38%, #0d2340 100%); color: rgba(255, 255, 255, 0.85); font-family: var(--font-head); font-size: 15px; font-weight: 500; letter-spacing: 0.02em; text-align: center; padding: 24px; }
-        .cover-brand img { width: min(58%, 260px); height: auto; filter: brightness(0) invert(1); }
+        /* brand card = the end card from the Jovée Link ads: full-colour logo on the soft mint ground, teal small caps, faint ring */
+        .cover-brand { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: radial-gradient(85% 75% at 50% 45%, #f6fbf9 0%, #e6f5ef 55%, #d6efe6 100%); color: var(--brand-teal); font-family: var(--font-head); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; padding: 24px; }
+        .cover-brand { container-type: size; }
+        .cover-brand::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(86%, 440px); width: min(86cqw, 86cqh); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid rgba(13, 117, 104, 0.16); pointer-events: none; }
+        .cover-brand img, .cover-brand span { position: relative; }
+        .cover-brand img { width: min(68%, 300px); height: auto; }
         .post-card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
         .post-badge { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-teal); background: #e6f4f1; padding: 5px 10px; border-radius: 999px; margin-bottom: 12px; }
         .post-card h2 { font-family: var(--font-head); font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--text-strong); margin: 0 0 10px; }
@@ -77,8 +81,9 @@
         .post-info { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: var(--sp-5); font-size: 14px; color: #5f6b78; }
         .post-cover-wrap { max-width: 900px; margin: 0 auto; padding: 0 var(--gutter, 24px); }
         .post-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 24px; margin-top: calc(-1 * var(--sp-2)); box-shadow: 0 18px 40px rgba(13, 35, 64, 0.1); }
-        .post-cover.cover-brand { display: flex; font-size: 17px; }
-        .post-cover.cover-brand img { width: min(40%, 300px); }
+        .post-cover.cover-brand { display: flex; font-size: 14px; gap: 20px; }
+        .post-cover.cover-brand img { width: min(46%, 360px); }
+        @media (max-width: 640px) { .post-cover.cover-brand { font-size: 11px; gap: 12px; } .post-cover.cover-brand img { width: 62%; } }
         .post-body { max-width: 720px; margin: 0 auto; padding: var(--sp-10) var(--gutter, 24px) var(--sp-4); font-size: 18px; line-height: 1.75; color: var(--text-body); box-sizing: content-box; }
         .post-body h2 { font-family: var(--font-head); font-size: clamp(24px, 2.6vw, 30px); line-height: 1.25; font-weight: 600; color: var(--text-strong); margin: 44px 0 14px; letter-spacing: -0.01em; }
         .post-body h3 { font-family: var(--font-head); font-size: 20px; line-height: 1.35; font-weight: 600; color: var(--text-strong); margin: 30px 0 8px; }
@@ -237,7 +242,7 @@
 
     <!-- POST -->
     <article>
-        <div class="post-cover-wrap"><div class="post-cover cover-brand" aria-hidden="true"><img src="/assets/logo-white.png" alt="" width="600" height="158" decoding="async"><span>Charlotte&rsquo;s nail community</span></div></div>
+        <div class="post-cover-wrap"><div class="post-cover cover-brand" aria-hidden="true"><img src="/assets/logo-dark.png" alt="" width="600" height="158" decoding="async"><span>Charlotte&rsquo;s nail community</span></div></div>
         <div class="post-body">
                 <p>Ask anyone with great nails how they found their tech and you'll hear a story. A friend's recommendation. A post that stopped their scroll. A salon their family has trusted for years. Nails have always run on community, and that's the truth Jovée is built on. Jovée is a nail community platform born in Charlotte, made for the three groups who share every set: clients, nail artists and salon owners. Booking lives inside it. Payment lives inside it. Even a virtual try on lives inside it. But community comes first, because that's how nails actually work.</p>
                 <h2>Not a directory, and not just a booking app</h2>
