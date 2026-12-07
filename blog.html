@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ERKQ239G6V"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      if (/(^|\.)joveelink\.com$/.test(location.hostname)) {
+        gtag('config', 'G-ERKQ239G6V', { linker: { domains: ['joveelink.com', 'joveear.ai'] } });
+        gtag('config', 'AW-18434585912');
+      }
+    </script>
+    <title>Nail Ideas, Trends &amp; Guides | Jovée Link</title>
+    <meta name="description" content="Stories and guides from the Jovée nail community in Charlotte: virtual try on, same day appointments, and how the platform works for clients, artists and salons.">
+    <link rel="canonical" href="https://www.joveelink.com/blog">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Jovée Link">
+    <meta property="og:url" content="https://www.joveelink.com/blog">
+    <meta property="og:title" content="Nail Ideas, Trends &amp; Guides | Jovée Link">
+    <meta property="og:description" content="Stories and guides from the Jovée nail community in Charlotte: virtual try on, same day appointments, and how the platform works for clients, artists and salons.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Nail Ideas, Trends &amp; Guides | Jovée Link">
+    <meta name="twitter:description" content="Stories and guides from the Jovée nail community in Charlotte: virtual try on, same day appointments, and how the platform works for clients, artists and salons.">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+    <meta name="theme-color" content="#0d7568">
+    <link rel="preload" href="/assets/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/v2/site.css?v=20261122">
+    <style>
+        /* ---------- Blog ---------- */
+        .blog-hero { padding: var(--sp-16) 0 var(--sp-10); background: linear-gradient(180deg, #fcfefd 0%, var(--brand-mint) 100%); }
+        .blog-hero .h1 { font-size: clamp(36px, 4.6vw, 56px); margin: var(--sp-3) 0 var(--sp-4); }
+        .blog-hero .lede { max-width: 60ch; margin: 0; }
+        .blog-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--sp-8); }
+        .blog-filter button { font: 500 14px/1 var(--font-body); padding: 11px 16px; min-height: 40px; border-radius: 999px; border: 1px solid #cfe6e1; background: #fff; color: var(--text-strong); cursor: pointer; transition: background 0.2s var(--ease), color 0.2s var(--ease); }
+        .blog-filter button:hover { border-color: var(--brand-teal); }
+        .blog-filter button[aria-pressed="true"] { background: var(--brand-navy, #0d2340); border-color: var(--brand-navy, #0d2340); color: #fff; }
+        .blog-filter button:focus-visible, .post-card a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 2px; }
+        .blog-list { padding: var(--sp-12) 0 var(--sp-20); }
+        .blog-count { margin: 0 0 var(--sp-6); font-size: 14px; color: var(--text-body); }
+        .blog-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        .post-card[hidden] { display: none; }
+        .post-card a { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid #dcebe8; border-radius: 20px; overflow: hidden; color: inherit; transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+        .post-card a:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(13, 35, 64, 0.1); }
+        .post-card-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--brand-mint); }
+        .cover-brand { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: radial-gradient(120% 140% at 0% 0%, #1b8b7d 0%, #0d5f57 38%, #0d2340 100%); color: rgba(255, 255, 255, 0.85); font-family: var(--font-head); font-size: 15px; font-weight: 500; letter-spacing: 0.02em; text-align: center; padding: 24px; }
+        .cover-brand img { width: min(58%, 260px); height: auto; filter: brightness(0) invert(1); }
+        .post-card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+        .post-badge { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-teal); background: #e6f4f1; padding: 5px 10px; border-radius: 999px; margin-bottom: 12px; }
+        .post-card h2 { font-family: var(--font-head); font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--text-strong); margin: 0 0 10px; }
+        .post-card p { margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: var(--text-body); }
+        .post-meta { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; color: #6b737c; }
+        .post-read { margin-left: auto; font-weight: 600; color: var(--brand-teal); }
+        .post-card--feature { grid-column: span 2; }
+        .post-card--feature a { flex-direction: row; }
+        .post-card--feature .post-card-img { width: 46%; aspect-ratio: auto; min-height: 100%; }
+        .post-card--feature .post-card-body { padding: 30px 32px; justify-content: center; }
+        .post-card--feature h2 { font-size: clamp(22px, 2.2vw, 28px); }
+        .blog-empty { padding: 40px 0; text-align: center; color: var(--text-body); }
+
+        .post-hero { padding: var(--sp-12) 0 var(--sp-8); background: linear-gradient(180deg, #fcfefd 0%, var(--brand-mint) 100%); }
+        .post-hero .container { max-width: 900px; }
+        .crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: #5f6b78; margin-bottom: var(--sp-5); }
+        .crumbs a { color: var(--brand-teal); font-weight: 600; }
+        .crumbs span[aria-hidden] { color: #a3abb4; }
+        .post-hero h1 { font-family: var(--font-head); font-size: clamp(32px, 4.2vw, 50px); line-height: 1.12; letter-spacing: -0.02em; color: var(--text-strong); margin: 0; }
+        .post-info { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: var(--sp-5); font-size: 14px; color: #5f6b78; }
+        .post-cover-wrap { max-width: 900px; margin: 0 auto; padding: 0 var(--gutter, 24px); }
+        .post-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 24px; margin-top: calc(-1 * var(--sp-2)); box-shadow: 0 18px 40px rgba(13, 35, 64, 0.1); }
+        .post-cover.cover-brand { display: flex; font-size: 17px; }
+        .post-cover.cover-brand img { width: min(40%, 300px); }
+        .post-body { max-width: 720px; margin: 0 auto; padding: var(--sp-10) var(--gutter, 24px) var(--sp-4); font-size: 18px; line-height: 1.75; color: var(--text-body); box-sizing: content-box; }
+        .post-body h2 { font-family: var(--font-head); font-size: clamp(24px, 2.6vw, 30px); line-height: 1.25; font-weight: 600; color: var(--text-strong); margin: 44px 0 14px; letter-spacing: -0.01em; }
+        .post-body h3 { font-family: var(--font-head); font-size: 20px; line-height: 1.35; font-weight: 600; color: var(--text-strong); margin: 30px 0 8px; }
+        .post-body p { margin: 0 0 18px; }
+        .post-body ul { margin: 0 0 24px; padding-left: 22px; }
+        .post-body li { margin-bottom: 10px; padding-left: 4px; }
+        .post-body li::marker { color: var(--brand-teal); }
+        .post-source { max-width: 720px; margin: 0 auto; padding: 0 var(--gutter, 24px); font-size: 14px; color: #6b737c; box-sizing: content-box; }
+        .post-source a { color: var(--brand-teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .post-cta { max-width: 720px; margin: var(--sp-10) auto 0; padding: 0 var(--gutter, 24px); box-sizing: content-box; }
+        .post-cta-box { background: linear-gradient(160deg, var(--brand-navy, #0d2340) 0%, var(--navy-900, #0a1b33) 60%, #0d4f49 100%); color: #fff; border-radius: 24px; padding: 32px; }
+        .post-cta-box h2 { font-family: var(--font-head); font-size: 26px; line-height: 1.25; font-weight: 600; color: #fff; margin: 0 0 10px; }
+        .post-cta-box p { margin: 0 0 22px; color: rgba(255, 255, 255, 0.8); font-size: 16px; line-height: 1.6; }
+        .post-cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .post-cta-row .ctas { display: contents; }
+        .post-cta-box .btn-store { background: var(--white); color: var(--navy-900); }
+        .post-cta-box .btn-store-text strong { color: var(--navy-900); }
+        .post-cta-try { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #fff; color: var(--text-strong); font-weight: 600; font-size: 15px; }
+        .post-cta-try svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .post-more { margin-top: var(--sp-16); padding: var(--sp-16) 0 var(--sp-20); background: var(--brand-mint); }
+        .post-more-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: var(--sp-8); }
+        .post-more-head h2 { font-family: var(--font-head); font-size: clamp(26px, 3vw, 34px); font-weight: 600; color: var(--text-strong); margin: 0; }
+        .post-more-head a { color: var(--brand-teal); font-weight: 600; white-space: nowrap; }
+        @media (max-width: 1000px) {
+            .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 640px) {
+            .blog-hero { padding: var(--sp-10) 0 var(--sp-8); }
+            .blog-filter { flex-wrap: nowrap; overflow-x: auto; margin: var(--sp-6) calc(-1 * var(--gutter, 24px)) 0; padding: 0 var(--gutter, 24px) 4px; scrollbar-width: none; }
+            .blog-filter::-webkit-scrollbar { display: none; }
+            .blog-filter button { flex: none; }
+            .blog-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+            .post-card--feature { grid-column: auto; }
+            .post-card--feature a { flex-direction: column; }
+            .post-card--feature .post-card-img { width: 100%; aspect-ratio: 16 / 10; min-height: 0; }
+            .post-card--feature .post-card-body { padding: 20px 22px 22px; }
+            .post-hero { padding: var(--sp-8) 0 var(--sp-6); }
+            .post-cover { aspect-ratio: 4 / 3; border-radius: 18px; }
+            .post-body { font-size: 17px; padding-top: var(--sp-8); }
+            .post-cta-box { padding: 26px 22px; }
+            .post-more { margin-top: var(--sp-12); padding: var(--sp-12) 0 var(--sp-16); }
+        }
+    </style>
+    <style>@media (max-width: 640px) and (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Blog",
+      "@id": "https://www.joveelink.com/blog#blog",
+      "url": "https://www.joveelink.com/blog",
+      "name": "The Jovée blog",
+      "description": "Stories and guides from the Jovée nail community in Charlotte: virtual try on, same day appointments, and how the platform works for clients, artists and salons.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://www.joveelink.com/#website"
+      },
+      "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Welcome to Jovée: The Nail Community Platform, Not Just Another Booking App",
+          "url": "https://www.joveear.ai/blog/what-is-jovee"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "What Is Jovée Link? The Nail Community Connecting Clients and Nail Artists",
+          "url": "https://www.joveear.ai/blog/what-is-jovee-link"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Try Before You Book: How Virtual Nail Try On Saves You From a Set You'll Regret",
+          "url": "https://www.joveear.ai/blog/virtual-nail-try-on"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Last Minute Nail Appointment in Charlotte: How to Get Your Nails Done Today",
+          "url": "https://www.joveear.ai/blog/last-minute-nail-appointment-charlotte"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Fall 2026 Nail Trends in Charlotte",
+          "url": "https://www.joveear.ai/blog/fall-2026-nail-trends-charlotte",
+          "datePublished": "2026-08-17"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Gel X Nails: What They Are and Whether They Suit You",
+          "url": "https://www.joveear.ai/blog/gel-x-nails-what-they-are-and-whether-they-suit-you",
+          "datePublished": "2026-08-18"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Best Nail Shapes for Your Hands: Try Each One in AR",
+          "url": "https://www.joveear.ai/blog/best-nail-shapes-for-your-hands-ar",
+          "datePublished": "2026-08-20"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Cat Eye Nails Explained: The Magnetic Finish Everyone Wants",
+          "url": "https://www.joveear.ai/blog/cat-eye-nails-explained-charlotte",
+          "datePublished": "2026-08-24"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Chrome Nails Explained: Finishes, Wear and Finding the Right Shade",
+          "url": "https://www.joveear.ai/blog/chrome-nails-explained-charlotte",
+          "datePublished": "2026-08-26"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Russian Manicure: What It Is and What to Ask Before You Book",
+          "url": "https://www.joveear.ai/blog/russian-manicure-explained-charlotte",
+          "datePublished": "2026-08-31"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "How to Make Your Gel Manicure Last Longer",
+          "url": "https://www.joveear.ai/blog/make-gel-manicure-last-longer",
+          "datePublished": "2026-09-02"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Micro French: The Quiet Nail Trend Taking Over Charlotte",
+          "url": "https://www.joveear.ai/blog/micro-french-nails-charlotte",
+          "datePublished": "2026-09-03"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Baby Boomer Nails: The Soft Ombre That Never Dates",
+          "url": "https://www.joveear.ai/blog/baby-boomer-nails-charlotte",
+          "datePublished": "2026-09-04"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Where to Get Your Nails Done in Charlotte: A Neighbourhood Guide",
+          "url": "https://www.joveear.ai/blog/where-to-get-nails-done-charlotte",
+          "datePublished": "2026-09-07"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "How to Prep Your Nails Before a Big Event",
+          "url": "https://www.joveear.ai/blog/prep-nails-before-big-event",
+          "datePublished": "2026-09-08"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "For Salon Owners: Turning Your Jovee Portfolio Into Bookings",
+          "url": "https://www.joveear.ai/blog/salon-owners-jovee-portfolio-bookings",
+          "datePublished": "2026-09-09"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Nail Care 101: Keeping Natural Nails Healthy Between Sets",
+          "url": "https://www.joveear.ai/blog/nail-care-natural-nails-between-sets",
+          "datePublished": "2026-09-10"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Jovée Link",
+          "item": "https://www.joveelink.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.joveelink.com/blog"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+
+    <!-- NAV -->
+    <header class="nav">
+        <div class="container nav-inner">
+            <a href="/" class="nav-logo" aria-label="Jovée Link home">
+                <img src="/assets/logo-dark.png" alt="Jovée Link" width="600" height="158">
+            </a>
+            <nav class="nav-links" aria-label="Primary">
+                <a href="/#community">Community</a>
+                <a href="/for-clients">For clients</a>
+                <a href="/for-artists">For professionals</a>
+                <a href="/for-salons">For salons</a>
+                <a href="/try-on" data-tt-track="nav_ar_tryon">AR Try On</a>
+                <a href="/blog" data-tt-track="nav_blog" aria-current="page">Blog</a>
+            </nav>
+            <div class="nav-cta">
+                <a href="/#belong" class="btn btn-primary btn-sm" data-tt-track="nav_join">
+                    Join the community
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="/#belong" class="nav-app" data-store-link data-tt-track="nav_get_app">Get the app</a>
+                <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+        <a href="/#community"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="mm-txt"><strong>Community</strong><small>Discussions, inspiration and your people</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="/for-clients"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><span class="mm-txt"><strong>For clients</strong><small>Find a nail artist and book</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="/for-artists"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg></span><span class="mm-txt"><strong>For professionals</strong><small>Your portfolio, clients and bookings</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="/for-salons"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg></span><span class="mm-txt"><strong>For salons</strong><small>Run your salon in one free app</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="/try-on" data-tt-track="nav_ar_tryon"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span><span class="mm-txt"><strong>AR Try On</strong><small>See a look on your own hands</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="/blog" data-tt-track="nav_blog" aria-current="page"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><span class="mm-txt"><strong>Blog</strong><small>Nail ideas, trends and guides</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <div class="mm-foot">
+            <p>Join the community. Free on iPhone and Android.</p>
+            <div class="mm-stores">
+                <a href="https://apps.apple.com/us/app/jovee-link/id6755535426" target="_blank" rel="noopener noreferrer" class="btn-store" data-tt-track="menu_appstore" aria-label="Download on the App Store">
+                    <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                    <span class="btn-store-text"><small>Download on the</small> <strong>App Store</strong></span>
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.joveelink.app" target="_blank" rel="noopener noreferrer" class="btn-store" data-tt-track="menu_playstore" aria-label="Get it on Google Play">
+                    <svg viewBox="0 0 24 24"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199 2.302 2.302a1 1 0 0 1 0 1.38l-2.302 2.302L15.395 12l2.303-2.492zM5.864 2.658l10.937 6.333-2.302 2.302L5.864 2.658z"/></svg>
+                    <span class="btn-store-text"><small>Get it on</small> <strong>Google Play</strong></span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="blog-hero">
+        <div class="container">
+            <span class="eyebrow">From the Jov&eacute;e community</span>
+            <h1 class="h1">The Jov&eacute;e blog</h1>
+            <p class="lede">How the community works, how the AR try-on saves you from a regret set, and how to get your nails done in Charlotte today.</p>
+            <div class="blog-filter" role="group" aria-label="Filter posts by topic">
+                <button type="button" data-group="all" aria-pressed="true">All posts</button>
+                <button type="button" data-group="Getting started" aria-pressed="false">Getting started</button>
+                <button type="button" data-group="Nail guides" aria-pressed="false">Nail guides</button>
+                <button type="button" data-group="Trends" aria-pressed="false">Trends</button>
+                <button type="button" data-group="Nail care" aria-pressed="false">Nail care</button>
+                <button type="button" data-group="Charlotte" aria-pressed="false">Charlotte</button>
+                <button type="button" data-group="For salons" aria-pressed="false">For salons</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- POSTS -->
+    <section class="blog-list">
+        <div class="container">
+            <p class="blog-count" aria-live="polite">17 posts</p>
+            <ul class="blog-grid">
+                <li class="post-card post-card--feature" data-group="Getting started">
+                    <a href="/blog/what-is-jovee">
+                        <div class="post-card-img cover-brand" aria-hidden="true"><img src="/assets/logo-white.png" alt="" width="600" height="158" decoding="async"><span>Charlotte&rsquo;s nail community</span></div>
+                        <div class="post-card-body">
+                            <span class="post-badge">Start here</span>
+                            <h2>Welcome to Jovée: The Nail Community Platform, Not Just Another Booking App</h2>
+                            <p>Ask anyone with great nails how they found their tech and you'll hear a story. A friend's recommendation. A post that stopped their scroll. A salon their family has trusted for...</p>
+                            <div class="post-meta"><span>7 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+                <li class="post-card" data-group="Getting started">
+                    <a href="/blog/what-is-jovee-link">
+                        <img class="post-card-img" src="/assets/v2/img/nails-3d-floral.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">The app</span>
+                            <h2>What Is Jovée Link? The Nail Community Connecting Clients and Nail Artists</h2>
+                            <p>Finding a good nail tech still mostly works the way it did twenty years ago. You ask a friend, you gamble on reviews written by strangers, or you scroll a directory of salon names...</p>
+                            <div class="post-meta"><span>6 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+                <li class="post-card" data-group="Getting started">
+                    <a href="/blog/virtual-nail-try-on">
+                        <img class="post-card-img" src="/assets/v2/img/hand-pink-french-560.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">AR try on</span>
+                            <h2>Try Before You Book: How Virtual Nail Try On Saves You From a Set You'll Regret</h2>
+                            <p>Every nail tech knows the moment. A client sits down, holds up a screenshot, and says "this, exactly this." Ninety minutes later the set is a perfect copy of the photo, and the...</p>
+                            <div class="post-meta"><span>6 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+                <li class="post-card" data-group="Charlotte">
+                    <a href="/blog/last-minute-nail-appointment-charlotte">
+                        <img class="post-card-img" src="/assets/v2/img/nails-cherry-chrome.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">Charlotte guide</span>
+                            <h2>Last Minute Nail Appointment in Charlotte: How to Get Your Nails Done Today</h2>
+                            <p>It's 2 pm. Dinner is at 7. And your gel set picked today of all days to chip. If you're searching for a last minute nail appointment in Charlotte right now, take a breath. Same...</p>
+                            <div class="post-meta"><span>7 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+                <li class="post-card" data-group="Trends">
+                    <a href="/blog/fall-2026-nail-trends-charlotte">
+                        <img class="post-card-img" src="/assets/v2/img/nails-tortoiseshell.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">Trends</span>
+                            <h2>Fall 2026 Nail Trends in Charlotte</h2>
+                            <p>Charlotte has that short, sharp gap between the last hot week of August and the first proper crunchy leaves of October, and it is right in that window that your nails start to feel out of...</p>
+                            <div class="post-meta"><time datetime="2026-08-17">August 17, 2026</time><span>5 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+                <li class="post-card" data-group="Nail guides">
+                    <a href="/blog/gel-x-nails-what-they-are-and-whether-they-suit-you">
+                        <img class="post-card-img" src="/assets/v2/img/nails-aura.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">Nail guide</span>
+                            <h2>Gel X Nails: What They Are and Whether They Suit You</h2>
+                            <p>If you have scrolled through nail content this year, you have probably seen the words Gel X pop up more than once. It is one of those techniques that quietly went from niche to...</p>
+                            <div class="post-meta"><time datetime="2026-08-18">August 18, 2026</time><span>5 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+                <li class="post-card" data-group="Nail guides">
+                    <a href="/blog/best-nail-shapes-for-your-hands-ar">
+                        <img class="post-card-img" src="/assets/v2/img/hand-mixed-art-560.webp" alt="" width="560" height="744" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">Shape guide</span>
+                            <h2>Best Nail Shapes for Your Hands: Try Each One in AR</h2>
+                            <p>Choosing a nail shape sounds like a small decision until you sit down in the chair and realise you have to commit. Almond, square, coffin, stiletto, oval. Photos on Pinterest look...</p>
+                            <div class="post-meta"><time datetime="2026-08-20">August 20, 2026</time><span>5 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+                <li class="post-card" data-group="Nail guides">
+                    <a href="/blog/cat-eye-nails-explained-charlotte">
+                        <img class="post-card-img" src="/assets/v2/img/nails-cat-eye.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">Nail guide</span>
+                            <h2>Cat Eye Nails Explained: The Magnetic Finish Everyone Wants</h2>
+                            <p>If you have scrolled the Jovée feed lately, you have seen it: a nail that seems to hold a single strip of light inside it, shifting as the hand moves. That is cat eye, and it has...</p>
+                            <div class="post-meta"><time datetime="2026-08-24">August 24, 2026</time><span>4 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+                <li class="post-card" data-group="Nail guides">
+                    <a href="/blog/chrome-nails-explained-charlotte">
+                        <img class="post-card-img" src="/assets/v2/img/nails-chrome-french.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">Nail guide</span>
+                            <h2>Chrome Nails Explained: Finishes, Wear and Finding the Right Shade</h2>
+                            <p>Chrome has been one of the loudest looks in the Charlotte feed all year. Scroll Jovée on any given day and you will see mirror tips catching the light next to cat eye, micro...</p>
+                            <div class="post-meta"><time datetime="2026-08-26">August 26, 2026</time><span>5 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+                <li class="post-card" data-group="Nail guides">
+                    <a href="/blog/russian-manicure-explained-charlotte">
+                        <img class="post-card-img" src="/assets/v2/img/hand-pearl-crop-560.webp" alt="" width="560" height="750" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">Nail guide</span>
+                            <h2>Russian Manicure: What It Is and What to Ask Before You Book</h2>
+                            <p>You have probably seen the before and after clips: a cuticle area cleaned up so completely that the polish looks like it was printed on. That is the Russian manicure, and it...</p>
+                            <div class="post-meta"><time datetime="2026-08-31">August 31, 2026</time><span>4 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+                <li class="post-card" data-group="Nail care">
+                    <a href="/blog/make-gel-manicure-last-longer">
+                        <img class="post-card-img" src="/assets/v2/img/nails-builder-gel.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">Nail care</span>
+                            <h2>How to Make Your Gel Manicure Last Longer</h2>
+                            <p>You pay for a gel set partly because it is supposed to last. So when it starts lifting at the edges after five days, it stings a little. The good news is that most early chipping...</p>
+                            <div class="post-meta"><time datetime="2026-09-02">September 2, 2026</time><span>4 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+                <li class="post-card" data-group="Trends">
+                    <a href="/blog/micro-french-nails-charlotte">
+                        <img class="post-card-img" src="/assets/v2/img/nails-micro-french.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">Trends</span>
+                            <h2>Micro French: The Quiet Nail Trend Taking Over Charlotte</h2>
+                            <p>Not every trend arrives loud. Micro french has crept up the Jovée feed all year without a single bit of chrome or glitter, just a hairline of white or nude at the tip that...</p>
+                            <div class="post-meta"><time datetime="2026-09-03">September 3, 2026</time><span>4 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+                <li class="post-card" data-group="Nail guides">
+                    <a href="/blog/baby-boomer-nails-charlotte">
+                        <img class="post-card-img" src="/assets/v2/img/nails-baby-boomer.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">Nail guide</span>
+                            <h2>Baby Boomer Nails: The Soft Ombre That Never Dates</h2>
+                            <p>Some looks trend and fade. The baby boomer is not one of them. That soft blend from a milky pink at the base to a clean white at the tip has been quietly booked out in Charlotte...</p>
+                            <div class="post-meta"><time datetime="2026-09-04">September 4, 2026</time><span>4 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+                <li class="post-card" data-group="Charlotte">
+                    <a href="/blog/where-to-get-nails-done-charlotte">
+                        <img class="post-card-img" src="/assets/v2/img/salon-together-800.webp" alt="" width="800" height="584" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">Charlotte guide</span>
+                            <h2>Where to Get Your Nails Done in Charlotte: A Neighbourhood Guide</h2>
+                            <p>Charlotte is a big, spread out city, and the honest truth is that the best nail artist for you is often not the closest salon to your door. It is the one whose style matches what...</p>
+                            <div class="post-meta"><time datetime="2026-09-07">September 7, 2026</time><span>3 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+                <li class="post-card" data-group="Nail care">
+                    <a href="/blog/prep-nails-before-big-event">
+                        <img class="post-card-img" src="/assets/v2/img/nails-pearl-chrome.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">Event prep</span>
+                            <h2>How to Prep Your Nails Before a Big Event</h2>
+                            <p>A wedding, a graduation, a milestone birthday, a first date that matters. When there is a date circled on the calendar, your nails are one of the small things that end up in...</p>
+                            <div class="post-meta"><time datetime="2026-09-08">September 8, 2026</time><span>4 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+                <li class="post-card" data-group="For salons">
+                    <a href="/blog/salon-owners-jovee-portfolio-bookings">
+                        <img class="post-card-img" src="/assets/v2/img/salon-service-800.webp" alt="" width="800" height="602" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">For salons</span>
+                            <h2>For Salon Owners: Turning Your Jovee Portfolio Into Bookings</h2>
+                            <p>If you run a chair or a salon in Charlotte, you already know the work speaks for itself once someone is sitting in front of you. The harder part is the step before that, getting...</p>
+                            <div class="post-meta"><time datetime="2026-09-09">September 9, 2026</time><span>3 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+                <li class="post-card" data-group="Nail care">
+                    <a href="/blog/nail-care-natural-nails-between-sets">
+                        <img class="post-card-img" src="/assets/v2/img/hand-nude-560.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">Nail care</span>
+                            <h2>Nail Care 101: Keeping Natural Nails Healthy Between Sets</h2>
+                            <p>Beautiful sets start with healthy nails underneath. Whether you wear gel, BIAB or extensions, the natural nail is the foundation everything else sits on, and how you treat it...</p>
+                            <div class="post-meta"><time datetime="2026-09-10">September 10, 2026</time><span>4 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="/assets/logo-dark.png" alt="Jovée Link" width="600" height="158">
+                    <p class="footer-tag">A home for everyone in the nail industry. Clients, artists and salon owners, all in one place. Based in Charlotte, NC.</p>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-h">Community</h3>
+                    <ul>
+                        <li><a href="/#community">Discussions</a></li>
+                        <li><a href="/#community">Nail inspiration</a></li>
+                        <li><a href="/try-on">AR nail try-on</a></li>
+                        <li><a href="/blog">Nail ideas &amp; guides</a></li>
+                        <li><a href="/for-clients">Find a nail artist in Charlotte</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-h">For professionals</h3>
+                    <ul>
+                        <li><a href="/for-artists">Your profile &amp; portfolio</a></li>
+                        <li><a href="/for-artists">Appointments</a></li>
+                        <li><a href="/for-artists">Professional community</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-h">Join JOVÉELINK</h3>
+                    <ul>
+                        <li><a href="/for-clients">For clients</a></li>
+                        <li><a href="/for-artists">For nail artists</a></li>
+                        <li><a href="/for-salons">For salons</a></li>
+                        <li><a href="https://www.joveear.ai/" target="_blank" rel="noopener noreferrer">Jov&eacute;e AR</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 JOVÉELINK. All rights reserved.</span>
+                <div class="footer-bottom-right">
+                    <div class="footer-legal">
+                        <a href="/privacy">Privacy policy</a>
+                        <a href="/terms">Terms of use</a>
+                        <a href="/support">Support</a>
+                    </div>
+                    <div class="footer-social" aria-label="Follow Jovée on social media">
+                        <a href="https://www.instagram.com/joveear/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-tt-track="footer_instagram">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2M12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.1 1.4C1.3 2.6.9 3.3.6 4.1.3 4.9.1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.2.6 3 .3.8.7 1.5 1.4 2.1.6.7 1.3 1.1 2.1 1.4.8.3 1.7.5 3 .6 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.7 2.1-1.4.7-.6 1.1-1.3 1.4-2.1.3-.8.5-1.7.6-3 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.2-.6-3-.3-.8-.7-1.5-1.4-2.1-.6-.7-1.3-1.1-2.1-1.4-.8-.3-1.7-.5-3-.6C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
+                        </a>
+                        <a href="https://www.tiktok.com/@jovee.ar" target="_blank" rel="noopener noreferrer" aria-label="TikTok" data-tt-track="footer_tiktok">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.7c.3 0 .5 0 .8.1V9.6a5.8 5.8 0 1 0 5 5.8V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg>
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=61593995901920" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-tt-track="footer_facebook">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.3h2.8V22h3.4z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/v2/site.js?v=20261122"></script>
+    <script>
+    // Blog: filter the posts by topic
+    (function () {
+        var bar = document.querySelector('.blog-filter');
+        if (!bar) return;
+        var cards = [].slice.call(document.querySelectorAll('.post-card'));
+        var count = document.querySelector('.blog-count');
+        bar.addEventListener('click', function (e) {
+            var b = e.target.closest('button');
+            if (!b) return;
+            var g = b.getAttribute('data-group');
+            [].forEach.call(bar.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+            var n = 0;
+            cards.forEach(function (c) { var on = g === 'all' || c.getAttribute('data-group') === g; c.hidden = !on; if (on) n++; });
+            if (count) count.textContent = n + (n === 1 ? ' post' : ' posts');
+        });
+    })();
+    </script>
+    <script src="/assets/v2/nav.js?v=20261122" defer></script>
+
+    <!-- TikTok Pixel -->
+    <script>
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+    var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+    ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+
+      if (/(^|\.)joveelink\.com$/.test(location.hostname)) {
+        ttq.load('DA0FUTJC77UDKVSV2FQG');
+        ttq.page();
+      }
+    }(window, document, 'ttq');
+    </script>
+  <script src="/assets/v2/track.js?v=20261127" defer></script>
+</body>
+</html>

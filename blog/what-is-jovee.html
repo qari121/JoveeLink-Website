@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ERKQ239G6V"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      if (/(^|\.)joveelink\.com$/.test(location.hostname)) {
+        gtag('config', 'G-ERKQ239G6V', { linker: { domains: ['joveelink.com', 'joveear.ai'] } });
+        gtag('config', 'AW-18434585912');
+      }
+    </script>
+    <title>Jovée: The Nail Community Platform Built in Charlotte | Jovée Link</title>
+    <meta name="description" content="Jovée is a nail community platform built in Charlotte: a feed of real nail work, AR try on, booking, chat and Klarna pay later, for clients, artists and salons.">
+    <link rel="canonical" href="https://www.joveear.ai/blog/what-is-jovee">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Jovée Link">
+    <meta property="og:url" content="https://www.joveear.ai/blog/what-is-jovee">
+    <meta property="og:title" content="Jovée: The Nail Community Platform Built in Charlotte | Jovée Link">
+    <meta property="og:description" content="Jovée is a nail community platform built in Charlotte: a feed of real nail work, AR try on, booking, chat and Klarna pay later, for clients, artists and salons.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Jovée: The Nail Community Platform Built in Charlotte | Jovée Link">
+    <meta name="twitter:description" content="Jovée is a nail community platform built in Charlotte: a feed of real nail work, AR try on, booking, chat and Klarna pay later, for clients, artists and salons.">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+    <meta name="theme-color" content="#0d7568">
+    <link rel="preload" href="/assets/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/v2/site.css?v=20261122">
+    <style>
+        /* ---------- Blog ---------- */
+        .blog-hero { padding: var(--sp-16) 0 var(--sp-10); background: linear-gradient(180deg, #fcfefd 0%, var(--brand-mint) 100%); }
+        .blog-hero .h1 { font-size: clamp(36px, 4.6vw, 56px); margin: var(--sp-3) 0 var(--sp-4); }
+        .blog-hero .lede { max-width: 60ch; margin: 0; }
+        .blog-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--sp-8); }
+        .blog-filter button { font: 500 14px/1 var(--font-body); padding: 11px 16px; min-height: 40px; border-radius: 999px; border: 1px solid #cfe6e1; background: #fff; color: var(--text-strong); cursor: pointer; transition: background 0.2s var(--ease), color 0.2s var(--ease); }
+        .blog-filter button:hover { border-color: var(--brand-teal); }
+        .blog-filter button[aria-pressed="true"] { background: var(--brand-navy, #0d2340); border-color: var(--brand-navy, #0d2340); color: #fff; }
+        .blog-filter button:focus-visible, .post-card a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 2px; }
+        .blog-list { padding: var(--sp-12) 0 var(--sp-20); }
+        .blog-count { margin: 0 0 var(--sp-6); font-size: 14px; color: var(--text-body); }
+        .blog-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        .post-card[hidden] { display: none; }
+        .post-card a { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid #dcebe8; border-radius: 20px; overflow: hidden; color: inherit; transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+        .post-card a:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(13, 35, 64, 0.1); }
+        .post-card-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--brand-mint); }
+        .cover-brand { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: radial-gradient(120% 140% at 0% 0%, #1b8b7d 0%, #0d5f57 38%, #0d2340 100%); color: rgba(255, 255, 255, 0.85); font-family: var(--font-head); font-size: 15px; font-weight: 500; letter-spacing: 0.02em; text-align: center; padding: 24px; }
+        .cover-brand img { width: min(58%, 260px); height: auto; filter: brightness(0) invert(1); }
+        .post-card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+        .post-badge { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-teal); background: #e6f4f1; padding: 5px 10px; border-radius: 999px; margin-bottom: 12px; }
+        .post-card h2 { font-family: var(--font-head); font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--text-strong); margin: 0 0 10px; }
+        .post-card p { margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: var(--text-body); }
+        .post-meta { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; color: #6b737c; }
+        .post-read { margin-left: auto; font-weight: 600; color: var(--brand-teal); }
+        .post-card--feature { grid-column: span 2; }
+        .post-card--feature a { flex-direction: row; }
+        .post-card--feature .post-card-img { width: 46%; aspect-ratio: auto; min-height: 100%; }
+        .post-card--feature .post-card-body { padding: 30px 32px; justify-content: center; }
+        .post-card--feature h2 { font-size: clamp(22px, 2.2vw, 28px); }
+        .blog-empty { padding: 40px 0; text-align: center; color: var(--text-body); }
+
+        .post-hero { padding: var(--sp-12) 0 var(--sp-8); background: linear-gradient(180deg, #fcfefd 0%, var(--brand-mint) 100%); }
+        .post-hero .container { max-width: 900px; }
+        .crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: #5f6b78; margin-bottom: var(--sp-5); }
+        .crumbs a { color: var(--brand-teal); font-weight: 600; }
+        .crumbs span[aria-hidden] { color: #a3abb4; }
+        .post-hero h1 { font-family: var(--font-head); font-size: clamp(32px, 4.2vw, 50px); line-height: 1.12; letter-spacing: -0.02em; color: var(--text-strong); margin: 0; }
+        .post-info { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: var(--sp-5); font-size: 14px; color: #5f6b78; }
+        .post-cover-wrap { max-width: 900px; margin: 0 auto; padding: 0 var(--gutter, 24px); }
+        .post-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 24px; margin-top: calc(-1 * var(--sp-2)); box-shadow: 0 18px 40px rgba(13, 35, 64, 0.1); }
+        .post-cover.cover-brand { display: flex; font-size: 17px; }
+        .post-cover.cover-brand img { width: min(40%, 300px); }
+        .post-body { max-width: 720px; margin: 0 auto; padding: var(--sp-10) var(--gutter, 24px) var(--sp-4); font-size: 18px; line-height: 1.75; color: var(--text-body); box-sizing: content-box; }
+        .post-body h2 { font-family: var(--font-head); font-size: clamp(24px, 2.6vw, 30px); line-height: 1.25; font-weight: 600; color: var(--text-strong); margin: 44px 0 14px; letter-spacing: -0.01em; }
+        .post-body h3 { font-family: var(--font-head); font-size: 20px; line-height: 1.35; font-weight: 600; color: var(--text-strong); margin: 30px 0 8px; }
+        .post-body p { margin: 0 0 18px; }
+        .post-body ul { margin: 0 0 24px; padding-left: 22px; }
+        .post-body li { margin-bottom: 10px; padding-left: 4px; }
+        .post-body li::marker { color: var(--brand-teal); }
+        .post-source { max-width: 720px; margin: 0 auto; padding: 0 var(--gutter, 24px); font-size: 14px; color: #6b737c; box-sizing: content-box; }
+        .post-source a { color: var(--brand-teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .post-cta { max-width: 720px; margin: var(--sp-10) auto 0; padding: 0 var(--gutter, 24px); box-sizing: content-box; }
+        .post-cta-box { background: linear-gradient(160deg, var(--brand-navy, #0d2340) 0%, var(--navy-900, #0a1b33) 60%, #0d4f49 100%); color: #fff; border-radius: 24px; padding: 32px; }
+        .post-cta-box h2 { font-family: var(--font-head); font-size: 26px; line-height: 1.25; font-weight: 600; color: #fff; margin: 0 0 10px; }
+        .post-cta-box p { margin: 0 0 22px; color: rgba(255, 255, 255, 0.8); font-size: 16px; line-height: 1.6; }
+        .post-cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .post-cta-row .ctas { display: contents; }
+        .post-cta-box .btn-store { background: var(--white); color: var(--navy-900); }
+        .post-cta-box .btn-store-text strong { color: var(--navy-900); }
+        .post-cta-try { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #fff; color: var(--text-strong); font-weight: 600; font-size: 15px; }
+        .post-cta-try svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .post-more { margin-top: var(--sp-16); padding: var(--sp-16) 0 var(--sp-20); background: var(--brand-mint); }
+        .post-more-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: var(--sp-8); }
+        .post-more-head h2 { font-family: var(--font-head); font-size: clamp(26px, 3vw, 34px); font-weight: 600; color: var(--text-strong); margin: 0; }
+        .post-more-head a { color: var(--brand-teal); font-weight: 600; white-space: nowrap; }
+        @media (max-width: 1000px) {
+            .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 640px) {
+            .blog-hero { padding: var(--sp-10) 0 var(--sp-8); }
+            .blog-filter { flex-wrap: nowrap; overflow-x: auto; margin: var(--sp-6) calc(-1 * var(--gutter, 24px)) 0; padding: 0 var(--gutter, 24px) 4px; scrollbar-width: none; }
+            .blog-filter::-webkit-scrollbar { display: none; }
+            .blog-filter button { flex: none; }
+            .blog-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+            .post-card--feature { grid-column: auto; }
+            .post-card--feature a { flex-direction: column; }
+            .post-card--feature .post-card-img { width: 100%; aspect-ratio: 16 / 10; min-height: 0; }
+            .post-card--feature .post-card-body { padding: 20px 22px 22px; }
+            .post-hero { padding: var(--sp-8) 0 var(--sp-6); }
+            .post-cover { aspect-ratio: 4 / 3; border-radius: 18px; }
+            .post-body { font-size: 17px; padding-top: var(--sp-8); }
+            .post-cta-box { padding: 26px 22px; }
+            .post-more { margin-top: var(--sp-12); padding: var(--sp-12) 0 var(--sp-16); }
+        }
+    </style>
+    <style>@media (max-width: 640px) and (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Welcome to Jovée: The Nail Community Platform, Not Just Another Booking App",
+      "description": "Jovée is a nail community platform built in Charlotte: a feed of real nail work, AR try on, booking, chat and Klarna pay later, for clients, artists and salons.",
+      "url": "https://www.joveelink.com/blog/what-is-jovee",
+      "mainEntityOfPage": "https://www.joveear.ai/blog/what-is-jovee",
+      "inLanguage": "en-US",
+      "keywords": "nail art, augmented reality, AR, virtual try-on, nail salon, beauty tech, nail colors",
+      "wordCount": 1603,
+      "author": {
+        "@type": "Organization",
+        "name": "Jovée",
+        "url": "https://www.joveear.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Jovee AR LLC",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.joveelink.com/assets/logo-icon.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Jovée Link",
+          "item": "https://www.joveelink.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.joveelink.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Welcome to Jovée: The Nail Community Platform, Not Just Another Booking App",
+          "item": "https://www.joveelink.com/blog/what-is-jovee"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+
+    <!-- NAV -->
+    <header class="nav">
+        <div class="container nav-inner">
+            <a href="/" class="nav-logo" aria-label="Jovée Link home">
+                <img src="/assets/logo-dark.png" alt="Jovée Link" width="600" height="158">
+            </a>
+            <nav class="nav-links" aria-label="Primary">
+                <a href="/#community">Community</a>
+                <a href="/for-clients">For clients</a>
+                <a href="/for-artists">For professionals</a>
+                <a href="/for-salons">For salons</a>
+                <a href="/try-on" data-tt-track="nav_ar_tryon">AR Try On</a>
+                <a href="/blog" data-tt-track="nav_blog" aria-current="page">Blog</a>
+            </nav>
+            <div class="nav-cta">
+                <a href="/#belong" class="btn btn-primary btn-sm" data-tt-track="nav_join">
+                    Join the community
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="/#belong" class="nav-app" data-store-link data-tt-track="nav_get_app">Get the app</a>
+                <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+        <a href="/#community"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="mm-txt"><strong>Community</strong><small>Discussions, inspiration and your people</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="/for-clients"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><span class="mm-txt"><strong>For clients</strong><small>Find a nail artist and book</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="/for-artists"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg></span><span class="mm-txt"><strong>For professionals</strong><small>Your portfolio, clients and bookings</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="/for-salons"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg></span><span class="mm-txt"><strong>For salons</strong><small>Run your salon in one free app</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="/try-on" data-tt-track="nav_ar_tryon"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span><span class="mm-txt"><strong>AR Try On</strong><small>See a look on your own hands</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="/blog" data-tt-track="nav_blog" aria-current="page"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><span class="mm-txt"><strong>Blog</strong><small>Nail ideas, trends and guides</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <div class="mm-foot">
+            <p>Join the community. Free on iPhone and Android.</p>
+            <div class="mm-stores">
+                <a href="https://apps.apple.com/us/app/jovee-link/id6755535426" target="_blank" rel="noopener noreferrer" class="btn-store" data-tt-track="menu_appstore" aria-label="Download on the App Store">
+                    <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                    <span class="btn-store-text"><small>Download on the</small> <strong>App Store</strong></span>
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.joveelink.app" target="_blank" rel="noopener noreferrer" class="btn-store" data-tt-track="menu_playstore" aria-label="Get it on Google Play">
+                    <svg viewBox="0 0 24 24"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199 2.302 2.302a1 1 0 0 1 0 1.38l-2.302 2.302L15.395 12l2.303-2.492zM5.864 2.658l10.937 6.333-2.302 2.302L5.864 2.658z"/></svg>
+                    <span class="btn-store-text"><small>Get it on</small> <strong>Google Play</strong></span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="post-hero">
+        <div class="container">
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="/blog">Blog</a><span aria-hidden="true">/</span><span>Start here</span></nav>
+            <h1>Welcome to Jovée: The Nail Community Platform, Not Just Another Booking App</h1>
+            <div class="post-info"><span>7 min read</span><span>By the Jov&eacute;e team</span></div>
+        </div>
+    </section>
+
+    <!-- POST -->
+    <article>
+        <div class="post-cover-wrap"><div class="post-cover cover-brand" aria-hidden="true"><img src="/assets/logo-white.png" alt="" width="600" height="158" decoding="async"><span>Charlotte&rsquo;s nail community</span></div></div>
+        <div class="post-body">
+                <p>Ask anyone with great nails how they found their tech and you'll hear a story. A friend's recommendation. A post that stopped their scroll. A salon their family has trusted for years. Nails have always run on community, and that's the truth Jovée is built on. Jovée is a nail community platform born in Charlotte, made for the three groups who share every set: clients, nail artists and salon owners. Booking lives inside it. Payment lives inside it. Even a virtual try on lives inside it. But community comes first, because that's how nails actually work.</p>
+                <h2>Not a directory, and not just a booking app</h2>
+                <p>Booking apps already exist, and they all make the same trade: they flatten the nail world into a directory. Names, distances, star ratings. Useful for finding an address, useless for the question that actually matters: is this the right artist for the set in my head?</p>
+                <p>Jovée starts from the other end, with the work and the people. Artists post what they make. Clients follow the artists whose style matches theirs. Salon owners bring their whole team's talent into view. The booking button is there the moment you're ready, but it's the handshake at the end of a conversation, not the whole relationship.</p>
+                <h2>A community feed that helps everyone</h2>
+                <p>Open Jovée Link and the feed works like the social apps you already know: photo and video posts of real sets from nail artists and salons near you. Save the designs you love. Follow the people whose work keeps stopping your scroll. Chat directly when you have a question. The difference from regular social media is that every post is connected to a real, bookable local person.</p>
+                <p>That one difference helps all three sides of the chair. For clients, the feed is honest discovery: you see actual client work, not stock photos, before you ever sit down. For nail artists, it's marketing that costs nothing but the photos you already take; your next client finds you because of your work, not your ad budget. For salon owners, it's a shop window that refreshes itself every time your team posts. And reviews live right next to the work they praise, so five stars on Jovée always comes with evidence.</p>
+                <h2>AR try on: the client's own hand becomes the model</h2>
+                <p>Now the breakthrough part. Showing off a nail design has always cost money. The industry ran on photoshoots: hire a hand model, book studio time, paint sample tips one by one, print the display, then hope clients could imagine someone else's hands as their own. Salons paid, again and again, for pictures of hands that belonged to nobody in the chair.</p>
+                <p>Jovée AR retires that expense. The try on runs free in your phone's browser, with no separate app to download, and it places any design onto a live view of your own hand. Skin tone, nail shape, length: you see the set on you, moving as your hand moves, before anyone opens a bottle of polish.</p>
+                <p>For clients, that's the end of regret sets: no more paying for a design that looked incredible on a model and lands differently on you. For nail artists, every design becomes instantly demonstrable on the client sitting in front of you, so consultations get shorter, expectations get clearer and redos get rarer. For salon owners, it's a marketing machine without the photoshoot budget: the money that used to go to models, sample tips and displays stays in the business, and a design a client falls in love with is one tap from a booking.</p>
+                <h2>Service now, pay later</h2>
+                <p>Picture the end of the month at any Charlotte salon. A client comes in for her appointment with her cousin along for company. The cousin would love a set too, but payday hasn't landed yet, so she sits in the waiting chair scrolling designs she isn't getting. Jovée takes that maths out of the salon: bookings can be paid with Klarna buy now pay later. Service now, pay later.</p>
+                <p>Everyone at the table wins. The client who would have said next month says yes today. The cousin leaves with a set of her own. The salon fills a chair that would have sat empty, and the artist gets paid for work she'd otherwise have missed. Payday timing is one of the quietest reasons salons lose bookings, and it has nothing to do with the quality of anyone's work. Jovée takes it off the table. Klarna's standard terms apply at checkout.</p>
+                <h2>Booking that actually helps</h2>
+                <p>Booking is still here. It's just finally helpful, because it sits on top of the community instead of replacing it. A few scenes every Charlotte nail lover will recognise:</p>
+                <ul>
+                    <li>The emergency. It's 2 pm, your gel picked today to chip, dinner is at 7. Live availability shows you which salons and artists have space right now, and the cancelled 4:30 slot is yours in a few taps instead of a phone marathon.</li>
+                    <li>The dream design. You've saved a set and you're nervous about it. You chat with the artist first, agree what works at your length, try it on with Jovée AR, and book the right amount of time with the person whose portfolio proves she can do it.</li>
+                    <li>The rebook. You found your person. Next month she's one tap away, your design chat and booking details stay in one thread, and you pay by card or Klarna without touching your phone's dialler.</li>
+                </ul>
+                <h2>Everything Jovée gives you, in one place</h2>
+                <p>The full feature list, in plain words:</p>
+                <ul>
+                    <li>A community feed of real nail work: photo and video posts from local nail artists and salons</li>
+                    <li>Follow your favourite artists and save the designs you love</li>
+                    <li>Real portfolios on every profile, so you book the person, not just the star rating</li>
+                    <li>Direct chat with artists and salons, no phone tag</li>
+                    <li>Booking with live availability, for planned sets and same day saves</li>
+                    <li>Card payments in the app</li>
+                    <li>Klarna buy now pay later: service now, pay later</li>
+                    <li>Reviews that sit next to the artist's actual work, so praise always has proof</li>
+                    <li>Jovée AR virtual nail try on, free in your browser, no separate app to download</li>
+                    <li>Profiles for salons and their teams as well as independent artists</li>
+                    <li>A website in English and Vietnamese</li>
+                    <li>A community centred on Charlotte and growing salon by salon</li>
+                </ul>
+                <h2>Built in Charlotte, for the people who do the work</h2>
+                <p>Jovée isn't a national platform spread thin over fifty cities. It started in Charlotte and it grows the way nail reputations have always grown here: one artist, one salon, one neighbourhood at a time. Money booked through the platform goes to Charlotte artists and salons. Newer techs get discovered on the strength of their work rather than the size of their marketing budget. The website speaks English and Vietnamese, a deliberate nod to the Vietnamese American community that built much of this country's nail industry, Charlotte very much included. AVA Nails Spa, a long standing Charlotte salon, already invites its clients to book through Jovée Link, and the door is open to every salon and artist in the city.</p>
+                <h2>Getting started</h2>
+                <p>Jovée has two doors into the same community. Jovée Link is the app, on the App Store and Google Play as Jovée Link: Nail Community, where the feed, chat, booking and payments live; early users rate it 5.0 on both stores as of summer 2026. Jovée AR is the try on, free in your phone's browser.</p>
+                <p>For clients: download Jovée Link, browse the feed, try a design on with Jovée AR, and book when something stops your scroll. For nail artists: set up your profile, post your best sets and switch on bookings; your work starts reaching the local clients who haven't found you yet. For salon owners: bring your team onto the platform, let the work do the marketing, and keep your chairs full with bookings, same day saves and Klarna yeses.</p>
+                <h2>Frequently asked questions</h2>
+                <h3>Is Jovée a dating app?</h3>
+                <p>No. There's an unrelated app with a similar name in the stores, which confuses some searches. The nail platform's app is listed as Jovée Link: Nail Community. Nails in the screenshots means you're in the right place.</p>
+                <h3>What's the difference between Jovée, Jovée Link and Jovée AR?</h3>
+                <p>Jovée is the community platform. Jovée Link is its app, where the feed, chat, booking and payments live. Jovée AR is its virtual nail try on, which runs free in your browser. One community, two doors.</p>
+                <h3>Is the AR try on really free?</h3>
+                <p>Yes. It runs in your phone's browser with no account and no download. Point the camera at your hand and start flipping through designs.</p>
+                <h3>Can I get my nails done now and pay later?</h3>
+                <p>Yes. Jovée offers Klarna buy now pay later at checkout, so you can book the appointment, get the set, and pay when it suits you. Klarna's standard terms apply.</p>
+                <h3>Who can join Jovée?</h3>
+                <p>Clients anywhere can browse and download the app. The bookable network of nail artists and salons is centred on Charlotte, North Carolina, and any local salon or independent artist can create a profile, post their work and take bookings.</p>
+                <h3>Is Jovée only for Charlotte?</h3>
+                <p>The community is Charlotte first, because a nail platform is only as good as the local artists on it. The try on works anywhere your browser does, and the network grows salon by salon from there.</p>
+                <p>Good nails were never really about an app. They're about people who show their work, keep their word and know your name, and about a city with enough talent to deserve a better way to find it. That's what we're building. Welcome to Jovée.</p>
+        </div>
+        <p class="post-source">This article first appeared on the <a href="https://www.joveear.ai/blog/what-is-jovee">Jov&eacute;e AR blog</a>.</p>
+    </article>
+
+    <section class="post-cta" aria-label="Get Jov&eacute;e Link">
+        <div class="post-cta-box">
+            <h2>Find your artist in Charlotte&rsquo;s nail community.</h2>
+            <p>Try a design on your own hand, then book the artist who can do it. Free on iPhone and Android, and you can pay later with Klarna.</p>
+            <div class="post-cta-row"><a class="post-cta-try" href="/try-on" data-tt-track="blog_tryon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>Try the AR demo</a>
+<div class="ctas">
+<a href="https://apps.apple.com/us/app/jovee-link/id6755535426" target="_blank" rel="noopener noreferrer" class="btn-store" data-tt-track="blog_cta_appstore" aria-label="Download on the App Store">
+<svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+<span class="btn-store-text"><small>Download on the</small> <strong>App Store</strong></span>
+</a>
+<a href="https://play.google.com/store/apps/details?id=com.joveelink.app" target="_blank" rel="noopener noreferrer" class="btn-store" data-tt-track="blog_cta_playstore" aria-label="Get it on Google Play">
+<svg viewBox="0 0 24 24"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199 2.302 2.302a1 1 0 0 1 0 1.38l-2.302 2.302L15.395 12l2.303-2.492zM5.864 2.658l10.937 6.333-2.302 2.302L5.864 2.658z"/></svg>
+<span class="btn-store-text"><small>Get it on</small> <strong>Google Play</strong></span>
+</a>
+</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MORE POSTS -->
+    <section class="post-more">
+        <div class="container">
+            <div class="post-more-head"><h2>Keep reading</h2><a href="/blog">All posts &rarr;</a></div>
+            <ul class="blog-grid">
+                <li class="post-card" data-group="Getting started">
+                    <a href="/blog/what-is-jovee-link">
+                        <img class="post-card-img" src="/assets/v2/img/nails-3d-floral.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">The app</span>
+                            <h2>What Is Jovée Link? The Nail Community Connecting Clients and Nail Artists</h2>
+                            <p>Finding a good nail tech still mostly works the way it did twenty years ago. You ask a friend, you gamble on reviews written by strangers, or you scroll a directory of salon names...</p>
+                            <div class="post-meta"><span>6 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+                <li class="post-card" data-group="Getting started">
+                    <a href="/blog/virtual-nail-try-on">
+                        <img class="post-card-img" src="/assets/v2/img/hand-pink-french-560.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">AR try on</span>
+                            <h2>Try Before You Book: How Virtual Nail Try On Saves You From a Set You'll Regret</h2>
+                            <p>Every nail tech knows the moment. A client sits down, holds up a screenshot, and says "this, exactly this." Ninety minutes later the set is a perfect copy of the photo, and the...</p>
+                            <div class="post-meta"><span>6 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+                <li class="post-card" data-group="Charlotte">
+                    <a href="/blog/last-minute-nail-appointment-charlotte">
+                        <img class="post-card-img" src="/assets/v2/img/nails-cherry-chrome.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+                        <div class="post-card-body">
+                            <span class="post-badge">Charlotte guide</span>
+                            <h2>Last Minute Nail Appointment in Charlotte: How to Get Your Nails Done Today</h2>
+                            <p>It's 2 pm. Dinner is at 7. And your gel set picked today of all days to chip. If you're searching for a last minute nail appointment in Charlotte right now, take a breath. Same...</p>
+                            <div class="post-meta"><span>7 min read</span><span class="post-read" aria-hidden="true">Read the post &rarr;</span></div>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="/assets/logo-dark.png" alt="Jovée Link" width="600" height="158">
+                    <p class="footer-tag">A home for everyone in the nail industry. Clients, artists and salon owners, all in one place. Based in Charlotte, NC.</p>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-h">Community</h3>
+                    <ul>
+                        <li><a href="/#community">Discussions</a></li>
+                        <li><a href="/#community">Nail inspiration</a></li>
+                        <li><a href="/try-on">AR nail try-on</a></li>
+                        <li><a href="/blog">Nail ideas &amp; guides</a></li>
+                        <li><a href="/for-clients">Find a nail artist in Charlotte</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-h">For professionals</h3>
+                    <ul>
+                        <li><a href="/for-artists">Your profile &amp; portfolio</a></li>
+                        <li><a href="/for-artists">Appointments</a></li>
+                        <li><a href="/for-artists">Professional community</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-h">Join JOVÉELINK</h3>
+                    <ul>
+                        <li><a href="/for-clients">For clients</a></li>
+                        <li><a href="/for-artists">For nail artists</a></li>
+                        <li><a href="/for-salons">For salons</a></li>
+                        <li><a href="https://www.joveear.ai/" target="_blank" rel="noopener noreferrer">Jov&eacute;e AR</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 JOVÉELINK. All rights reserved.</span>
+                <div class="footer-bottom-right">
+                    <div class="footer-legal">
+                        <a href="/privacy">Privacy policy</a>
+                        <a href="/terms">Terms of use</a>
+                        <a href="/support">Support</a>
+                    </div>
+                    <div class="footer-social" aria-label="Follow Jovée on social media">
+                        <a href="https://www.instagram.com/joveear/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-tt-track="footer_instagram">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2M12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.1 1.4C1.3 2.6.9 3.3.6 4.1.3 4.9.1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.2.6 3 .3.8.7 1.5 1.4 2.1.6.7 1.3 1.1 2.1 1.4.8.3 1.7.5 3 .6 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.7 2.1-1.4.7-.6 1.1-1.3 1.4-2.1.3-.8.5-1.7.6-3 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.2-.6-3-.3-.8-.7-1.5-1.4-2.1-.6-.7-1.3-1.1-2.1-1.4-.8-.3-1.7-.5-3-.6C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
+                        </a>
+                        <a href="https://www.tiktok.com/@jovee.ar" target="_blank" rel="noopener noreferrer" aria-label="TikTok" data-tt-track="footer_tiktok">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.7c.3 0 .5 0 .8.1V9.6a5.8 5.8 0 1 0 5 5.8V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg>
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=61593995901920" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-tt-track="footer_facebook">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.3h2.8V22h3.4z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/v2/site.js?v=20261122"></script>
+    <script src="/assets/v2/nav.js?v=20261122" defer></script>
+
+    <!-- TikTok Pixel -->
+    <script>
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+    var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+    ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+
+      if (/(^|\.)joveelink\.com$/.test(location.hostname)) {
+        ttq.load('DA0FUTJC77UDKVSV2FQG');
+        ttq.page();
+      }
+    }(window, document, 'ttq');
+    </script>
+  <script src="/assets/v2/track.js?v=20261127" defer></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -14,17 +14,17 @@
         gtag('config', 'AW-18434585912');
       }
     </script>
-    <title>For Nail Artists in Charlotte | Jovée Link</title>
-    <meta name="description" content="Charlotte nail artists: show your real work, set your prices and hours, and take bookings without a phone call. Join Charlotte's nail community on Jovée Link.">
+    <title>Nail Artists in Charlotte: Free Profile &amp; Bookings | Jovée Link</title>
+    <meta name="description" content="Free for Charlotte nail artists: a portfolio that books work, your own hours, booking requests, chat offers, AR try-on and payouts through Stripe.">
     <link rel="canonical" href="https://www.joveelink.com/for-artists">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Jovée Link">
     <meta property="og:url" content="https://www.joveelink.com/for-artists">
-    <meta property="og:title" content="For Nail Artists in Charlotte | Jovée Link">
-    <meta property="og:description" content="Charlotte nail artists: show your real work, set your prices and hours, and take bookings without a phone call. Join Charlotte's nail community on Jovée Link.">
+    <meta property="og:title" content="Nail Artists in Charlotte: Free Profile &amp; Bookings | Jovée Link">
+    <meta property="og:description" content="Free for Charlotte nail artists: a portfolio that books work, your own hours, booking requests, chat offers, AR try-on and payouts through Stripe.">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="For Nail Artists in Charlotte | Jovée Link">
-    <meta name="twitter:description" content="Charlotte nail artists: show your real work, set your prices and hours, and take bookings without a phone call. Join Charlotte's nail community on Jovée Link.">
+    <meta name="twitter:title" content="Nail Artists in Charlotte: Free Profile &amp; Bookings | Jovée Link">
+    <meta name="twitter:description" content="Free for Charlotte nail artists: a portfolio that books work, your own hours, booking requests, chat offers, AR try-on and payouts through Stripe.">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
@@ -32,7 +32,941 @@
     <link rel="preload" href="/assets/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/v2/site.css?v=20261122">
+    <style>
+        /* ==========================================================
+           FOR SALONS: the salon day, check-in to payroll.
+           Page layout + the app-screen kit. Screens are drawn in
+           HTML from the real salon screens; every size inside a
+           device is in em, so a screen scales with its frame.
+           ========================================================== */
+        :root { --line: #cfdde6; --mint: #e6f4f1; --mint-line: #aee0d6; --ink: #12263f; --mute: #66707c; --amber-bg: #fff8e6; --amber-line: #f2d98b; --amber: #8a5300; }
+
+        /* ---------- Hero ---------- */
+        .sal-hero { padding: var(--sp-16) 0 var(--sp-20); background: linear-gradient(180deg, #fcfefd 0%, var(--brand-mint) 60%, #c9ebe4 100%); overflow: hidden; }
+        .sal-hero-grid { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); gap: 48px; align-items: center; }
+        .sal-hero-grid > * { min-width: 0; }
+        .sal-hero .h1 { font-size: clamp(36px, 4.3vw, 56px); }
+        .sal-hero .lede { max-width: 48ch; margin-bottom: var(--sp-6); }
+        /* what is free and what has no limit, said once before the buttons */
+        .sal-free { list-style: none; margin: 0 0 var(--sp-8); padding: 0; display: grid; grid-template-columns: repeat(2, max-content); gap: 12px 28px; }
+        .sal-free li { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--text-strong); }
+        .sal-free svg { width: 20px; height: 20px; padding: 4px; box-sizing: border-box; border-radius: 50%; background: var(--brand-teal); color: #fff; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+        .sal-hero-more { display: inline-block; margin-top: var(--sp-6); padding: 6px 0; font-size: 15px; font-weight: 600; color: var(--brand-teal); text-decoration: underline; text-decoration-color: rgba(13, 117, 104, 0.35); text-underline-offset: 4px; }
+        .sal-hero-more:hover { text-decoration-color: var(--brand-teal); }
+        /* two devices on the same salon: the front-desk tablet and a phone beside it */
+        .hero-devices { width: 100%; max-width: 700px; margin: 0 auto; display: flex; align-items: flex-end; gap: 3.5%; }
+        .hero-tab { flex: 1 1 0; min-width: 0; }
+        .hero-phone { flex: 0 0 27%; min-width: 0; }
+        .dev-stand { width: 30%; margin: 0 auto; }
+        .dev-stand::before { content: ""; display: block; width: 24%; height: 26px; margin: 0 auto; background: linear-gradient(180deg, #cfe0dc, #eef6f4); }
+        .dev-stand::after { content: ""; display: block; height: 11px; border-radius: 12px 12px 5px 5px; background: #fff; box-shadow: 0 10px 22px rgba(13, 117, 104, 0.18), 0 0 0 1px rgba(13, 35, 64, 0.07); }
+        .shot-caption { font-size: 13px; font-weight: 500; color: var(--brand-teal); text-align: center; margin: var(--sp-5) 0 0; }
+
+        /* ---------- Page index: section names down the right edge, middle of the screen ---------- */
+        /* Like the letters down the side of a phone's contact list. The section you are in grows
+           big, the ones beside it a little, the rest stay small. Tap or drag down it on a phone. */
+        :root { --idx-w: 150px; }
+        .idx { position: fixed; z-index: 120; top: calc(50% + var(--nav-h, 67px) / 2); right: max(8px, calc((100vw - var(--container)) / 2 - var(--idx-w) - 8px)); transform: translate(10px, -50%); opacity: 0; visibility: hidden; transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s linear 0.25s; }
+        .idx.is-shown { opacity: 1; visibility: visible; transform: translate(0, -50%); transition: opacity 0.25s var(--ease), transform 0.25s var(--ease); }
+        .idx-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-end; touch-action: none; }
+        .idx-list li { display: flex; justify-content: flex-end; }
+        .idx-list a { display: block; padding: 4px 10px 4px 12px; border-right: 2px solid rgba(13, 35, 64, 0.1); font-family: var(--font-head); font-size: 13px; font-weight: 500; line-height: 1.25; text-align: right; white-space: nowrap; color: #5f6b78; transition: font-size 0.28s var(--ease), color 0.28s var(--ease), border-color 0.28s var(--ease), padding 0.28s var(--ease); -webkit-tap-highlight-color: transparent; }
+        .idx-list a:hover { color: var(--text-strong); }
+        .idx-list a.is-near { font-size: 15px; color: #364250; }
+        .idx-list a.is-on { font-size: 21px; font-weight: 600; color: var(--brand-teal); border-right-color: var(--brand-teal); padding-top: 6px; padding-bottom: 6px; }
+        .idx-list a:focus-visible, .sal-hero-more:focus-visible, .feat-cta:focus-visible, .feat-cta-note a:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 2px; }
+        /* where the screen has no margin beside the page, the features move over to make room */
+        @media (max-width: 1599px) { .sal-body .container { padding-right: calc(var(--gutter) + var(--idx-w)); } }
+        @media (max-width: 900px) {
+            :root { --idx-w: 106px; }
+            .idx-list a { padding: 3px 8px 3px 6px; font-size: 11px; }
+            .idx-list a.is-near { font-size: 12px; }
+            .idx-list a.is-on { font-size: 14.5px; padding-top: 5px; padding-bottom: 5px; }
+            .sal-body .container { padding-right: calc(var(--idx-w) + 14px); }
+        }
+        @media (max-width: 380px) {
+            :root { --idx-w: 88px; }
+            .idx-list a { font-size: 10.5px; padding-left: 4px; padding-right: 6px; }
+            .idx-list a.is-near { font-size: 11px; }
+            .idx-list a.is-on { font-size: 12.5px; }
+        }
+        @media (max-height: 560px) { .idx-list a { padding-top: 1px; padding-bottom: 1px; } }
+        @media (prefers-reduced-motion: reduce) { .idx, .idx-list a { transition: none !important; } }
+
+        /* ---------- Promise strip ---------- */
+        .promise { background: var(--navy-900); color: var(--white); padding: var(--sp-16) 0; }
+        .promise .h2 { color: var(--white); margin: 0 0 var(--sp-10); font-size: clamp(26px, 3vw, 38px); font-weight: 500; line-height: 1.25; max-width: 24ch; }
+        .promise .h2 span { display: block; font-size: clamp(64px, 9vw, 116px); font-weight: 600; line-height: 0.95; letter-spacing: -0.03em; color: var(--teal-200); margin-bottom: var(--sp-4); }
+        .promise-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(255, 255, 255, 0.18); }
+        .promise-grid li { padding: var(--sp-6) var(--sp-6) 0 0; }
+        .promise-grid li + li { padding-left: var(--sp-6); border-left: 1px solid rgba(255, 255, 255, 0.18); }
+        .promise-grid h3 { font-family: var(--font-head); font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--white); margin: 0 0 6px; }
+        .promise-grid p { margin: 0; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, 0.8); }
+        .promise-built { margin: var(--sp-12) 0 0; font-family: var(--font-head); font-size: clamp(17px, 1.7vw, 20px); font-weight: 500; line-height: 1.45; color: var(--white); max-width: 60ch; }
+        .promise-note { margin: var(--sp-3) 0 0; font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.68); max-width: 74ch; }
+
+        /* ---------- Feature sections ---------- */
+        .feat { padding: 76px 0; scroll-margin-top: var(--nav-h, 67px); overflow: hidden; }
+        .feat--tint { background: var(--brand-mint); }
+        .feat-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+        .feat-grid > * { min-width: 0; }
+        .feat--flip .feat-visual { order: -1; }
+        .feat-copy { max-width: 540px; }
+        .feat-copy .h2 { font-size: clamp(28px, 3.2vw, 40px); margin-bottom: var(--sp-4); }
+        .feat-copy .lede { margin-bottom: var(--sp-6); max-width: 52ch; }
+        .feat-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 13px; }
+        .feat-list li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; font-size: 16px; line-height: 1.5; color: var(--text-body); }
+        .feat-list svg { width: 20px; height: 20px; margin-top: 2px; color: var(--brand-teal); fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+        .feat-cta { margin-top: var(--sp-8); }
+        .feat-cta-note { margin: var(--sp-3) 0 0; font-size: 14px; line-height: 1.5; color: var(--text-body); }
+        .feat-cta-note a { color: var(--brand-teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .feat-visual { display: flex; flex-direction: column; align-items: center; container-type: inline-size; container-name: vis; }
+        .stack { position: relative; width: 100%; max-width: 320px; margin: 0 auto; }
+        /* a phone with a companion card (or printed ticket) beside it */
+        .stack--side { max-width: 540px; display: flex; align-items: center; justify-content: center; }
+        .stack--side .dev--phone { flex: 0 1 320px; min-width: 0; }
+
+        /* ---------- Device frames ---------- */
+        .dev { container-type: inline-size; container-name: dev; width: 100%; }
+        .dev--phone { max-width: 320px; }
+        .dev--tablet { max-width: 640px; }
+        .dev-frame {
+            position: relative; overflow: hidden; background: var(--white);
+            border: 0.45em solid var(--white); border-radius: 2.8em;
+            box-shadow: 0 2em 4.8em rgba(13, 117, 104, 0.16), 0 0 0 1px rgba(13, 35, 64, 0.09);
+            font-family: var(--font-body); color: var(--navy-900); line-height: 1.35;
+            font-size: 10px;
+            font-size: calc(100cqi / 30);
+        }
+        .dev--tablet .dev-frame { font-size: 10px; font-size: calc(100cqi / 62); border-radius: 2.2em; }
+        .dev svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+        /* ---------- App kit: the pieces every screen is made of ---------- */
+        .scr { height: 60em; display: flex; flex-direction: column; position: relative; overflow: hidden; background: linear-gradient(180deg, #dcf0ec 0, #f3faf8 9em, #fff 17em); }
+        .app-status { display: flex; justify-content: space-between; align-items: center; padding: 1.1em 2.1em 0; font-size: 1.15em; font-weight: 700; flex-shrink: 0; }
+        .app-status i { display: block; width: 2.1em; height: 1em; border: 1.5px solid currentColor; border-radius: 0.3em; position: relative; opacity: 0.85; }
+        .app-status i::after { content: ""; position: absolute; inset: 1.5px 30% 1.5px 1.5px; background: currentColor; border-radius: 0.1em; }
+        .app-hd { display: grid; grid-template-columns: 3.4em minmax(0, 1fr) 3.4em; align-items: center; gap: 0.6em; padding: 1.1em 1.6em 1em; flex-shrink: 0; position: relative; }
+        .app-hd-t { text-align: center; font-size: 1.62em; font-weight: 500; color: #0b1626; white-space: nowrap; }
+        .app-hd-r { position: absolute; right: 1.6em; top: 1.1em; display: flex; gap: 0.6em; }
+        .app-circ { width: 3.4em; height: 3.4em; border-radius: 50%; background: #fff; border: 1px solid #dfe5ea; box-shadow: 0 1px 3px rgba(13, 35, 64, 0.08); display: inline-flex; align-items: center; justify-content: center; color: var(--navy-900); }
+        .app-circ svg { width: 1.5em; height: 1.5em; }
+        .app-circ--flat { background: #f1f5f9; border-color: transparent; box-shadow: none; color: #4b5563; }
+        .app-hd--root { display: flex; align-items: center; gap: 1em; }
+        .app-hd--root b { font-size: 1.9em; font-weight: 600; color: #1f3a4f; flex: 1; }
+        .app-badge { width: 3.4em; height: 3.4em; border-radius: 50%; background: linear-gradient(180deg, #0d7568 25%, #86d3c6 115%); box-shadow: 0 0 0 1.5px #a9cdea; color: #fff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .app-badge svg { width: 1.55em; height: 1.55em; }
+        .app-badge--sm { width: 2.8em; height: 2.8em; }
+        .app-body { flex: 1; min-height: 0; padding: 0.1em 1.6em 0; display: flex; flex-direction: column; gap: 1em; overflow: hidden; }
+        .app-card { background: #fff; border: 1px solid var(--line); border-radius: 1.7em; padding: 1.1em 1.2em; box-shadow: 0 0.5em 1.4em rgba(13, 35, 64, 0.04); }
+        .app-card--soft { background: #f3f6f9; border-color: transparent; box-shadow: none; }
+        .app-card--mint { background: #eff9f7; border-color: #c5ddd9; box-shadow: none; }
+        .app-tiles { display: grid; gap: 0.8em; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); flex-shrink: 0; }
+        .app-tile { background: #fff; border: 1px solid #dce8ec; border-radius: 1.3em; padding: 0.8em 0.9em; min-width: 0; }
+        .app-tile span { display: block; font-size: 1.02em; color: var(--mute); white-space: nowrap; }
+        .app-tile strong { display: block; font-family: var(--font-head); font-size: 1.7em; font-weight: 600; color: var(--navy-900); line-height: 1.3; letter-spacing: -0.01em; }
+        .app-seg { display: flex; padding: 0.28em; background: #f1f5f9; border: 1px solid var(--line); border-radius: 99em; flex-shrink: 0; }
+        .app-seg span { flex: 1; text-align: center; font-size: 1.12em; font-weight: 500; color: #56606c; padding: 0.72em 0.3em; border-radius: 99em; white-space: nowrap; }
+        .app-seg .on { background: #10233f; color: #fff; }
+        .app-btn { display: flex; align-items: center; justify-content: center; gap: 0.55em; font-family: var(--font-head); font-size: 1.25em; font-weight: 500; padding: 0.8em 1em; border-radius: 99em; background: var(--brand-teal); color: #fff; box-shadow: inset 0 -1.15em 1.5em -0.35em #86d3c6, 0 0 0 1.5px #a9cdea; white-space: nowrap; flex-shrink: 0; }
+        .app-btn svg { width: 1.25em; height: 1.25em; }
+        .app-btn--ghost { background: #fff; color: var(--navy-900); box-shadow: 0 0 0 1px #dfe5ea, 0 1px 3px rgba(13, 35, 64, 0.08); }
+        .app-btn--mint { background: var(--mint); color: var(--navy-900); box-shadow: 0 0 0 1px var(--mint-line); }
+        .app-btn--sm { font-size: 1.1em; padding: 0.62em 1em; }
+        .app-btns { display: flex; gap: 0.7em; }
+        .app-btns > * { flex: 1; }
+        .app-row { display: flex; align-items: center; gap: 0.9em; min-width: 0; }
+        .app-main { flex: 1; min-width: 0; }
+        .app-name { font-size: 1.3em; font-weight: 600; color: var(--ink); line-height: 1.3; }
+        .app-meta { font-size: 1.08em; color: var(--mute); line-height: 1.35; }
+        .app-text { font-size: 1.18em; color: var(--navy-900); line-height: 1.35; }
+        .app-sub { font-size: 1.12em; color: var(--mute); line-height: 1.4; }
+        .app-label { font-size: 1.18em; font-weight: 500; color: var(--navy-900); }
+        .app-num { width: 2.5em; height: 2.5em; border-radius: 50%; background: var(--brand-teal); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1em; font-weight: 600; flex-shrink: 0; }
+        .app-pill { display: inline-flex; align-items: center; font-size: 1em; font-weight: 500; padding: 0.28em 0.8em; border-radius: 99em; background: var(--mint); color: var(--brand-teal); box-shadow: 0 0 0 1px #cdebe4; white-space: nowrap; flex-shrink: 0; }
+        .app-pill--amber { background: var(--amber-bg); color: var(--amber); box-shadow: 0 0 0 1px var(--amber-line); }
+        .app-pill--slate { background: #eef2f6; color: #33475b; box-shadow: none; }
+        .app-av { width: 3.4em; height: 3.4em; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: var(--mint); }
+        .app-av--sm { width: 2.6em; height: 2.6em; }
+        .app-av--txt { display: inline-flex; align-items: center; justify-content: center; font-size: 1.15em; font-weight: 600; color: var(--brand-teal); width: 2.96em; height: 2.96em; }
+        .app-chips { display: flex; flex-wrap: wrap; gap: 0.6em; }
+        .app-chips--row { flex-wrap: nowrap; overflow: hidden; }
+        .app-chip { font-size: 1.08em; font-weight: 500; padding: 0.5em 1em; border-radius: 99em; background: #fff; color: #4b5563; box-shadow: 0 0 0 1px #d9dee3; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.4em; }
+        .app-chip svg { width: 1.2em; height: 1.2em; }
+        .app-chip.on { background: var(--mint); color: var(--brand-teal); box-shadow: 0 0 0 1.5px var(--brand-teal); }
+        .app-tabs { margin: auto 1em 0.9em; flex-shrink: 0; display: grid; grid-template-columns: repeat(5, 1fr); padding: 0.35em; background: #fff; border-radius: 99em; box-shadow: 0 0.3em 2.4em rgba(13, 35, 64, 0.14); position: relative; z-index: 2; }
+        .app-tabs span { display: flex; flex-direction: column; align-items: center; gap: 0.15em; padding: 0.5em 0 0.45em; border-radius: 99em; font-size: 1em; color: #5c646d; font-weight: 500; }
+        .app-tabs svg { width: 1.9em; height: 1.9em; stroke-width: 1.6; }
+        .app-tabs .on { background: var(--mint); box-shadow: inset 0 0 0 1px var(--mint-line); color: #0b1626; font-weight: 600; }
+        .app-tabs .on svg { color: var(--brand-teal); }
+        .app-toggle { width: 3.6em; height: 2em; border-radius: 99em; background: #dfe3e7; position: relative; flex-shrink: 0; }
+        .app-toggle::after { content: ""; position: absolute; top: 0.2em; left: 0.2em; width: 1.6em; height: 1.6em; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); }
+        .app-toggle.on { background: var(--brand-teal); }
+        .app-toggle.on::after { left: auto; right: 0.2em; }
+        .app-ico { width: 3.2em; height: 3.2em; border-radius: 50%; background: #f1f5f9; display: inline-flex; align-items: center; justify-content: center; color: #33475b; flex-shrink: 0; }
+        .app-ico svg { width: 1.5em; height: 1.5em; stroke-width: 1.7; }
+        .app-ico--mint { background: var(--mint); box-shadow: 0 0 0 1.5px var(--mint-line); color: var(--brand-teal); }
+        .app-sec { display: flex; align-items: center; gap: 0.9em; flex-shrink: 0; }
+        .app-sec b { font-size: 1.55em; font-weight: 600; color: #1f3a4f; flex: 1; }
+        .app-kv { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; font-size: 1.18em; color: var(--navy-900); padding: 0.48em 0; }
+        .app-kv b { font-weight: 600; }
+        .app-kv--teal b, .app-kv--teal a { color: var(--brand-teal); }
+        .app-rule { height: 1px; background: #d9e1e7; margin: 0.45em 0; }
+        .app-bar { height: 0.55em; border-radius: 99em; background: #eef2f6; position: relative; overflow: hidden; }
+        .app-bar::after { content: ""; position: absolute; inset: 0; width: var(--w); border-radius: 99em; background: var(--teal-300); }
+        .app-bar--low::after { background: #f0b352; }
+        .app-chev { width: 1.5em; height: 1.5em; color: var(--navy-900); }
+        .app-note { display: flex; gap: 0.8em; align-items: flex-start; background: var(--amber-bg); border: 1px solid var(--amber-line); border-radius: 1.5em; padding: 0.9em 1.1em; font-size: 1.12em; line-height: 1.4; color: var(--ink); }
+        .app-note svg { width: 1.5em; height: 1.5em; color: #8a6d1a; margin-top: 0.05em; }
+        .app-total { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; padding-top: 0.5em; }
+        .app-total span { font-family: var(--font-head); font-size: 1.6em; font-weight: 600; color: var(--navy-900); }
+        .app-total strong { font-family: var(--font-head); font-size: 1.75em; font-weight: 500; color: var(--brand-teal); }
+
+        /* ---------- Check-in (tablet in the hero, phone in section 1) ---------- */
+        .ci-top { display: flex; align-items: center; justify-content: space-between; }
+        .ci-langs { display: flex; gap: 0.7em; }
+        .ci-langs span { font-size: 1.1em; font-weight: 500; padding: 0.55em 1.05em; border-radius: 99em; background: #fff; color: #4b5563; box-shadow: 0 0 0 1px #d9dee3; }
+        .ci-langs .on { background: var(--mint); color: var(--brand-teal); box-shadow: 0 0 0 1.5px var(--brand-teal); }
+        .ci-hello { font-family: var(--font-head); font-size: 2.3em; font-weight: 600; line-height: 1.2; text-align: center; color: var(--navy-900); letter-spacing: -0.01em; }
+        .ci-ask { font-size: 1.3em; color: #5b6470; text-align: center; margin-top: 0.5em; }
+        .ci-field-l { font-size: 1.15em; font-weight: 500; color: var(--navy-900); margin-bottom: 0.5em; }
+        .ci-field { display: flex; align-items: center; background: #fff; border: 1px solid #d9dee3; border-radius: 99em; padding: 0.85em 1.3em; font-size: 1.45em; color: var(--navy-900); }
+        .ci-caret { width: 1.5px; height: 1.15em; background: var(--brand-teal); margin-left: 0.1em; animation: ci-blink 1.1s steps(1) infinite; }
+        .ci-inline b { font-size: 1.45em; font-weight: 600; color: var(--ink); flex: 1; }
+        .ci-inline .app-row + .app-row { margin-top: 0.9em; }
+        .ci-inline .app-name { font-size: 1.25em; font-weight: 500; }
+        @keyframes ci-blink { 50% { opacity: 0; } }
+
+        .ci--phone .app-body { padding-top: 0.6em; gap: 0; }
+        .ci--phone .ci-top { padding: 1.4em 1.6em 0; }
+        .ci--phone .ci-hello { margin-top: 1.6em; }
+        .ci--phone .ci-field-l { margin-top: 2em; }
+        .ci--phone .app-btn { margin-top: 1.6em; }
+        .ci--phone .ci-inline { margin-top: 1.8em; }
+
+        .ci--tab { height: 46em; background: linear-gradient(180deg, #dcf0ec 0, #f3faf8 9em, #fff 17em); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); grid-template-rows: auto auto auto 1fr; grid-template-areas: "top top" "intro pad" "go pad" "line pad"; column-gap: 3em; padding: 2.2em 2.8em 2.4em; }
+        .ci--tab .ci-top { grid-area: top; margin-bottom: 1.4em; }
+        .ci--tab .ci-intro { grid-area: intro; }
+        .ci--tab .ci-hello { text-align: left; font-size: 2.7em; }
+        .ci--tab .ci-ask { text-align: left; font-size: 1.4em; }
+        .ci--tab .ci-field-l { margin-top: 1.5em; }
+        .ci--tab .ci-go { grid-area: go; margin-top: 1.2em; }
+        .ci--tab .ci-inline { grid-area: line; margin-top: 1.4em; align-self: start; }
+        .ci-pad { grid-area: pad; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1em 1.6em; align-content: center; justify-items: center; padding: 0 1em; }
+        .ci-pad span { width: 2.55em; height: 2.55em; border-radius: 50%; background: #f1f5f9; border: 1px solid #c9d9e3; display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-size: 2.2em; font-weight: 500; color: var(--navy-900); }
+        .ci-pad .ci-pad-x { background: transparent; border-color: transparent; }
+        .ci-pad .ci-pad-x svg { width: 1.1em; height: 1.1em; }
+        /* On a phone-sized page: the same tablet, turned to portrait */
+        @media (max-width: 520px) {
+            .dev--tablet .dev-frame { font-size: calc(100cqi / 40); }
+            .ci--tab { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "top" "intro" "pad" "go" "line"; padding: 2em 2.2em 2.2em; }
+            .ci--tab .ci-hello, .ci--tab .ci-ask { text-align: center; }
+            .ci--tab .ci-hello { font-size: 2.4em; }
+            .ci-pad { margin-top: 1.6em; gap: 0.9em 1.6em; padding: 0 3em; }
+            .ci-pad span { font-size: 1.9em; }
+        }
+
+        /* ---------- Home (phone in the hero) ---------- */
+        .hm { background: linear-gradient(180deg, #3d9f91 0, #7fcdbf 13em, #e3f4f0 24em, #fff 34em); }
+        .hm .app-status { color: #fff; }
+        .hm-hello { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 1.5em 1.6em 1.4em; }
+        .hm-hello b { font-family: var(--font-head); font-size: 1.85em; font-weight: 700; color: #fff; letter-spacing: -0.02em; line-height: 1.2; }
+        .hm-bell { width: 3.4em; height: 3.4em; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.75); background: rgba(255, 255, 255, 0.22); display: inline-flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; }
+        .hm-bell svg { width: 1.5em; height: 1.5em; }
+        .hm-today span { display: block; font-size: 1.1em; color: var(--mute); }
+        .hm-today strong { font-family: var(--font-head); font-size: 2em; font-weight: 600; color: var(--navy-900); }
+        .hm .app-tile strong.teal { color: var(--brand-teal); }
+        .hm-link .app-name { font-weight: 500; }
+
+        /* ---------- Language cards under the check-in phone ---------- */
+        .lang-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 440px; margin: 20px auto 0; }
+        .lang-card { background: var(--white); border: 1px solid var(--teal-200); border-radius: 18px; padding: 14px 16px; }
+        .lang-card span { display: inline-block; font-size: 12px; font-weight: 600; color: var(--brand-teal); background: var(--mint); border-radius: 99px; padding: 3px 10px; margin-bottom: 8px; }
+        .lang-card strong { display: block; font-family: var(--font-head); font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--text-strong); }
+        .lang-card small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--text-body); }
+        .lang-card--vi strong, .lang-card--vi small { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+
+        /* ---------- Companion cards beside a phone ---------- */
+        .side-card { position: relative; z-index: 3; flex: 0 0 auto; width: 226px; margin-left: -22px; background: #fff; border-radius: 22px; padding: 16px; box-shadow: 0 18px 40px rgba(13, 35, 64, 0.18), 0 0 0 1px rgba(13, 35, 64, 0.06); font-family: var(--font-body); }
+        .side-card-t { font-family: var(--font-head); font-size: 15px; font-weight: 600; color: var(--navy-900); margin-bottom: 12px; }
+        .float-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; }
+        .float-row + .float-row { border-top: 1px solid #edf1f4; }
+        .float-row img, .float-ini { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+        .float-ini { background: var(--mint); color: var(--brand-teal); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+        .float-row div { flex: 1; min-width: 0; }
+        .float-row b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+        .float-row small { display: block; font-size: 12px; color: var(--mute); line-height: 1.35; }
+        .float-tag { font-size: 11px; font-weight: 600; color: var(--brand-teal); background: var(--mint); border-radius: 99px; padding: 3px 9px; white-space: nowrap; }
+        .float-btn { display: block; text-align: center; margin-top: 10px; background: var(--mint); color: var(--navy-900); font-family: var(--font-head); font-size: 13px; font-weight: 500; padding: 9px 12px; border-radius: 99px; box-shadow: 0 0 0 1px var(--mint-line); }
+        .float-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+        .float-chips span { font-size: 11.5px; font-weight: 500; color: #4b5563; padding: 4px 10px; border-radius: 99px; box-shadow: 0 0 0 1px #d9dee3; }
+        .float-chips .on { background: var(--mint); color: var(--brand-teal); box-shadow: 0 0 0 1.5px var(--brand-teal); }
+        .float-btn--in { display: inline-block; margin-top: 0; padding: 7px 16px; flex-shrink: 0; }
+        .float-tog { width: 30px; height: 17px; border-radius: 99px; background: #dfe3e7; position: relative; flex-shrink: 0; }
+        .float-tog::after { content: ""; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); }
+        .float-tog.on { background: var(--brand-teal); }
+        .float-tog.on::after { left: auto; right: 2px; }
+        .float-note { display: block; margin-top: 10px; padding-top: 10px; border-top: 1px solid #edf1f4; font-size: 12px; line-height: 1.4; color: var(--mute); }
+        /* the text a customer receives */
+        .sms-from { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; font-size: 14px; font-weight: 600; color: var(--ink); }
+        .sms-from .float-ini { width: 30px; height: 30px; font-size: 11.5px; }
+        .sms { background: #eef2f5; border-radius: 16px 16px 16px 5px; padding: 10px 12px; font-size: 13px; line-height: 1.45; color: var(--ink); }
+        .sms-meta { margin-top: 9px; font-size: 12px; line-height: 1.4; color: var(--mute); }
+
+        /* ---------- Any device: one salon, live on four screens ---------- */
+        .lineup { container-type: inline-size; container-name: lineup; width: 100%; max-width: 540px; margin: 0 auto; background: #fff; border-radius: 28px; padding: 20px 24px 22px; box-shadow: 0 24px 56px rgba(13, 117, 104, 0.14), 0 0 0 1px rgba(13, 35, 64, 0.07); font-family: var(--font-body); }
+        .lineup-bar { display: flex; align-items: center; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid #e6ecf0; font-family: var(--font-head); font-size: 16px; font-weight: 600; color: var(--navy-900); }
+        .lineup-bar i { width: 9px; height: 9px; border-radius: 50%; background: #1aa68b; box-shadow: 0 0 0 4px rgba(26, 166, 139, 0.18); }
+        .lineup-bar span { margin-left: auto; font-family: var(--font-body); font-size: 12px; font-weight: 600; color: var(--brand-teal); background: var(--mint); border-radius: 99px; padding: 4px 11px; white-space: nowrap; }
+        .lineup-row { display: flex; align-items: flex-end; justify-content: space-between; padding: 30px 0 24px; }
+        .ld { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+        .ld-scr { box-sizing: border-box; border: 3px solid #fff; border-radius: 10px; overflow: hidden; background: linear-gradient(180deg, #dcf0ec 0, #f6fbfa 45%, #fff 100%); box-shadow: 0 0 0 1px rgba(13, 35, 64, 0.16), 0 10px 22px rgba(13, 117, 104, 0.2); margin-bottom: 12px; }
+        .ld-scr svg { display: block; width: 100%; height: auto; }
+        .ld--tab .ld-scr { width: 28cqi; }
+        .ld--ph .ld-scr { width: 15cqi; border-radius: 12px; }
+        .ld--tabp .ld-scr { width: 20cqi; }
+        .u-ink { fill: #1f3a4f; }
+        .u-soft { fill: #d3e0e5; }
+        .u-teal { fill: var(--brand-teal); }
+        .u-mint { fill: var(--teal-300); }
+        .u-card { fill: #fff; stroke: #cfdde6; stroke-width: 1; }
+        .u-key circle { fill: #eef3f6; stroke: #c9d9e3; stroke-width: 1; }
+        .ld b { font-family: var(--font-head); font-size: 14.5px; font-weight: 600; line-height: 1.3; color: var(--navy-900); white-space: nowrap; }
+        .ld > span { font-size: 12.5px; line-height: 1.4; color: var(--mute); white-space: nowrap; }
+        .lineup-more { display: flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px dashed var(--teal-300); border-radius: 14px; padding: 11px 12px; font-size: 14px; font-weight: 600; color: var(--brand-teal); }
+        .lineup-more svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+        @container lineup (max-width: 429px) {
+            .lineup-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; justify-items: center; gap: 24px 10px; padding: 24px 0 22px; }
+            .ld--tab .ld-scr { width: 40cqi; }
+            .ld--ph .ld-scr { width: 21cqi; }
+            .ld--tabp .ld-scr { width: 29cqi; }
+        }
+
+        /* ---------- Free website: a salon site in a browser window ---------- */
+        .site { flex: 0 1 380px; min-width: 0; container-type: inline-size; container-name: site; }
+        .site-frame { font-size: 9px; font-size: calc(100cqi / 37); background: #fff; border-radius: 1.6em; overflow: hidden; box-shadow: 0 2em 4.8em rgba(13, 117, 104, 0.16), 0 0 0 1px rgba(13, 35, 64, 0.09); font-family: var(--font-body); color: var(--navy-900); line-height: 1.35; }
+        .site-bar { display: flex; align-items: center; gap: 0.5em; padding: 0.9em 1.2em; background: #eef2f5; }
+        .site-bar i { width: 0.8em; height: 0.8em; border-radius: 50%; background: #cbd3da; }
+        .site-bar span { flex: 1; margin-left: 0.7em; background: #fff; border-radius: 99em; padding: 0.4em 1.1em; font-size: 1em; color: #5b6470; }
+        .site-nav { display: flex; align-items: center; gap: 1.3em; padding: 1.1em 1.5em; font-size: 1em; color: #4b5563; }
+        .site-nav b { margin-right: auto; font-family: var(--font-head); font-size: 1.4em; font-weight: 600; color: var(--navy-900); white-space: nowrap; }
+        .site-nav em, .site-hero em { font-style: normal; font-weight: 600; background: var(--brand-teal); color: #fff; border-radius: 99em; padding: 0.5em 1.15em; white-space: nowrap; }
+        .site-hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); margin: 0 1.2em; border-radius: 1.4em; overflow: hidden; background: var(--mint); }
+        .site-hero img { display: block; width: 100%; height: 100%; min-height: 15.5em; object-fit: cover; object-position: 58% 30%; }
+        .site-hero div { order: -1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0.55em; padding: 1.5em 1.2em 1.5em 1.5em; }
+        .site-hero strong { font-family: var(--font-head); font-size: 1.72em; font-weight: 600; line-height: 1.2; color: var(--navy-900); }
+        .site-hero small { font-size: 1.05em; line-height: 1.4; color: #4b5563; margin-bottom: 0.4em; }
+        .site-svcs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8em; padding: 1.2em; }
+        .site-svcs div { border: 1px solid var(--line); border-radius: 1.1em; padding: 0.8em 0.9em; }
+        .site-svcs b { display: block; font-size: 1.05em; font-weight: 600; color: var(--ink); white-space: nowrap; }
+        .site-svcs span { font-size: 1em; color: var(--mute); }
+
+        /* narrow column: the companion drops under the phone and only laps over its bottom edge, so nothing on the screen is hidden */
+        @container vis (max-width: 523px) {
+            .stack--side { flex-direction: column; }
+            .stack--side .dev--phone { flex: 0 0 auto; width: 100%; }
+            .site { flex: 0 0 auto; width: 100%; max-width: 420px; }
+            .side-card { margin: -6px 0 0; width: min(256px, 92%); }
+            .ticket { margin: -2px 0 0 64px; }
+        }
+
+        /* ---------- Screen specifics ---------- */
+        .q-card .app-btns { margin-top: 0.9em; }
+        .q-card .app-name { font-size: 1.45em; }
+        .bk-card { display: grid; gap: 0.75em; }
+        .bk-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.8em; }
+        .co-svc { display: flex; justify-content: space-between; align-items: center; gap: 1em; padding: 0.35em 0 0.55em; }
+        .co-svc b { font-size: 1.22em; font-weight: 500; color: var(--navy-900); }
+        .co-pick { display: flex; justify-content: space-between; align-items: center; gap: 1em; background: #fff; border: 1px solid var(--line); border-radius: 99em; padding: 0.75em 1.2em; margin-top: 0.8em; }
+        .ticket { position: relative; z-index: 3; flex: 0 0 auto; width: 188px; margin-left: -12px; transform: rotate(4deg); filter: drop-shadow(0 14px 20px rgba(13, 35, 64, 0.22)); }
+        .ticket-paper {
+            background: #fffdf8; color: #2b2f33; padding: 16px 14px 24px;
+            font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; font-size: 11px; line-height: 1.5;
+            -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat, radial-gradient(circle at 6px 0, #000 5.5px, transparent 6px) bottom left / 12px 8px repeat-x;
+            mask: linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat, radial-gradient(circle at 6px 0, #000 5.5px, transparent 6px) bottom left / 12px 8px repeat-x;
+        }
+        .ticket-head { text-align: center; font-weight: 700; letter-spacing: 0.08em; }
+        .ticket-sub { text-align: center; color: #555b62; }
+        .ticket-rule { border-top: 1px dashed #b9bdc2; margin: 7px 0; }
+        .ticket-row { display: flex; justify-content: space-between; gap: 8px; }
+        .ticket-row--total { font-weight: 700; font-size: 12px; }
+        .ticket-foot { text-align: center; color: #555b62; margin-top: 8px; }
+        .cl-date { display: grid; grid-template-columns: 3.4em 1fr 3.4em; align-items: center; flex-shrink: 0; }
+        .cl-date b { text-align: center; font-size: 1.4em; font-weight: 500; color: #0b1626; }
+        .cl-date small { display: block; text-align: center; font-size: 1.05em; color: var(--mute); }
+        .cl-card-h { display: flex; align-items: center; gap: 0.7em; font-size: 1.25em; font-weight: 500; color: var(--navy-900); }
+        .cl-card-h svg { width: 1.5em; height: 1.5em; }
+        .cl-sale { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 0.6em 0; }
+        .cl-sale + .cl-sale { border-top: 1px solid #e6ecf0; }
+        .pay-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 0.5em; }
+        .pay-total span { font-family: var(--font-head); font-size: 1.6em; font-weight: 600; color: var(--navy-900); }
+        .pay-total strong { font-family: var(--font-head); font-size: 1.75em; font-weight: 500; color: var(--brand-teal); }
+        .pay-amt { font-size: 1.25em; font-weight: 600; color: var(--navy-900); white-space: nowrap; }
+        .cm-line { display: flex; align-items: center; gap: 0.7em; font-size: 1.2em; color: var(--navy-900); margin-top: 0.7em; }
+        .cm-line svg { width: 1.4em; height: 1.4em; color: var(--brand-teal); }
+        .cm-line b { margin-left: auto; font-weight: 500; }
+        .cm-auto .app-name { font-size: 1.35em; }
+        .cu-search { display: flex; align-items: center; gap: 0.6em; background: #fff; border: 1px solid #d9dee3; border-radius: 99em; padding: 0.72em 1.1em; font-size: 1.15em; color: var(--mute); flex-shrink: 0; white-space: nowrap; overflow: hidden; }
+        .cu-search svg { width: 1.25em; height: 1.25em; }
+        .cu-row + .cu-row { margin-top: 0.8em; padding-top: 0.8em; border-top: 1px solid #e6ecf0; }
+        .cu-row .app-name { font-size: 1.22em; }
+        .cu-last { font-size: 1.05em; color: var(--mute); white-space: nowrap; flex-shrink: 0; }
+        .inv-item { display: grid; gap: 0.5em; }
+        .db-billed span { display: block; font-size: 1.12em; color: var(--mute); }
+        .db-billed strong { display: block; font-family: var(--font-head); font-size: 2.4em; font-weight: 600; color: var(--brand-teal); line-height: 1.25; }
+        .db-billed small { display: block; font-size: 1.1em; color: #33475b; }
+        .db-hours { display: flex; align-items: flex-end; gap: 0.28em; height: 6.4em; padding-bottom: 0.2em; border-bottom: 1px dashed #d6dde3; }
+        .db-hours i { flex: 1; height: var(--h); min-height: 2px; border-radius: 0.3em 0.3em 0 0; background: var(--teal-300); }
+        .db-hours i.pk { background: var(--brand-teal); }
+        .db-axis { display: grid; grid-template-columns: repeat(4, 1fr); font-size: 1em; color: var(--mute); margin-top: 0.4em; }
+        .pf-dim { position: absolute; inset: 0; background: rgba(40, 62, 84, 0.5); }
+        .pf-list { padding: 0 1.6em; display: grid; gap: 0.9em; }
+        .pf-list div { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--line); border-radius: 1.7em; padding: 1.15em 1.3em; font-size: 1.3em; color: var(--ink); background: #fff; }
+        .pf-list svg { width: 1.2em; height: 1.2em; }
+        .pf-sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 2.6em 2.6em 0 0; padding: 0.9em 1.6em 1.6em; text-align: center; }
+        .pf-grab { width: 3.2em; height: 0.35em; border-radius: 99em; background: #d5d9de; margin: 0 auto 1.3em; }
+        .pf-sheet-t { font-family: var(--font-head); font-size: 1.7em; font-weight: 500; color: var(--navy-900); }
+        .pf-qr { width: 15.5em; margin: 1.1em auto 0.9em; padding: 1.3em; border: 1px solid var(--line); border-radius: 1.7em; color: #10233f; background: #fff; }
+        .pf-qr svg { display: block; width: 100%; height: auto; fill: currentColor; stroke: none; }
+        .pf-sheet .app-btn { margin-top: 1em; }
+
+        /* ---------- The full list ---------- */
+        .spec { padding: var(--sp-20) 0; scroll-margin-top: var(--nav-h, 67px); }
+        .spec-rows { border-bottom: 1px solid var(--teal-200); }
+        .spec-row { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; padding: 24px 0; border-top: 1px solid var(--teal-200); }
+        .spec-row summary { list-style: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; pointer-events: none; }
+        .spec-row summary::-webkit-details-marker { display: none; }
+        .spec-row h3 { font-family: var(--font-head); font-size: 19px; font-weight: 600; line-height: 1.3; color: var(--text-strong); margin: 0; }
+        .spec-chev { display: none; width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: var(--text-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
+        .spec-row[open] .spec-chev { transform: rotate(180deg); }
+        .spec-row ul { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: 40px; }
+        .spec-row li { position: relative; padding-left: 20px; margin-bottom: 9px; font-size: 15px; line-height: 1.45; color: var(--text-body); break-inside: avoid; }
+        .spec-row li::before { content: ""; position: absolute; left: 2px; top: 0.5em; width: 7px; height: 7px; border-radius: 50%; background: var(--teal-300); }
+
+        /* ---------- Devices and languages ---------- */
+        .kit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--sp-16); border: 1px solid var(--teal-200); border-radius: var(--r-lg); background: var(--white); overflow: hidden; }
+        .kit div { padding: var(--sp-8); }
+        .kit div + div { border-left: 1px solid var(--teal-200); }
+        .kit h3 { font-family: var(--font-head); font-size: 20px; font-weight: 600; color: var(--text-strong); margin: 0 0 6px; }
+        .kit p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-body); }
+
+        /* ---------- Steps + FAQ ---------- */
+        .sal-steps { padding: 76px 0; overflow: hidden; }
+        .sal-steps-list { list-style: none; margin: var(--sp-8) 0 0; padding: 0; display: grid; gap: 26px; }
+        .sal-step { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 20px; align-items: start; }
+        .sal-step .step-num { margin: 0; }
+        .sal-step h3 { font-family: var(--font-head); font-size: 20px; font-weight: 600; color: var(--text-strong); margin: 2px 0 6px; line-height: 1.3; }
+        .sal-step p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--text-body); }
+        .sal-faq { padding: var(--sp-20) 0; }
+        .sal-faq-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 64px; align-items: start; }
+        .sal-faq-grid .h2 { font-size: clamp(28px, 3.2vw, 40px); }
+        .sal-faq-grid .lede { margin-bottom: 0; }
+        .sal-faq-grid .lede a { color: var(--brand-teal); text-decoration: underline; text-underline-offset: 3px; }
+        .sal-faq .faq-item summary { padding: 12px 0; margin: -12px 0; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 1100px) {
+            .sal-hero-grid { gap: 40px; }
+            .feat-grid { grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; }
+            .feat--flip .feat-grid { grid-template-columns: 300px minmax(0, 1fr); }
+            .spec-row { grid-template-columns: 200px minmax(0, 1fr); gap: 28px; }
+            .spec-row ul { columns: 2; }
+            .sal-faq-grid { grid-template-columns: 260px minmax(0, 1fr); gap: 40px; }
+        }
+        @media (max-width: 900px) {
+            .sal-hero { padding: var(--sp-10) 0 var(--sp-16); }
+            .sal-hero-grid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); }
+            .feat, .spec, .sal-steps, .sal-faq { padding: 60px 0; }
+            .feat-grid { gap: 32px; }
+            .sal-faq-grid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+            .promise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--sp-6); }
+            .promise-grid li:nth-child(odd) { padding-left: 0; border-left: 0; }
+            .promise-grid li:nth-child(n + 3) { border-top: 1px solid rgba(255, 255, 255, 0.18); }
+        }
+        @media (max-width: 640px) {
+            .promise { padding: var(--sp-12) 0; }
+            .promise .h2 { margin-bottom: var(--sp-8); }
+            .promise-grid { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+            .promise-grid li, .promise-grid li + li { padding: var(--sp-5) 0; border-left: 0; }
+            .promise-grid li + li { border-top: 1px solid rgba(255, 255, 255, 0.18); }
+            .promise-built { margin-top: var(--sp-6); }
+            .hero-phone, .cap-pair { display: none; }
+            .sal-free { gap: 10px 20px; }
+            .sal-free li { font-size: 15px; }
+            .lineup { padding: 18px 18px 20px; border-radius: 24px; }
+            .feat, .spec, .sal-steps, .sal-faq { padding: 48px 0; }
+            .feat-grid, .feat--flip .feat-grid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+            .feat--flip .feat-visual { order: 0; }
+            .spec-row { display: block; padding: 0; }
+            .spec-row summary { pointer-events: auto; cursor: pointer; padding: 18px 0; align-items: center; }
+            .spec-row summary:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 2px; }
+            .spec-chev { display: block; }
+            .spec-row ul { columns: 1; padding-bottom: 14px; }
+            .dev--phone { max-width: 280px; }
+            .stack { max-width: 280px; }
+            .stack--side { max-width: 100%; }
+            .lang-cards { margin-top: 14px; }
+            .kit { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-12); }
+            .kit div + div { border-left: 0; border-top: 1px solid var(--teal-200); }
+            .kit div { padding: var(--sp-6); }
+            .sal-hero .ctas .btn-store { flex: 1 1 150px; justify-content: center; }
+        }
+        @media (max-width: 343px) {
+            .sal-free { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ci-caret { animation: none; }
+        }
+
+        /* ---------- Phone pass (640 and under) ---------- */
+        /* Each feature reads: heading, one line, the screen, then the top three points with the
+           rest behind "Show all". Screens are smaller, and the section names show only while
+           the page is moving, so the text keeps the full width. */
+        @media (max-width: 640px) {
+            .sal-hero { padding: 24px 0 36px; }
+            .sal-hero .lede { margin-bottom: 16px; }
+            .sal-free { margin-bottom: 20px; gap: 8px 18px; }
+            .sal-free li { font-size: 14.5px; gap: 8px; }
+            .sal-hero-more { margin-top: 14px; }
+            .sal-hero-grid { gap: 26px; }
+            .hero-devices { max-width: 330px; }
+            .dev-stand { display: none; }
+            .promise { padding: 36px 0; }
+            .promise .h2 { font-size: 20px; margin-bottom: 18px; max-width: none; }
+            .promise .h2 span { font-size: 54px; margin-bottom: 6px; }
+            .promise-grid { grid-template-columns: 1fr 1fr; column-gap: 18px; row-gap: 0; }
+            .promise-grid li, .promise-grid li + li { padding: 14px 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+            .promise-grid h3 { font-size: 15.5px; margin-bottom: 3px; }
+            .promise-grid p { font-size: 13px; line-height: 1.45; }
+            .promise-built { margin-top: 18px; font-size: 15.5px; }
+            .promise-note { font-size: 12.5px; }
+            .feat, .spec, .sal-steps, .sal-faq { padding: 40px 0; }
+            .feat, .spec { scroll-margin-top: 0; }
+            /* a section chosen from the map or the index settles in */
+            .feat.is-arrive > .container, .spec.is-arrive > .container { animation: sec-arrive 0.42s var(--ease) both; }
+            .sal-body .container { padding-right: var(--gutter); }
+            .feat-grid, .feat--flip .feat-grid { gap: 0; }
+            .feat-copy { display: contents; }
+            .feat-copy > * { order: 1; }
+            .feat-copy .h2 { font-size: clamp(23px, 6.4vw, 27px); margin-bottom: 8px; }
+            .feat-copy .lede { margin-bottom: 0; font-size: 15.5px; }
+            .feat-grid .feat-visual, .feat--flip .feat-grid .feat-visual { order: 2; margin: 22px 0 6px; }
+            .feat-copy .feat-list { order: 3; margin-top: 16px; gap: 10px; }
+            .feat-copy .feat-more { order: 4; }
+            .feat-copy .feat-cta, .feat-copy .feat-cta-note { order: 5; }
+            .feat-list li { font-size: 15px; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; }
+            .feat-list svg { width: 18px; height: 18px; }
+            .feat-list.is-clipped li:nth-child(n + 4) { display: none; }
+            .feat-more { display: inline-flex; align-items: center; gap: 6px; align-self: start; justify-self: start; margin-top: 12px; padding: 9px 14px 9px 12px; border: 1px solid var(--teal-200); border-radius: var(--r-pill); background: #fff; color: var(--brand-teal); font: 600 14px/1 var(--font-body, Inter, system-ui, sans-serif); cursor: pointer; }
+            .feat-more svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--ease); }
+            .feat-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+            .dev--phone, .stack { max-width: 236px; }
+            .stack--side { max-width: 300px; }
+            .stack--side .dev--phone { flex-basis: 236px; }
+            .shot-caption { margin-top: 12px; font-size: 12.5px; }
+            /* Section index on phones: small marks in the right margin, like the letters down the side
+               of a phone's contact list. They never sit on the text. Tap them and the names open out
+               beside your thumb; pick one, or press and slide and the page follows. A swipe that
+               starts on the marks still scrolls the page (touch-action: pan-y). */
+            .idx, .idx.is-shown { top: 0; right: 0; bottom: 0; left: auto; width: 0; z-index: 90; transform: none; }
+            .idx-rail { display: flex; flex-direction: column; align-items: flex-end; position: absolute; right: 0; top: 50%; padding: 14px 4px 14px 12px; transform: translateY(-50%); touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; transition: opacity 0.15s var(--ease); }
+            .idx-rail i { position: relative; display: block; width: 14px; height: 11px; }
+            .idx-rail i::after, .idx-list a::after { content: ""; position: absolute; right: 0; top: 50%; width: 5px; height: 2px; margin-top: -1px; border-radius: 2px; background: rgba(13, 35, 64, 0.28); transition: width 0.18s var(--ease), background-color 0.18s var(--ease); }
+            .idx-rail i.is-near::after, .idx-list a.is-near::after { width: 9px; background: rgba(13, 35, 64, 0.42); }
+            .idx-rail i.is-on::after, .idx-list a.is-on::after { width: 14px; height: 3px; margin-top: -1.5px; background: var(--brand-teal); }
+            .idx.is-open .idx-rail { opacity: 0; }
+            /* the first time the marks appear, a ripple runs down them once: they are there to be touched */
+            .idx-rail.is-wave i::after { animation: idx-wave 0.5s var(--ease) both; animation-delay: calc(var(--k, 0) * 32ms); transform-origin: right center; }
+            .idx-list { display: block; position: absolute; right: 0; top: 0; width: max-content; padding: 10px 34px 10px 20px; border-radius: 22px 0 0 22px; background: #fff; box-shadow: 0 0 0 1px rgba(13, 35, 64, 0.06), 0 14px 44px rgba(13, 35, 64, 0.22); opacity: 0; transform: translateX(14px); pointer-events: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: opacity 0.16s var(--ease), transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+            .idx.is-open .idx-list { opacity: 1; transform: none; pointer-events: auto; }
+            .idx-list li { align-items: center; height: var(--idx-row, 30px); }
+            .idx-list a, .idx-list a.is-near, .idx-list a.is-on { position: relative; padding: 0; border: 0; line-height: 1; -webkit-tap-highlight-color: transparent; }
+            .idx-list a { font-size: 13px; color: #5f6b78; transition: font-size 0.14s var(--ease), color 0.14s var(--ease); }
+            .idx-list a.is-near { font-size: 15px; color: #364250; }
+            .idx-list a.is-on { font-size: 20px; color: var(--brand-teal); }
+            .idx-list a.is-touch { color: var(--text-strong); }
+            .idx-list a.is-touch::after { background: var(--navy-900); width: 9px; }
+            .idx-list a::after { right: -30px; }
+            /* everything in one app: the page at a glance */
+            .eco { display: block; padding: 36px 0 30px; background: #fff; }
+            .eco .eyebrow { margin-bottom: 8px; }
+            .eco .h2 { font-size: clamp(23px, 6.4vw, 27px); margin: 0 0 4px; }
+            .eco-sub { margin: 0 0 20px; font-size: 14.5px; line-height: 1.5; color: var(--text-body); }
+            .eco-grid { list-style: none; margin: 0 -6px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; row-gap: 16px; }
+            .eco-grid li { flex: 0 0 25%; min-width: 0; }
+            .eco-grid a { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 2px; font-size: 12px; font-weight: 500; line-height: 1.25; text-align: center; color: var(--text-strong); -webkit-tap-highlight-color: transparent; }
+            .eco-ico { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 17px; background: var(--brand-mint); color: var(--brand-teal); transition: transform 0.15s var(--ease), background-color 0.15s var(--ease); }
+            .eco-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+            .eco-grid a:active .eco-ico { transform: scale(0.92); background: var(--teal-100); }
+            .eco-grid a:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 2px; border-radius: 12px; }
+            .sal-steps .feat-copy { display: block; }
+            .sal-step h3 { font-size: 17px; }
+            .sal-step p { font-size: 14.5px; }
+            .spec-row summary { padding: 14px 0; }
+            .sal-faq-grid { gap: 14px; }
+            .sal-faq .faq-item summary { padding: 15px 0; margin: 0; }
+            .kit { margin-top: 22px; border: 0; border-radius: 0; background: none; }
+            .kit > div, .kit > div + div { padding: 12px 0; border: 0; border-top: 1px solid rgba(13, 35, 64, 0.1); }
+            .kit h3 { font-size: 15.5px; margin-bottom: 2px; }
+            .kit p { font-size: 14px; line-height: 1.5; }
+        }
+        @media (min-width: 641px) { .feat-more, .eco, .idx-rail { display: none; } }
+        @keyframes idx-wave { 40% { transform: scaleX(2.4); background-color: var(--brand-teal); } }
+        @keyframes sec-arrive { from { opacity: 0.2; transform: translateY(12px); } }
+        @media (prefers-reduced-motion: reduce) { .idx-rail.is-wave i::after, .feat.is-arrive > .container, .spec.is-arrive > .container { animation: none; } .idx-list, .idx-rail { transition: none !important; } }
+
+        /* ==========================================================
+           FOR CLIENTS / FOR PROFESSIONALS: the same page kit as the
+           Salons page, plus the screens clients and artists see.
+           Every size inside a device is in em, so a screen scales
+           with its frame, exactly like the salon screens.
+           ========================================================== */
+
+        /* ---------- Hero: two phones side by side ---------- */
+        .hero-pair { width: 100%; max-width: 600px; margin: 0 auto; display: flex; align-items: flex-start; justify-content: center; gap: 5%; }
+        .hero-pair > .dev--phone { flex: 0 1 300px; min-width: 0; }
+        .hero-pair > .dev--phone + .dev--phone { margin-top: 64px; }
+        @media (max-width: 640px) { .hero-pair > .dev--phone + .dev--phone { display: none; } .hero-pair { max-width: 280px; } }
+
+        /* ---------- Dark status bar over a photo or a lock screen ---------- */
+        .scr--dark { background: #10233f; }
+        .scr--dark .app-status { color: #fff; position: absolute; left: 0; right: 0; top: 0; z-index: 4; }
+
+        /* ---------- Community feed ---------- */
+        .fd-hd { display: flex; align-items: center; justify-content: space-between; padding: 0.6em 1.6em 0.9em; flex-shrink: 0; }
+        .fd-hd b { font-family: var(--font-head); font-size: 1.85em; font-weight: 600; color: #1f3a4f; letter-spacing: -0.01em; }
+        .fd-search { display: flex; align-items: center; gap: 0.6em; background: #fff; border: 1px solid var(--line); border-radius: 99em; padding: 0.72em 1.1em; font-size: 1.1em; color: var(--mute); flex-shrink: 0; }
+        .fd-search svg { width: 1.25em; height: 1.25em; }
+        .fd-post { background: #fff; border: 1px solid var(--line); border-radius: 1.7em; overflow: hidden; box-shadow: 0 0.5em 1.4em rgba(13, 35, 64, 0.05); flex-shrink: 0; }
+        .fd-post-hd { display: flex; align-items: center; gap: 0.8em; padding: 1em 1.1em 0.7em; }
+        .fd-post-txt { margin: 0; padding: 0 1.1em 0.8em; font-size: 1.12em; line-height: 1.4; color: var(--navy-900); }
+        .fd-img { display: block; width: 100%; height: 15em; object-fit: cover; }
+        .fd-foot { display: flex; gap: 1.4em; padding: 0.75em 1.1em; font-size: 1.05em; color: var(--mute); align-items: center; }
+        .fd-foot span { display: inline-flex; align-items: center; gap: 0.35em; }
+        .fd-foot svg { width: 1.3em; height: 1.3em; }
+        .fd-foot .liked svg { color: #e0566e; fill: #e0566e; }
+        .fd-foot .fd-save { margin-left: auto; color: var(--brand-teal); }
+        .fd-foot .fd-save svg { fill: var(--brand-teal); color: var(--brand-teal); }
+        .tick-v { display: inline-flex; width: 1.05em; height: 1.05em; color: var(--brand-teal); vertical-align: -0.1em; }
+        .tick-v svg { width: 100%; height: 100%; stroke-width: 2.6; }
+
+        /* ---------- Map ---------- */
+        .mp { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #e9efe9; }
+        .mp-streets { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .dev .mp-streets { stroke: none; fill: none; }
+        .mp-streets .st { stroke: #fff; stroke-linecap: round; fill: none; }
+        .mp-streets .st--main { stroke: #fbe7b5; }
+        .mp-streets .park { fill: #cfe8cf; stroke: none; }
+        .mp-streets .water { fill: #c6def0; stroke: none; }
+        .mp-streets .blk { fill: #f4f6f2; stroke: none; }
+        .mp-top { position: absolute; left: 1.4em; right: 1.4em; top: 0.9em; z-index: 3; display: flex; flex-direction: column; gap: 0.7em; }
+        .mp-pin { position: absolute; z-index: 2; width: 2.7em; height: 2.7em; margin: -2.7em 0 0 -1.35em; }
+        .mp-pin i { position: absolute; inset: 0; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--brand-teal); box-shadow: 0 0.35em 0.8em rgba(13, 35, 64, 0.28); }
+        .mp-pin i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0.95em; height: 0.95em; margin: -0.475em 0 0 -0.475em; border-radius: 50%; background: #fff; }
+        .mp-pin--on { width: 3.4em; height: 3.4em; margin: -3.4em 0 0 -1.7em; }
+        .mp-pin--on i { background: #10233f; }
+        .mp-me { position: absolute; z-index: 2; width: 1.3em; height: 1.3em; margin: -0.65em 0 0 -0.65em; border-radius: 50%; background: #2f80ed; border: 0.22em solid #fff; box-shadow: 0 0 0 0.6em rgba(47, 128, 237, 0.18); }
+        .mp-sheet { position: absolute; left: 1.2em; right: 1.2em; bottom: 1em; z-index: 3; }
+        .mp-sheet .app-card { box-shadow: 0 1em 2.4em rgba(13, 35, 64, 0.16); }
+        .mp-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4em; margin-top: 0.8em; }
+        .mp-thumbs img { width: 100%; height: 4.6em; object-fit: cover; border-radius: 0.8em; display: block; }
+        .rate { display: inline-flex; align-items: center; gap: 0.2em; font-weight: 600; color: var(--navy-900); }
+        .rate svg { width: 1em; height: 1em; color: #f2b01e; fill: #f2b01e; stroke: #f2b01e; }
+
+        /* ---------- Profile and portfolio ---------- */
+        .pr-cover { height: 8.6em; flex-shrink: 0; background: linear-gradient(135deg, #0d7568 0%, #86d3c6 100%); position: relative; }
+        .pr-cover img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.92; }
+        .pr-top { position: absolute; left: 0; right: 0; top: 0; z-index: 3; }
+        .pr-top .app-status { color: #fff; }
+        .pr-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: -3.6em; padding: 0 1.6em; flex-shrink: 0; position: relative; z-index: 2; }
+        .pr-av { width: 6.6em; height: 6.6em; border-radius: 50%; object-fit: cover; border: 0.3em solid #fff; box-shadow: 0 0.5em 1.2em rgba(13, 35, 64, 0.18); background: var(--mint); }
+        .pr-name { margin-top: 0.4em; font-family: var(--font-head); font-size: 1.65em; font-weight: 600; color: var(--ink); line-height: 1.25; display: inline-flex; align-items: center; gap: 0.3em; }
+        .pr-role { font-size: 1.08em; color: var(--mute); margin-top: 0.15em; }
+        .pr-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6em; width: 100%; margin-top: 1em; }
+        .pr-stats div { background: #fff; border: 1px solid #dce8ec; border-radius: 1.2em; padding: 0.55em 0.4em; }
+        .pr-stats strong { display: block; font-family: var(--font-head); font-size: 1.45em; font-weight: 600; color: var(--navy-900); line-height: 1.25; }
+        .pr-stats span { display: block; font-size: 0.98em; color: var(--mute); }
+        .pr-btns { display: flex; gap: 0.7em; width: 100%; margin-top: 1em; }
+        .pr-btns > * { flex: 1; }
+        .pg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45em; flex-shrink: 0; }
+        .pg img { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 0.9em; display: block; background: var(--mint); }
+        .svc-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; font-size: 1.15em; color: var(--navy-900); padding: 0.55em 0; border-top: 1px solid #edf1f4; }
+        .svc-line:first-child { border-top: 0; }
+        .svc-line b { font-weight: 600; color: var(--brand-teal); }
+        .svc-line small { display: block; font-size: 0.86em; color: var(--mute); }
+
+        /* ---------- Chat ---------- */
+        .ch-hd { display: flex; align-items: center; gap: 0.9em; padding: 0.9em 1.6em 1em; border-bottom: 1px solid #e6edf1; flex-shrink: 0; background: rgba(255, 255, 255, 0.7); }
+        .ch-online { display: inline-flex; align-items: center; gap: 0.35em; }
+        .ch-online::before { content: ""; width: 0.6em; height: 0.6em; border-radius: 50%; background: #2bb673; }
+        .ch { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.7em; padding: 1em 1.6em 0.6em; overflow: hidden; }
+        .ch-b { max-width: 80%; padding: 0.72em 1em; border-radius: 1.4em; font-size: 1.12em; line-height: 1.4; }
+        .ch-b--in { align-self: flex-start; background: #f1f5f9; color: var(--navy-900); border-bottom-left-radius: 0.4em; }
+        .ch-b--out { align-self: flex-end; background: var(--brand-teal); color: #fff; border-bottom-right-radius: 0.4em; }
+        .ch-pic { align-self: flex-end; width: 8.6em; height: 8.6em; border-radius: 1.2em; object-fit: cover; display: block; }
+        .ch-offer { align-self: flex-start; width: 84%; background: #fff; border: 1px solid var(--mint-line); border-radius: 1.5em; padding: 1em 1.1em 1.1em; box-shadow: 0 0.6em 1.6em rgba(13, 117, 104, 0.12); }
+        .ch-offer-t { display: flex; align-items: center; gap: 0.5em; font-size: 1em; font-weight: 600; color: var(--brand-teal); text-transform: uppercase; letter-spacing: 0.06em; }
+        .ch-offer-t svg { width: 1.2em; height: 1.2em; }
+        .ch-offer .app-kv { padding: 0.32em 0; }
+        .ch-offer .app-btn { margin-top: 0.7em; }
+        .ch-offer--out { align-self: flex-end; }
+        .ch-input { display: flex; align-items: center; gap: 0.6em; margin: 0.2em 1.4em 1.2em; padding: 0.5em 0.5em 0.5em 1.2em; border: 1px solid var(--line); border-radius: 99em; font-size: 1.1em; color: var(--mute); background: #fff; flex-shrink: 0; }
+        .ch-input i { flex: 1; font-style: normal; }
+        .ch-send { width: 2.5em; height: 2.5em; border-radius: 50%; background: var(--brand-teal); color: #fff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .ch-send svg { width: 1.2em; height: 1.2em; }
+        .ch-sys { align-self: center; font-size: 1em; color: var(--brand-teal); background: var(--mint); padding: 0.35em 0.9em; border-radius: 99em; display: inline-flex; gap: 0.4em; align-items: center; }
+        .ch-sys svg { width: 1.1em; height: 1.1em; }
+
+        /* ---------- Picking a time ---------- */
+        .sl-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5em; flex-shrink: 0; }
+        .sl-day { text-align: center; padding: 0.55em 0; border-radius: 1.2em; border: 1px solid var(--line); background: #fff; }
+        .sl-day small { display: block; font-size: 0.95em; color: var(--mute); }
+        .sl-day b { display: block; font-family: var(--font-head); font-size: 1.5em; font-weight: 600; color: var(--navy-900); line-height: 1.2; }
+        .sl-day.on { background: #10233f; border-color: #10233f; }
+        .sl-day.on small, .sl-day.on b { color: #fff; }
+        .sl-times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55em; flex-shrink: 0; }
+        .sl-t { text-align: center; font-size: 1.1em; font-weight: 500; padding: 0.68em 0; border-radius: 99em; background: #fff; box-shadow: 0 0 0 1px #d9dee3; color: var(--navy-900); }
+        .sl-t.off { color: #5f6770; text-decoration: line-through; background: #f1f3f6; box-shadow: none; }
+        .sl-t.on { background: var(--mint); color: var(--brand-teal); box-shadow: 0 0 0 1.5px var(--brand-teal); font-weight: 600; }
+        .sl-legend { display: flex; gap: 1.2em; font-size: 0.98em; color: var(--mute); }
+        .sl-legend span { display: inline-flex; align-items: center; gap: 0.4em; }
+        .sl-legend i { width: 0.9em; height: 0.9em; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #d9dee3; }
+        .sl-legend .x i { background: #e6eaee; box-shadow: none; }
+
+        /* ---------- Paying ---------- */
+        .pm-row { display: flex; align-items: center; gap: 0.85em; padding: 0.78em 0.1em; border-top: 1px solid #edf1f4; font-size: 1.15em; color: var(--navy-900); }
+        .pm-row:first-child { border-top: 0; }
+        .pm-radio { width: 1.35em; height: 1.35em; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #b8c2cc; flex-shrink: 0; }
+        .pm-row.on .pm-radio { box-shadow: inset 0 0 0 0.4em var(--brand-teal); }
+        .pm-row.on { font-weight: 600; }
+        .pm-ico { width: 2.2em; height: 1.55em; border-radius: 0.35em; background: #eef2f6; display: inline-flex; align-items: center; justify-content: center; color: #33475b; flex-shrink: 0; }
+        .pm-ico svg { width: 1.15em; height: 1.15em; }
+        .pm-sub { margin-left: auto; font-size: 0.86em; color: var(--mute); font-weight: 400; white-space: nowrap; }
+        .pm-row.on .pm-sub { color: var(--brand-teal); font-weight: 500; }
+        .paid-tag { display: inline-flex; align-items: center; gap: 0.35em; font-size: 12px; font-weight: 600; color: var(--brand-teal); background: var(--mint); border-radius: 99px; padding: 3px 9px; }
+        .paid-tag svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* ---------- AR try-on ---------- */
+        .ar { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #1c2633; }
+        .ar > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .ar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 35, 63, 0.45) 0, rgba(16, 35, 63, 0) 22%, rgba(16, 35, 63, 0) 62%, rgba(16, 35, 63, 0.6) 100%); }
+        .ar-chip { position: absolute; z-index: 3; top: 3.4em; left: 50%; transform: translateX(-50%); background: rgba(16, 35, 63, 0.72); color: #fff; font-size: 1.05em; font-weight: 500; padding: 0.45em 1em; border-radius: 99em; white-space: nowrap; display: flex; gap: 0.45em; align-items: center; }
+        .ar-chip svg { width: 1.2em; height: 1.2em; color: #86d3c6; }
+        .ar-frame { position: absolute; z-index: 2; inset: 21% 13% 30%; }
+        .ar-frame i { position: absolute; width: 2.6em; height: 2.6em; border: 0.28em solid #fff; opacity: 0.92; }
+        .ar-frame i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-radius: 1em 0 0 0; }
+        .ar-frame i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-radius: 0 1em 0 0; }
+        .ar-frame i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 1em; }
+        .ar-frame i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-radius: 0 0 1em 0; }
+        .ar-dock { position: absolute; z-index: 3; left: 0; right: 0; bottom: 1.3em; display: flex; flex-direction: column; align-items: center; gap: 0.8em; }
+        .ar-name { color: #fff; font-family: var(--font-head); font-size: 1.3em; font-weight: 600; }
+        .ar-sws { display: flex; gap: 0.75em; }
+        .ar-sw { width: 3.3em; height: 3.3em; border-radius: 50%; border: 0.25em solid #fff; box-shadow: 0 0.2em 0.6em rgba(0, 0, 0, 0.28); background-size: cover; background-position: center; }
+        .ar-sw.on { box-shadow: 0 0 0 0.24em var(--brand-teal), 0 0.2em 0.6em rgba(0, 0, 0, 0.28); }
+        .ar-row { display: flex; gap: 0.7em; }
+        .ar-row .app-btn { font-size: 1.12em; padding: 0.7em 1.3em; }
+        .ar-row .app-btn--ghost { background: rgba(255, 255, 255, 0.94); }
+
+        /* ---------- Reviews ---------- */
+        .stars { display: flex; gap: 0.4em; color: #f2b01e; }
+        .stars svg { width: 2.3em; height: 2.3em; fill: currentColor; stroke: currentColor; stroke-width: 1; }
+        .stars--sm { gap: 0.15em; }
+        .stars--sm svg { width: 1.15em; height: 1.15em; }
+        .rv-field { border: 1px solid var(--line); border-radius: 1.4em; padding: 0.9em 1.1em; font-size: 1.12em; line-height: 1.45; color: var(--navy-900); background: #fff; }
+        .rv-done { display: flex; align-items: center; gap: 0.6em; font-size: 1.05em; color: var(--brand-teal); font-weight: 500; }
+        .rv-done svg { width: 1.3em; height: 1.3em; }
+
+        /* ---------- Invite a friend ---------- */
+        .rf-gift { width: 6.6em; height: 6.6em; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 1.5px var(--mint-line); color: var(--brand-teal); display: flex; align-items: center; justify-content: center; margin: 0.8em auto 0.2em; flex-shrink: 0; }
+        .rf-gift svg { width: 3em; height: 3em; stroke-width: 1.6; }
+        .rf-t { text-align: center; font-family: var(--font-head); font-size: 1.85em; font-weight: 600; line-height: 1.2; color: var(--navy-900); }
+        .rf-code { display: flex; align-items: center; justify-content: space-between; border: 1.5px dashed #86c9bd; background: #f3fbf9; border-radius: 1.4em; padding: 0.9em 1.1em; flex-shrink: 0; }
+        .rf-code b { font-family: var(--font-head); font-size: 1.6em; font-weight: 600; letter-spacing: 0.12em; color: var(--brand-teal); }
+        .rf-code span { font-size: 1.05em; font-weight: 600; color: var(--navy-900); }
+        .rf-steps { display: grid; gap: 0.7em; }
+        .rf-steps div { display: flex; gap: 0.8em; align-items: flex-start; font-size: 1.1em; line-height: 1.4; color: var(--navy-900); }
+        .rf-steps .app-num { font-size: 0.95em; }
+
+        /* ---------- Working hours (professionals) ---------- */
+        .av-row { display: flex; align-items: center; gap: 0.9em; padding: 0.7em 0; border-top: 1px solid #edf1f4; }
+        .av-row:first-child { border-top: 0; }
+        .av-day { width: 2.6em; font-weight: 600; font-size: 1.18em; color: var(--ink); }
+        .av-hrs { flex: 1; min-width: 0; font-size: 1.1em; color: var(--navy-900); }
+        .av-hrs small { display: block; font-size: 0.88em; color: var(--mute); }
+        .av-hrs.off { color: #687079; }
+
+        /* ---------- Lock screen with reminders ---------- */
+        .nt-scr { background: linear-gradient(165deg, #173a57 0%, #0d5f57 70%, #2a8f82 100%); }
+        .nt-scr .app-status { color: #fff; }
+        .nt-clock { text-align: center; color: #fff; margin-top: 1.6em; flex-shrink: 0; }
+        .nt-clock small { display: block; font-size: 1.2em; opacity: 0.85; }
+        .nt-clock b { display: block; font-family: var(--font-head); font-size: 5em; font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; }
+        .nt-list { display: flex; flex-direction: column; gap: 0.7em; padding: 2em 1.2em 0; }
+        .nt { background: rgba(255, 255, 255, 0.9); border-radius: 1.5em; padding: 0.9em 1em; display: flex; gap: 0.8em; align-items: flex-start; box-shadow: 0 0.4em 1.2em rgba(0, 0, 0, 0.12); }
+        .nt img { width: 2.6em; height: 2.6em; border-radius: 0.7em; background: #fff; object-fit: contain; flex-shrink: 0; box-shadow: 0 0 0 1px #e1e7ec; padding: 0.25em; box-sizing: border-box; }
+        .nt div { flex: 1; min-width: 0; }
+        .nt-top { display: flex; justify-content: space-between; gap: 0.6em; font-size: 0.95em; color: var(--mute); text-transform: uppercase; letter-spacing: 0.04em; }
+        .nt b { display: block; font-size: 1.12em; font-weight: 600; color: var(--ink); margin-top: 0.1em; }
+        .nt p { margin: 0.1em 0 0; font-size: 1.05em; line-height: 1.35; color: var(--navy-900); }
+
+        /* ---------- Posting to the community (professionals) ---------- */
+        .cp-img { display: block; width: 100%; height: 15.5em; object-fit: cover; border-radius: 1.4em; flex-shrink: 0; }
+        .cp-txt { font-size: 1.15em; line-height: 1.45; color: var(--navy-900); }
+        .cp-caret { display: inline-block; width: 1.5px; height: 1.1em; background: var(--brand-teal); vertical-align: -0.15em; margin-left: 0.05em; animation: ci-blink 1.1s steps(1) infinite; }
+
+        /* ---------- Small extras ---------- */
+        .feat-story { margin: var(--sp-6) 0 0; padding: 18px 20px; border-radius: 16px; background: #fff; border: 1px solid #cfe6e1; font-size: 15px; line-height: 1.6; color: var(--text-body); }
+        .feat-story b { color: var(--text-strong); }
+        .feat-fine { margin: var(--sp-4) 0 0; font-size: 13px; line-height: 1.5; color: var(--gray-500, #7a7e84); }
+        .side-card .paid-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+        /* ---------- How Jovée Link gives back: the community section ---------- */
+        .give { padding: 84px 0; background: #fff; scroll-margin-top: var(--nav-h, 67px); }
+        .give .section-head { max-width: 760px; margin: 0 0 40px; }
+        .give .section-head .h2 { font-size: clamp(28px, 3.2vw, 40px); margin-bottom: var(--sp-4); }
+        .give-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+        .give-grid li { background: var(--brand-mint); border: 1px solid #cfe6e1; border-radius: 20px; padding: 24px 22px 26px; }
+        .give-ico { width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--brand-teal); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1px #cfe6e1; margin-bottom: 16px; }
+        .give-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .give-grid h3 { font-family: var(--font-head); font-size: 19px; font-weight: 600; line-height: 1.3; margin: 0 0 8px; color: var(--text-strong); }
+        .give-grid p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-body); }
+        .give-close { margin: 32px 0 0; max-width: 62ch; font-size: 16px; line-height: 1.6; color: var(--text-body); }
+        .give-close b { color: var(--text-strong); }
+        @media (max-width: 1100px) { .give-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 640px) {
+            .give { padding: 56px 0; }
+            .give .section-head { margin-bottom: 26px; }
+            .give-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+            .give-grid li { padding: 18px 18px 20px; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; }
+            .give-ico { width: 40px; height: 40px; margin: 0; grid-row: span 2; }
+            .give-grid h3 { font-size: 17px; margin-bottom: 4px; }
+            .give-grid p { font-size: 14.5px; }
+        }
+
+        /* demo controls answer a tap (see demo.js) */
+        .demo-tap { cursor: pointer; }
+    </style>
     <style>@media (max-width: 640px) and (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.joveelink.com/for-artists#webpage",
+      "url": "https://www.joveelink.com/for-artists",
+      "name": "Nail Artists in Charlotte: Free Profile & Bookings | Jovée Link",
+      "description": "Free for Charlotte nail artists: a portfolio that books work, your own hours, booking requests, chat offers, AR try-on and payouts through Stripe.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://www.joveelink.com/#website"
+      },
+      "about": {
+        "@id": "https://www.joveelink.com/#app"
+      },
+      "breadcrumb": {
+        "@id": "https://www.joveelink.com/for-artists#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.joveelink.com/for-artists#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Jovée Link",
+          "item": "https://www.joveelink.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "For professionals",
+          "item": "https://www.joveelink.com/for-artists"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.joveelink.com/for-artists#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Jovée Link free for nail artists?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It’s free to download and free to use, with no paperwork and no approval queue. Your clients pay no booking fee. If clients pay you in the app, Stripe’s processing fee applies, and Jovée Link currently adds no platform fee on top."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to work in a salon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Artists connect to a salon before going live in the app. It keeps the community high quality and helps clients find you in the right place. Search for your salon and ask to join, or accept its invite. If your salon isn’t on Jovée Link yet, invite them or email support@joveear.ai."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get paid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Set up payouts through Stripe inside the app, and give your business and bank details to Stripe directly. After an appointment you send an itemized bill, the client pays in the app, and payouts land in your bank on your Stripe schedule. If a client pays in person, mark the appointment as paid."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can my clients pay later?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Clients can choose Klarna at checkout and get their set today, with Afterpay or Cash App Pay where available. For you it works like any other in-app payment. Klarna’s standard terms apply to the client."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who owns my photos and posts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You do. You keep ownership of the posts, photos and portfolio work you share, and you give Jovee AR LLC permission to show them in the app and to promote the service, as the Terms of Service explain."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I choose which bookings I take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You set which days you work, your hours and how many clients you take, and clients can only book inside that availability. You get a notification for every request and can confirm or decline it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do clients find me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the community feed when you post, through your salon on the map and on its page, and anywhere you share your profile link or QR code. Clients can also try looks on their own hand with AR Nail Preview from your profile."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which languages does it support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "English, Spanish and Vietnamese."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Jovée Link only in Charlotte?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jovée Link is live in Charlotte, NC and is growing city by city."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body>
 
@@ -48,6 +982,7 @@
                 <a href="/for-artists" aria-current="page">For professionals</a>
                 <a href="/for-salons">For salons</a>
                 <a href="/try-on" data-tt-track="nav_ar_tryon">AR Try On</a>
+                <a href="/blog" data-tt-track="nav_blog">Blog</a>
             </nav>
             <div class="nav-cta">
                 <a href="/#belong" class="btn btn-primary btn-sm" data-tt-track="nav_join">
@@ -68,6 +1003,7 @@
         <a href="/for-artists" aria-current="page"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg></span><span class="mm-txt"><strong>For professionals</strong><small>Your portfolio, clients and bookings</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
         <a href="/for-salons"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg></span><span class="mm-txt"><strong>For salons</strong><small>Run your salon in one free app</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
         <a href="/try-on" data-tt-track="nav_ar_tryon"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span><span class="mm-txt"><strong>AR Try On</strong><small>See a look on your own hands</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="/blog" data-tt-track="nav_blog"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><span class="mm-txt"><strong>Blog</strong><small>Nail ideas, trends and guides</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
         <div class="mm-foot">
             <p>Join the community. Free on iPhone and Android.</p>
             <div class="mm-stores">
@@ -83,104 +1019,785 @@
         </div>
     </nav>
 
+    <!-- Icons used on this page (Lucide, ISC licence) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+            <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+            <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+            <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+            <symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+            <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+            <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></symbol>
+            <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+            <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+            <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+            <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+            <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+            <symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+            <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+            <symbol id="i-messages" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></symbol>
+            <symbol id="i-images" viewBox="0 0 24 24"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></symbol>
+            <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+            <symbol id="i-cal-check" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+            <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+            <symbol id="i-hand-heart" viewBox="0 0 24 24"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/></symbol>
+            <symbol id="i-list" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol>
+            <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+            <symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></symbol>
+            <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+            <symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+        </defs>
+    </svg>
+
     <!-- HERO -->
-    <section class="page-hero">
-        <div class="container">
-            <span class="eyebrow">For nail artists in Charlotte</span>
-            <h1 class="h1">Your work, your prices, your hours.</h1>
-            <p class="lede">Build a profile that shows what you can actually do, set the services and hours you want to work, and take bookings without a phone call. Join the artists already sharing their work in Charlotte. Free to join.</p>
-            <div class="ctas">
-                <a href="https://apps.apple.com/us/app/jovee-link/id6755535426" target="_blank" rel="noopener noreferrer" class="btn-store" data-tt-track="artist_hero_appstore" aria-label="Download on the App Store">
-                    <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                    <span class="btn-store-text"><small>Download on the</small> <strong>App Store</strong></span>
-                </a>
-                <a href="https://play.google.com/store/apps/details?id=com.joveelink.app" target="_blank" rel="noopener noreferrer" class="btn-store" data-tt-track="artist_hero_playstore" aria-label="Get it on Google Play">
-                    <svg viewBox="0 0 24 24"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199 2.302 2.302a1 1 0 0 1 0 1.38l-2.302 2.302L15.395 12l2.303-2.492zM5.864 2.658l10.937 6.333-2.302 2.302L5.864 2.658z"/></svg>
-                    <span class="btn-store-text"><small>Get it on</small> <strong>Google Play</strong></span>
-                </a>
+    <section class="sal-hero">
+        <div class="container sal-hero-grid">
+            <div>
+                <span class="eyebrow">Free for nail professionals in Charlotte</span>
+                <h1 class="h1">Your craft, your clients, your community.</h1>
+                <p class="lede">A free profile that shows your real work, bookings that fit the hours you choose, chats that turn into appointments, and a community of Charlotte nail professionals who get what you do.</p>
+                <ul class="sal-free">
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg>Free to join</li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your hours</li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg>You own your work</li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg>Klarna for clients</li>
+                </ul>
+                <div class="ctas">
+                    <a href="https://apps.apple.com/us/app/jovee-link/id6755535426" target="_blank" rel="noopener noreferrer" class="btn-store" data-tt-track="artist_hero_appstore" aria-label="Download on the App Store">
+                        <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                        <span class="btn-store-text"><small>Download on the</small> <strong>App Store</strong></span>
+                    </a>
+                    <a href="https://play.google.com/store/apps/details?id=com.joveelink.app" target="_blank" rel="noopener noreferrer" class="btn-store" data-tt-track="artist_hero_playstore" aria-label="Get it on Google Play">
+                        <svg viewBox="0 0 24 24"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199 2.302 2.302a1 1 0 0 1 0 1.38l-2.302 2.302L15.395 12l2.303-2.492zM5.864 2.658l10.937 6.333-2.302 2.302L5.864 2.658z"/></svg>
+                        <span class="btn-store-text"><small>Get it on</small> <strong>Google Play</strong></span>
+                    </a>
+                </div>
+                <a class="sal-hero-more" href="#profile">See everything you get</a>
+            </div>
+            <div class="sal-hero-visual">
+                <div class="hero-pair">
+                    <div class="dev dev--phone" role="img" aria-label="A nail artist's home screen in Jovée Link: today's bookings, rating and reviews, and the next clients">
+                        <div class="dev-frame">
+                            <div class="scr hm" aria-hidden="true">
+                                <div class="app-status"><b>9:41</b><i></i></div>
+                                <div class="hm-hello"><b>Welcome, Maya</b><span class="hm-bell"><svg><use href="#i-bell"/></svg></span></div>
+                                <div class="app-body">
+                                    <div class="app-card hm-today"><span>Today</span><strong>5 Bookings</strong></div>
+                                    <div class="app-tiles" style="--n:2">
+                                        <div class="app-tile"><span>Rating</span><strong class="teal">4.9</strong></div>
+                                        <div class="app-tile"><span>Reviews</span><strong>128</strong></div>
+                                    </div>
+                                    <div class="app-sec"><span class="app-badge app-badge--sm"><svg><use href="#i-cal"/></svg></span><b>Up next</b></div>
+                                    <div class="app-card"><div class="app-row"><img class="app-av" src="assets/v2/img/avatar-client-auburn.webp" alt="" width="240" height="240" decoding="async"><div class="app-main"><div class="app-name">Elena Moore</div><div class="app-meta">Gel extensions &middot; 10:30 AM</div></div><span class="app-pill">Confirmed</span></div></div>
+                                    <div class="app-card"><div class="app-row"><img class="app-av" src="assets/v2/img/avatar-client-latina.webp" alt="" width="240" height="240" decoding="async"><div class="app-main"><div class="app-name">Camila Reyes</div><div class="app-meta">Custom nail art &middot; 1:00 PM</div></div><span class="app-pill">Confirmed</span></div></div>
+                                </div>
+                                <div class="app-tabs"><span class="on"><svg><use href="#i-home"/></svg>Home</span><span><svg><use href="#i-clock"/></svg>Schedule</span><span><svg><use href="#i-cal"/></svg>Bookings</span><span><svg><use href="#i-chat"/></svg>Chat</span><span><svg><use href="#i-user"/></svg>Profile</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dev dev--phone" role="img" aria-label="A new booking request with the client's reference photo, and buttons to confirm or decline">
+                        <div class="dev-frame">
+                            <div class="scr" aria-hidden="true">
+                                <div class="app-status"><b>9:41</b><i></i></div>
+                                <div class="app-hd"><span class="app-circ"><svg><use href="#i-back"/></svg></span><span class="app-hd-t">New request</span><span></span></div>
+                                <div class="app-body">
+                                    <div class="app-card">
+                                        <div class="app-row"><img class="app-av" src="assets/v2/img/avatar-client-southasian.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><div class="app-main"><div class="app-name">Priya S.</div><div class="app-meta">New client</div></div><span class="app-pill app-pill--amber">Pending</span></div>
+                                        <div class="app-rule" style="margin:0.9em 0 0.3em"></div>
+                                        <div class="app-kv"><span>Service</span><b>Chrome French</b></div>
+                                        <div class="app-kv"><span>When</span><b>Sat, 2:00 PM</b></div>
+                                    </div>
+                                    <div class="app-label">Her reference photo</div>
+                                    <img class="cp-img" style="height:12em" src="assets/v2/img/nails-chrome-french-360.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+                                    <div class="app-btns"><div class="app-btn">Confirm</div><div class="app-btn app-btn--ghost">Decline</div></div>
+                                    <div class="app-sub" style="text-align:center">A chat with Priya opens when you reply.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="shot-caption">Your day at a glance<span class="cap-pair">, and a new request</span>. Example accounts.</p>
             </div>
         </div>
     </section>
 
-    <!-- FEATURES -->
-    <section>
+    <!-- PROMISE STRIP -->
+    <section class="promise">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Everything you get</span>
-                <h2 class="h2">A shopfront that does the boring parts for you.</h2>
-                <p class="lede">Your profile is your business. Portfolio, prices, availability and reviews all on one page, plus the reminders, chase-ups and receipts that used to eat your evening.</p>
+            <h2 class="h2"><span>Free.</span> Your profile, your portfolio and every booking.</h2>
+            <ul class="promise-grid">
+                <li><h3>Free to join</h3><p>Free to download and free to use. No paperwork and no approval queue.</p></li>
+                <li><h3>Your work stays yours</h3><p>You keep ownership of the photos and posts you share.</p></li>
+                <li><h3>No fees for your clients</h3><p>Jov&eacute;e Link doesn&rsquo;t charge your clients a booking or service fee.</p></li>
+                <li><h3>Clients can pay later</h3><p>With Klarna at checkout, more clients say yes today.</p></li>
+            </ul>
+            <p class="promise-built">Built to give control back to nail professionals: your craft, your voice, your business, and a community that puts the people behind the table first.</p>
+            <p class="promise-note">If clients pay in the app, Stripe&rsquo;s processing fee applies. Jov&eacute;e Link currently adds no platform fee on top. Klarna&rsquo;s standard terms apply.</p>
+        </div>
+    </section>
+
+    <!-- EVERYTHING IN ONE APP: the page at a glance, phones only -->
+    <section class="eco" id="one-app" aria-labelledby="eco-title">
+        <div class="container">
+            <span class="eyebrow">One app</span>
+            <h2 class="h2" id="eco-title">Everything your craft runs on.</h2>
+            <p class="eco-sub">Tap one to see it.</p>
+            <ul class="eco-grid">
+                <li><a href="#profile"><span class="eco-ico"><svg aria-hidden="true"><use href="#i-images"/></svg></span><span>Portfolio</span></a></li>
+                <li><a href="#community"><span class="eco-ico"><svg aria-hidden="true"><use href="#i-messages"/></svg></span><span>Community</span></a></li>
+                <li><a href="#hours"><span class="eco-ico"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><span>Your hours</span></a></li>
+                <li><a href="#requests"><span class="eco-ico"><svg aria-hidden="true"><use href="#i-cal-check"/></svg></span><span>Bookings</span></a></li>
+                <li><a href="#chat"><span class="eco-ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><span>Chat offers</span></a></li>
+                <li><a href="#try-on"><span class="eco-ico"><svg aria-hidden="true"><use href="#i-sparkles"/></svg></span><span>AR try-on</span></a></li>
+                <li><a href="#get-paid"><span class="eco-ico"><svg aria-hidden="true"><use href="#i-receipt"/></svg></span><span>Get paid</span></a></li>
+                <li><a href="#reminders"><span class="eco-ico"><svg aria-hidden="true"><use href="#i-bell"/></svg></span><span>Reminders</span></a></li>
+                <li><a href="#salon"><span class="eco-ico"><svg aria-hidden="true"><use href="#i-store"/></svg></span><span>Your salon</span></a></li>
+                <li><a href="#difference"><span class="eco-ico"><svg aria-hidden="true"><use href="#i-hand-heart"/></svg></span><span>Giving back</span></a></li>
+                <li><a href="#everything"><span class="eco-ico"><svg aria-hidden="true"><use href="#i-list"/></svg></span><span>Full list</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- FEATURES, WITH THE PAGE INDEX BESIDE THEM -->
+    <div class="sal-body">
+        <nav class="idx" id="page-index" aria-label="On this page">
+            <ol class="idx-list">
+                <li><a href="#profile">Portfolio</a></li>
+                <li><a href="#community">Get found</a></li>
+                <li><a href="#hours">Your hours</a></li>
+                <li><a href="#requests">Bookings</a></li>
+                <li><a href="#chat">Chat offers</a></li>
+                <li><a href="#try-on">AR try-on</a></li>
+                <li><a href="#get-paid">Get paid</a></li>
+                <li><a href="#reminders">Reminders</a></li>
+                <li><a href="#salon">Your salon</a></li>
+                <li><a href="#difference">Giving back</a></li>
+                <li><a href="#everything">Full list</a></li>
+            </ol>
+            <div class="idx-rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </nav>
+
+    <!-- 1. PROFILE AND PORTFOLIO -->
+    <section class="feat feat--tint feat--flip" id="profile">
+        <div class="container feat-grid">
+            <div class="feat-copy">
+                <span class="eyebrow">Your profile</span>
+                <h2 class="h2">A portfolio that books work.</h2>
+                <p class="lede">Your profile is your shopfront. Photos of your sets, your services and prices, your specialties and your reviews, all on one page that clients can open from a link or a QR code.</p>
+                <ul class="feat-list">
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>A portfolio of your real work, so clients book you for your style.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Your services with prices, and the specialties you&rsquo;re known for.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Reviews from completed appointments, right next to your work.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Share your profile anywhere with a link or a QR code.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>AR Nail Preview on your profile, so clients can try your looks on their own hand.</span></li>
+                </ul>
             </div>
-            <div class="feature-grid">
-                <div class="feature-tile reveal">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            <div class="feat-visual">
+                <div class="stack">
+                    <div class="dev dev--phone" role="img" aria-label="A nail artist's own profile: rating, services with prices, and a grid of her work, with buttons to edit and share">
+                        <div class="dev-frame">
+                            <div class="scr" aria-hidden="true" style="background:#fff">
+                                <div class="pr-cover"><img src="assets/v2/img/salon-together-800.webp" alt="" width="800" height="584" loading="lazy" decoding="async"><div class="pr-top"><div class="app-status"><b>9:41</b><i></i></div></div></div>
+                                <div class="pr-head">
+                                    <img class="pr-av" src="assets/v2/img/avatar-artist-curly.webp" alt="" width="240" height="240" loading="lazy" decoding="async">
+                                    <div class="pr-name">Destiny Cole <span class="tick-v"><svg><use href="#i-badge-check"/></svg></span></div>
+                                    <div class="pr-role">Chrome &amp; French &middot; Plaza Midwood</div>
+                                    <div class="pr-btns"><div class="app-btn app-btn--mint">Edit profile</div><div class="app-btn"><svg><use href="#i-share"/></svg>Share</div></div>
+                                </div>
+                                <div class="app-body" style="padding-top:1.1em">
+                                    <div class="app-card" style="padding:0.5em 1.1em">
+                                        <div class="svc-line"><span>Chrome French<small>45 min</small></span><b>$55</b></div>
+                                        <div class="svc-line"><span>Gel manicure<small>45 min</small></span><b>$45</b></div>
+                                    </div>
+                                    <div class="pg">
+                                        <img src="assets/v2/img/nails-chrome-french-160.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
+                                        <img src="assets/v2/img/nails-micro-french-360.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+                                        <img src="assets/v2/img/nails-pearl-chrome-360.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+                                        <img src="assets/v2/img/nails-cherry-chrome-160.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
+                                        <img src="assets/v2/img/nails-cat-eye-360.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+                                        <img src="assets/v2/img/nails-baby-boomer-160.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <h3>A portfolio that books work</h3>
-                    <p>Photos of your sets, your services with prices, your specialties and your reviews, all on one page clients can open from a link or QR code.</p>
                 </div>
-                <div class="feature-tile reveal">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                    </div>
-                    <h3>You decide when you work</h3>
-                    <p>Set each day as available or off, with your own hours and how many clients you take. Clients only see slots inside your real availability.</p>
-                </div>
-                <div class="feature-tile reveal">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="7" y1="15" x2="12" y2="15"/></svg>
-                    </div>
-                    <h3>Bill for what you actually did</h3>
-                    <p>Finish the appointment, add the lines, send it. The client pays in the app or you mark it paid in person. Add-ons get billed with the rest, so there are no awkward adjustments.</p>
-                </div>
-                <div class="feature-tile reveal">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                    </div>
-                    <h3>Turn a chat into a booking</h3>
-                    <p>Send a client an offer in the conversation with your price and a time. They accept in-chat and the booking is made.</p>
-                </div>
-                <div class="feature-tile reveal">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 0 0 2.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 0 0 3.75.614"/></svg>
-                    </div>
-                    <h3>Work inside a real salon</h3>
-                    <p>Search salons near you and ask to join their team. The salon takes bookings and hands the right ones to you: a professional home for your work, not a marketplace of strangers.</p>
-                </div>
-                <div class="feature-tile reveal">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/></svg>
-                    </div>
-                    <h3>The app chases for you</h3>
-                    <p>Appointment reminders 24 and 2 hours out, review prompts after, and messages that bring quiet clients back, all sent automatically. You show up, the app does the rest.</p>
-                </div>
+                <p class="shot-caption">Your profile, as clients see it. Example account.</p>
             </div>
         </div>
     </section>
+
+    <!-- 2. COMMUNITY: GET FOUND -->
+    <section class="feat" id="community">
+        <div class="container feat-grid">
+            <div class="feat-copy">
+                <span class="eyebrow">Get found</span>
+                <h2 class="h2">Get found by clients who love your style.</h2>
+                <p class="lede">Post your sets to the community feed the way you already do on social media, except here every post is connected to you, your chair and your open times. Clients nearby follow you, save your work and book you when they&rsquo;re ready.</p>
+                <ul class="feat-list">
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Share photo and video posts of your work with Charlotte&rsquo;s nail community.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Clients find you in the feed, on the map and on your salon&rsquo;s page.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Join Discussions with clients and other nail professionals.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Share knowledge and grow alongside people who understand your craft.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Marketing that costs nothing but the photos you already take.</span></li>
+                </ul>
+            </div>
+            <div class="feat-visual">
+                <div class="stack">
+                    <div class="dev dev--phone" role="img" aria-label="Posting a new set to the Jovée Link community: a photo of chrome French nails with a caption and topic tags">
+                        <div class="dev-frame">
+                            <div class="scr" aria-hidden="true">
+                                <div class="app-status"><b>9:41</b><i></i></div>
+                                <div class="app-hd"><span class="app-circ"><svg><use href="#i-x"/></svg></span><span class="app-hd-t">New post</span><span></span></div>
+                                <div class="app-body">
+                                    <div class="app-row"><img class="app-av" src="assets/v2/img/avatar-artist-curly.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><div class="app-main"><div class="app-name">Destiny Cole</div><div class="app-meta">Posting to the community</div></div></div>
+                                    <img class="cp-img" src="assets/v2/img/nails-pearl-chrome-360.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+                                    <div class="cp-txt">Pearl chrome over a soft pink base. Booking for the holidays now<i class="cp-caret"></i></div>
+                                    <div class="app-chips"><span class="app-chip" style="background:var(--mint);color:var(--brand-teal);box-shadow:0 0 0 1px var(--mint-line)">Chrome</span><span class="app-chip">Nail art</span><span class="app-chip">Holiday</span></div>
+                                    <div class="app-btn" style="margin-top:auto;margin-bottom:1.4em">Post to the community</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="shot-caption">Share a set with the community. Example post.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. YOUR HOURS -->
+    <section class="feat feat--tint feat--flip" id="hours">
+        <div class="container feat-grid">
+            <div class="feat-copy">
+                <span class="eyebrow">Your hours</span>
+                <h2 class="h2">You decide when you work.</h2>
+                <p class="lede">Set each day as available or off, with your own hours and how many clients you take. Clients only ever see slots inside the availability you set.</p>
+                <ul class="feat-list">
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Turn each day on or off.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Your own hours for every day you work.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Choose how many clients you take in a day.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Clients can only book inside your availability. No 9 PM surprises.</span></li>
+                </ul>
+            </div>
+            <div class="feat-visual">
+                <div class="stack">
+                    <div class="dev dev--phone" role="img" aria-label="Weekly availability: each day switched on or off, with working hours and the number of clients for that day">
+                        <div class="dev-frame">
+                            <div class="scr" aria-hidden="true">
+                                <div class="app-status"><b>9:41</b><i></i></div>
+                                <div class="app-hd"><span class="app-circ"><svg><use href="#i-back"/></svg></span><span class="app-hd-t">Availability</span><span></span></div>
+                                <div class="app-body">
+                                    <div class="app-sub">Clients only see times inside these hours.</div>
+                                    <div class="app-card" style="padding:0.3em 1.1em">
+                                        <div class="av-row"><span class="av-day">Mon</span><span class="av-hrs off">Day off</span><span class="app-toggle"></span></div>
+                                        <div class="av-row"><span class="av-day">Tue</span><span class="av-hrs">10:00 AM to 6:00 PM<small>Up to 6 clients</small></span><span class="app-toggle on"></span></div>
+                                        <div class="av-row"><span class="av-day">Wed</span><span class="av-hrs">10:00 AM to 6:00 PM<small>Up to 6 clients</small></span><span class="app-toggle on"></span></div>
+                                        <div class="av-row"><span class="av-day">Thu</span><span class="av-hrs">12:00 PM to 8:00 PM<small>Up to 5 clients</small></span><span class="app-toggle on"></span></div>
+                                        <div class="av-row"><span class="av-day">Fri</span><span class="av-hrs">9:00 AM to 7:00 PM<small>Up to 7 clients</small></span><span class="app-toggle on"></span></div>
+                                        <div class="av-row"><span class="av-day">Sat</span><span class="av-hrs">9:00 AM to 4:00 PM<small>Up to 5 clients</small></span><span class="app-toggle on"></span></div>
+                                        <div class="av-row"><span class="av-day">Sun</span><span class="av-hrs off">Day off</span><span class="app-toggle"></span></div>
+                                    </div>
+                                    <div class="app-btn" style="margin-top:auto;margin-bottom:1.4em">Save hours</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="shot-caption">Your week, your way. Example hours.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. BOOKING REQUESTS -->
+    <section class="feat" id="requests">
+        <div class="container feat-grid">
+            <div class="feat-copy">
+                <span class="eyebrow">Bookings</span>
+                <h2 class="h2">Booking requests, without the phone calls.</h2>
+                <p class="lede">You get a notification for every new request. Open it, confirm or decline, and a chat with the client opens automatically so you can sort out the details.</p>
+                <ul class="feat-list">
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>A notification for every new booking request.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Confirm or decline in a tap. A chat with the client opens on its own.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Can&rsquo;t take a salon booking? It goes back to the salon, not to waste.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Walk-ins from your salon&rsquo;s queue show up in your Bookings tab, and you can take the next customer.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Upcoming and past appointments, all in one place.</span></li>
+                </ul>
+            </div>
+            <div class="feat-visual">
+                <div class="stack stack--side">
+                    <div class="dev dev--phone" role="img" aria-label="The artist's Bookings tab: a new request to confirm, today's confirmed appointments and a walk-in waiting at the salon">
+                        <div class="dev-frame">
+                            <div class="scr" aria-hidden="true">
+                                <div class="app-status"><b>9:41</b><i></i></div>
+                                <div class="app-hd app-hd--root"><span class="app-badge"><svg><use href="#i-cal"/></svg></span><b>Bookings</b></div>
+                                <div class="app-body">
+                                    <div class="app-seg"><span class="on">Upcoming</span><span>Past</span></div>
+                                    <div class="app-card bk-card">
+                                        <div class="app-row"><img class="app-av" src="assets/v2/img/avatar-client-southasian.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><div class="app-main"><div class="app-name">Priya S.</div><div class="app-meta">Chrome French &middot; Sat, 2:00 PM</div></div><span class="app-pill app-pill--amber">New</span></div>
+                                        <div class="app-btns" style="margin-top:0.8em"><div class="app-btn app-btn--sm">Confirm</div><div class="app-btn app-btn--ghost app-btn--sm">Decline</div></div>
+                                    </div>
+                                    <div class="app-card">
+                                        <div class="app-row"><img class="app-av" src="assets/v2/img/avatar-client-auburn.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><div class="app-main"><div class="app-name">Elena Moore</div><div class="app-meta">Gel extensions &middot; Today, 10:30 AM</div></div><span class="app-pill">Confirmed</span></div>
+                                    </div>
+                                    <div class="app-card">
+                                        <div class="app-row"><img class="app-av" src="assets/v2/img/avatar-client-latina.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><div class="app-main"><div class="app-name">Camila Reyes</div><div class="app-meta">Custom nail art &middot; Today, 1:00 PM</div></div><span class="app-pill">Confirmed</span></div>
+                                    </div>
+                                </div>
+                                <div class="app-tabs"><span><svg><use href="#i-home"/></svg>Home</span><span><svg><use href="#i-clock"/></svg>Schedule</span><span class="on"><svg><use href="#i-cal"/></svg>Bookings</span><span><svg><use href="#i-chat"/></svg>Chat</span><span><svg><use href="#i-user"/></svg>Profile</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="side-card" aria-hidden="true">
+                        <div class="side-card-t">Walk-in at Luxe Nails</div>
+                        <div class="float-row"><span class="float-ini">J</span><div><b>Jasmine W.</b><small>Pedicure &middot; waiting 4 min</small></div></div>
+                        <div class="float-row"><div><small>Next up for you</small></div><span class="float-btn float-btn--in">Take</span></div>
+                    </div>
+                </div>
+                <p class="shot-caption">Requests, confirmed clients and walk-ins. Example data.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CHAT OFFERS -->
+    <section class="feat feat--tint feat--flip" id="chat">
+        <div class="container feat-grid">
+            <div class="feat-copy">
+                <span class="eyebrow">Chat offers</span>
+                <h2 class="h2">Turn a chat into a booking.</h2>
+                <p class="lede">A client sends a reference photo and asks if you can do it. Send an offer right in the conversation with your price and a time. They accept in the chat, and the booking is made.</p>
+                <ul class="feat-list">
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Chat with clients in one thread per client, not scattered across your DMs.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Send an offer with your price and a time.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>The client accepts in the chat and the booking appears in your calendar.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Agree the design before the day, so the appointment runs to time.</span></li>
+                </ul>
+            </div>
+            <div class="feat-visual">
+                <div class="stack">
+                    <div class="dev dev--phone" role="img" aria-label="The artist's side of a chat: the client's reference photo, and the artist sending an offer with a price and a time">
+                        <div class="dev-frame">
+                            <div class="scr" aria-hidden="true" style="background:#fff">
+                                <div class="app-status"><b>9:41</b><i></i></div>
+                                <div class="ch-hd"><span class="app-circ app-circ--flat"><svg><use href="#i-back"/></svg></span><img class="app-av" src="assets/v2/img/avatar-client-southasian.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><div class="app-main"><div class="app-name">Priya S.</div><div class="app-meta">Client</div></div></div>
+                                <div class="ch">
+                                    <div class="ch-b ch-b--in">Hi! Can you do this for Saturday afternoon?</div>
+                                    <img class="ch-pic" style="align-self:flex-start" src="assets/v2/img/nails-micro-french-360.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+                                    <div class="ch-b ch-b--out">Yes! Micro French on a short almond. Here&rsquo;s an offer:</div>
+                                    <div class="ch-offer ch-offer--out">
+                                        <div class="ch-offer-t"><svg><use href="#i-tag"/></svg>Your offer</div>
+                                        <div class="app-kv"><span>Micro French, gel</span><b>$50</b></div>
+                                        <div class="app-kv"><span>Saturday</span><b>2:00 PM</b></div>
+                                    </div>
+                                    <div class="ch-sys"><svg><use href="#i-check"/></svg>Priya accepted. You&rsquo;re booked.</div>
+                                </div>
+                                <div class="ch-input"><i>Message Priya&hellip;</i><span class="ch-send"><svg><use href="#i-send"/></svg></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="shot-caption">An offer sent, accepted and booked. Example chat.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. AR TRY-ON -->
+    <section class="feat" id="try-on">
+        <div class="container feat-grid">
+            <div class="feat-copy">
+                <span class="eyebrow">AR try-on</span>
+                <h2 class="h2">Show clients the design on their own hand.</h2>
+                <p class="lede">Showing off a design used to mean hand models, sample tips and photoshoots. With AR Nail Preview, every client&rsquo;s own hand becomes the model. They see the set on their skin tone and their nail shape before you pick up a brush.</p>
+                <ul class="feat-list">
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Clients open AR Nail Preview from your profile or the home screen.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Clearer consultations, shorter back and forth, fewer redos.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>No hand models, sample tips or studio time needed to show your looks.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>A design a client falls for is one tap from booking you.</span></li>
+                </ul>
+                <a class="btn btn-primary feat-cta" href="/try-on" data-tt-track="artist_tryon">See the try-on</a>
+            </div>
+            <div class="feat-visual">
+                <div class="stack">
+                    <div class="dev dev--phone" role="img" aria-label="AR Nail Preview showing a nude design on a client's own hand, with other designs to swipe through">
+                        <div class="dev-frame">
+                            <div class="scr scr--dark" aria-hidden="true">
+                                <div class="app-status"><b>9:41</b><i></i></div>
+                                <div class="ar">
+                                    <img src="assets/v2/img/hand-nude-560.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+                                    <div class="ar-chip"><svg><use href="#i-sparkles"/></svg>AR Nail Preview</div>
+                                    <div class="ar-frame"><i></i><i></i><i></i><i></i></div>
+                                    <div class="ar-dock">
+                                        <div class="ar-name">Soft Nude</div>
+                                        <div class="ar-sws">
+                                            <span class="ar-sw on" style="background:#e9c8b4"></span>
+                                            <span class="ar-sw" style="background-image:url(assets/v2/img/nails-micro-french-360.webp)"></span>
+                                            <span class="ar-sw" style="background-image:url(assets/v2/img/nails-cat-eye-360.webp)"></span>
+                                            <span class="ar-sw" style="background-image:url(assets/v2/img/nails-baby-boomer-160.webp)"></span>
+                                        </div>
+                                        <div class="ar-row"><div class="app-btn app-btn--ghost">Save</div><div class="app-btn">Book Destiny</div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="shot-caption">Your looks, on the client&rsquo;s own hand. Example look.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. GET PAID -->
+    <section class="feat feat--tint feat--flip" id="get-paid">
+        <div class="container feat-grid">
+            <div class="feat-copy">
+                <span class="eyebrow">Get paid</span>
+                <h2 class="h2">Bill for what you actually did.</h2>
+                <p class="lede">Finish the appointment, add the lines and send the bill. The client pays in the app, or you mark it paid in person. Add-ons go on the same bill, so there are no awkward adjustments at the end.</p>
+                <ul class="feat-list">
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>An itemized bill with every service and add-on.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Clients pay by card, Apple Pay, Google Pay or Klarna, with Afterpay or Cash App Pay where available.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Paid in cash or at the counter? Mark it paid in person.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Set up payouts through Stripe in the app, and get paid to your bank on your Stripe schedule.</span></li>
+                </ul>
+                <p class="feat-story"><b>Klarna means more yeses.</b> When a client can choose service now, pay later, the end of the month stops costing you appointments. She gets her set today, and you get paid for work you&rsquo;d otherwise have missed.</p>
+            </div>
+            <div class="feat-visual">
+                <div class="stack stack--side">
+                    <div class="dev dev--phone" role="img" aria-label="Sending a bill after an appointment: services and an add-on, the total, and a Send bill button">
+                        <div class="dev-frame">
+                            <div class="scr" aria-hidden="true">
+                                <div class="app-status"><b>9:41</b><i></i></div>
+                                <div class="app-hd"><span class="app-circ"><svg><use href="#i-back"/></svg></span><span class="app-hd-t">Send bill</span><span></span></div>
+                                <div class="app-body">
+                                    <div class="app-card">
+                                        <div class="app-row"><img class="app-av" src="assets/v2/img/avatar-client-auburn.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><div class="app-main"><div class="app-name">Elena Moore</div><div class="app-meta">Today, 10:30 AM &middot; Done</div></div></div>
+                                    </div>
+                                    <div class="app-card">
+                                        <div class="app-kv"><span>Gel extensions</span><b>$70.00</b></div>
+                                        <div class="app-kv"><span>Nail art, 4 nails</span><b>$20.00</b></div>
+                                        <div class="app-kv"><span>Soak-off removal</span><b>$15.00</b></div>
+                                        <div class="app-btn app-btn--mint app-btn--sm" style="margin:0.5em 0 0.4em"><svg><use href="#i-plus"/></svg>Add a line</div>
+                                        <div class="app-rule"></div>
+                                        <div class="app-total"><span>Total</span><strong>$105.00</strong></div>
+                                    </div>
+                                    <div class="app-btn">Send bill</div>
+                                    <div class="app-label" style="text-align:center;color:var(--mute);font-weight:400">or mark as paid in person</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="side-card" aria-hidden="true">
+                        <div class="side-card-t">Bill paid</div>
+                        <div class="float-row"><img src="assets/v2/img/avatar-client-auburn.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><div><b>Elena Moore</b><small>$105.00</small></div></div>
+                        <div class="float-row"><div class="paid-row"><small>Paid with Klarna</small><span class="paid-tag"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Paid</span></div></div>
+                    </div>
+                </div>
+                <p class="shot-caption">Bill it, send it, get paid. Example bill.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. REMINDERS -->
+    <section class="feat" id="reminders">
+        <div class="container feat-grid">
+            <div class="feat-copy">
+                <span class="eyebrow">Automatic</span>
+                <h2 class="h2">The app chases for you.</h2>
+                <p class="lede">The reminders, chase-ups and review requests that used to eat your evening go out on their own. You show up and do the work. Jov&eacute;e Link does the rest.</p>
+                <ul class="feat-list">
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Appointment reminders 24 hours and 2 hours before.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>A review prompt after the appointment.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Messages that bring quiet clients back.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>All sent automatically, so fewer no-shows and more rebooks.</span></li>
+                </ul>
+            </div>
+            <div class="feat-visual">
+                <div class="stack">
+                    <div class="dev dev--phone" role="img" aria-label="A client's lock screen with Jovée Link reminders: the appointment tomorrow, the appointment in two hours, and a request to leave a review">
+                        <div class="dev-frame">
+                            <div class="scr nt-scr" aria-hidden="true">
+                                <div class="app-status"><b>9:41</b><i></i></div>
+                                <div class="nt-clock"><small>Friday 12 December</small><b>9:41</b></div>
+                                <div class="nt-list">
+                                    <div class="nt"><img src="assets/logo-icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><div><div class="nt-top"><span>Jov&eacute;e Link</span><span>Thu</span></div><b>See you tomorrow</b><p>Gel extensions with Maya R. at 10:30 AM.</p></div></div>
+                                    <div class="nt"><img src="assets/logo-icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><div><div class="nt-top"><span>Jov&eacute;e Link</span><span>8:30 AM</span></div><b>In 2 hours</b><p>Your appointment with Maya R. is at 10:30 AM.</p></div></div>
+                                    <div class="nt"><img src="assets/logo-icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"><div><div class="nt-top"><span>Jov&eacute;e Link</span><span>Now</span></div><b>How was your set?</b><p>Leave Maya a review and help other clients find her.</p></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="shot-caption">What your clients receive, sent for you. Example messages.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. YOUR SALON -->
+    <section class="feat feat--tint feat--flip" id="salon">
+        <div class="container feat-grid">
+            <div class="feat-copy">
+                <span class="eyebrow">Your salon</span>
+                <h2 class="h2">A professional home, inside a real salon.</h2>
+                <p class="lede">Search for salons near you and ask to join their team, or accept an invite from yours. The salon takes bookings and hands the right ones to you. A professional home for your work, not a marketplace of strangers.</p>
+                <ul class="feat-list">
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Find your salon and ask to join, or accept the salon&rsquo;s invite.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Artists connect to a salon before going live, which keeps the community high quality.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Bookings for the salon get assigned to you when you&rsquo;re free.</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Your reviews show on your profile and on your salon.</span></li>
+                </ul>
+                <p class="feat-cta-note">Salon not on Jov&eacute;e Link yet? <a href="/for-salons">Show them what it does for salons</a>, or email <a href="mailto:support@joveear.ai">support@joveear.ai</a>.</p>
+            </div>
+            <div class="feat-visual">
+                <div class="stack">
+                    <div class="dev dev--phone" role="img" aria-label="Searching for a salon to join: nearby salons with Ask to join buttons, and one request already sent">
+                        <div class="dev-frame">
+                            <div class="scr" aria-hidden="true">
+                                <div class="app-status"><b>9:41</b><i></i></div>
+                                <div class="app-hd"><span class="app-circ"><svg><use href="#i-back"/></svg></span><span class="app-hd-t">Join a salon</span><span></span></div>
+                                <div class="app-body">
+                                    <div class="fd-search"><svg><use href="#i-search"/></svg>Search salons near you</div>
+                                    <div class="app-card">
+                                        <div class="app-row"><img class="app-av" src="assets/v2/img/salon-together-sm.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><div class="app-main"><div class="app-name">Luxe Nails</div><div class="app-meta">South End &middot; 1.2 mi</div></div><span class="app-pill">Requested</span></div>
+                                    </div>
+                                    <div class="app-card">
+                                        <div class="app-row"><img class="app-av" src="assets/v2/img/salon-service-sm.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><div class="app-main"><div class="app-name">Studio Linh</div><div class="app-meta">NoDa &middot; 2.4 mi</div></div><div class="app-btn app-btn--sm">Ask to join</div></div>
+                                    </div>
+                                    <div class="app-card">
+                                        <div class="app-row"><span class="app-ico app-ico--mint"><svg><use href="#i-store"/></svg></span><div class="app-main"><div class="app-name">Plaza Nail Bar</div><div class="app-meta">Plaza Midwood &middot; 3.1 mi</div></div><div class="app-btn app-btn--sm">Ask to join</div></div>
+                                    </div>
+                                    <div class="app-note"><svg><use href="#i-bell"/></svg><span>You&rsquo;ll get a notification when Luxe Nails replies.</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="shot-caption">Find your salon and ask to join. Example salons.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. GIVING BACK: THE DIFFERENCE IN THE COMMUNITY -->
+    <section class="give" id="difference">
+        <div class="container">
+            <div class="section-head">
+                <span class="eyebrow">Giving back</span>
+                <h2 class="h2">Built to give control back to nail professionals.</h2>
+                <p class="lede">The nail industry runs on skilled people who rarely get the credit, the visibility or the tools they deserve. Jov&eacute;e Link puts the people behind the table at the center, starting here in Charlotte.</p>
+            </div>
+            <ul class="give-grid">
+                <li><span class="give-ico"><svg aria-hidden="true"><use href="#i-sprout"/></svg></span><h3>Found for your craft</h3><p>Newer techs get discovered on the strength of their work, not the size of their marketing budget. Your portfolio does the talking.</p></li>
+                <li><span class="give-ico"><svg aria-hidden="true"><use href="#i-badge-check"/></svg></span><h3>Your work, your name</h3><p>You keep ownership of the photos and posts you share, and every review that praises your work sits next to it.</p></li>
+                <li><span class="give-ico"><svg aria-hidden="true"><use href="#i-users"/></svg></span><h3>A professional community</h3><p>Trade knowledge, ask questions and grow alongside other Charlotte nail professionals who understand the craft.</p></li>
+                <li><span class="give-ico"><svg aria-hidden="true"><use href="#i-languages"/></svg></span><h3>Three languages</h3><p>English, Spanish and Vietnamese, for the Vietnamese American families who built much of this industry and the techs carrying it forward.</p></li>
+                <li><span class="give-ico"><svg aria-hidden="true"><use href="#i-wallet"/></svg></span><h3>Fewer lost appointments</h3><p>When clients can pay later with Klarna, payday stops deciding whether your chair is full.</p></li>
+                <li><span class="give-ico"><svg aria-hidden="true"><use href="#i-store"/></svg></span><h3>Local clients, local talent</h3><p>Clients on Jov&eacute;e Link book local Charlotte artists and salons, so the money spent on nails here goes to the people doing them.</p></li>
+            </ul>
+            <p class="give-close"><b>Your craft. Your voice. Your business.</b> Jov&eacute;e Link is a home that puts nail professionals first, and it grows one artist and one salon at a time.</p>
+        </div>
+    </section>
+
+    <!-- THE FULL LIST -->
+    <section class="spec section-mint" id="everything">
+        <div class="container">
+            <div class="section-head">
+                <span class="eyebrow">The full list</span>
+                <h2 class="h2">Everything you get, item by item.</h2>
+                <p class="lede">From your first post to your payout. All of it is free to use.</p>
+            </div>
+            <div class="spec-rows">
+                <details class="spec-row" open>
+                    <summary><h3>Free to join</h3><svg class="spec-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                    <ul>
+                        <li>Free app on the App Store and Google Play</li>
+                        <li>Sign up with email, Google or Apple</li>
+                        <li>No booking fee for your clients</li>
+                        <li>English, Spanish and Vietnamese</li>
+                    </ul>
+                </details>
+                <details class="spec-row" open>
+                    <summary><h3>Profile and portfolio</h3><svg class="spec-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                    <ul>
+                        <li>Portfolio of your real work</li>
+                        <li>Services with prices</li>
+                        <li>Specialties and location</li>
+                        <li>Reviews from completed appointments</li>
+                        <li>Share link and QR code</li>
+                    </ul>
+                </details>
+                <details class="spec-row" open>
+                    <summary><h3>Community</h3><svg class="spec-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                    <ul>
+                        <li>Photo and video posts to the feed</li>
+                        <li>Discussions with clients and pros</li>
+                        <li>Followers, likes and comments</li>
+                        <li>Found on the map and your salon&rsquo;s page</li>
+                        <li>Report and block tools</li>
+                    </ul>
+                </details>
+                <details class="spec-row" open>
+                    <summary><h3>Bookings and schedule</h3><svg class="spec-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                    <ul>
+                        <li>Each day on or off, with your own hours</li>
+                        <li>How many clients you take a day</li>
+                        <li>Notification for every request</li>
+                        <li>Confirm or decline in a tap</li>
+                        <li>Walk-ins from your salon&rsquo;s queue</li>
+                        <li>Upcoming and past appointments</li>
+                    </ul>
+                </details>
+                <details class="spec-row" open>
+                    <summary><h3>Chat and AR</h3><svg class="spec-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                    <ul>
+                        <li>Chat opens with every booking</li>
+                        <li>Reference photos from clients</li>
+                        <li>Offers with a price and a time</li>
+                        <li>Accepted offers become bookings</li>
+                        <li>AR Nail Preview for your clients</li>
+                    </ul>
+                </details>
+                <details class="spec-row" open>
+                    <summary><h3>Billing and payouts</h3><svg class="spec-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                    <ul>
+                        <li>Itemized bills with add-ons</li>
+                        <li>Card, Apple Pay, Google Pay</li>
+                        <li>Klarna, Afterpay or Cash App Pay where available</li>
+                        <li>Mark as paid in person</li>
+                        <li>Payouts to your bank through Stripe</li>
+                    </ul>
+                </details>
+                <details class="spec-row" open>
+                    <summary><h3>Automatic messages</h3><svg class="spec-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                    <ul>
+                        <li>Reminders 24 and 2 hours before</li>
+                        <li>Review prompts after</li>
+                        <li>Messages that bring clients back</li>
+                    </ul>
+                </details>
+                <details class="spec-row" open>
+                    <summary><h3>Your salon</h3><svg class="spec-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                    <ul>
+                        <li>Search salons and ask to join</li>
+                        <li>Accept a salon&rsquo;s invite</li>
+                        <li>Salon bookings assigned to you</li>
+                        <li>Your reviews on the salon&rsquo;s page</li>
+                    </ul>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    </div>
 
     <!-- GET STARTED -->
-    <section class="section-mint">
-        <div class="container">
-            <div class="section-head reveal">
+    <section class="sal-steps">
+        <div class="container feat-grid">
+            <div class="feat-copy">
                 <span class="eyebrow">Getting started</span>
                 <h2 class="h2">Live in three steps.</h2>
-                <p class="lede">No paperwork. No approval queue. Sign up, set your profile, connect to your salon, take bookings.</p>
+                <p class="lede">No paperwork and no approval queue. Sign up, build your profile, connect to your salon and take bookings.</p>
+                <ol class="sal-steps-list">
+                    <li class="sal-step">
+                        <div class="step-num">01</div>
+                        <div><h3>Sign up as a nail artist</h3><p>Email, Google or Apple. Pick your role, verify with a six-digit code and you&rsquo;re in.</p></div>
+                    </li>
+                    <li class="sal-step">
+                        <div class="step-num">02</div>
+                        <div><h3>Build your profile</h3><p>Upload portfolio photos, add your services with prices and set your weekly hours. Skip what you&rsquo;ll fill in later.</p></div>
+                    </li>
+                    <li class="sal-step">
+                        <div class="step-num">03</div>
+                        <div><h3>Join your salon and go live</h3><p>Search for your salon and ask to join. Once you&rsquo;re on the team, bookings start landing.</p></div>
+                    </li>
+                </ol>
             </div>
-            <div class="steps-grid">
-                <div class="step-card reveal">
-                    <div class="step-num">01</div>
-                    <h3>Sign up as a nail artist</h3>
-                    <p>Email, Google or Apple. Pick your role. Verify with a six-digit code and you&rsquo;re in.</p>
+            <div class="feat-visual">
+                <div class="stack">
+                <div class="dev dev--phone" role="img" aria-label="Choosing a role when signing up to Jovée Link: client, nail artist or salon owner, with nail artist selected">
+                    <div class="dev-frame">
+                        <div class="scr" aria-hidden="true">
+                            <div class="app-status"><b>9:41</b><i></i></div>
+                            <div class="app-body" style="padding-top:2.6em">
+                                <div class="rf-t" style="text-align:left">Welcome to Jov&eacute;e Link</div>
+                                <div class="app-sub">How will you use the app?</div>
+                                <div class="app-card"><div class="app-row"><span class="pm-radio"></span><div class="app-main"><div class="app-name">I&rsquo;m a client</div><div class="app-meta">Find artists and book</div></div></div></div>
+                                <div class="app-card app-card--mint" style="box-shadow:0 0 0 1.5px var(--brand-teal)"><div class="app-row pm-row on" style="padding:0;border:0"><span class="pm-radio"></span><div class="app-main"><div class="app-name">I&rsquo;m a nail artist</div><div class="app-meta">Show my work and take bookings</div></div></div></div>
+                                <div class="app-card"><div class="app-row"><span class="pm-radio"></span><div class="app-main"><div class="app-name">I own a salon</div><div class="app-meta">Run my salon in one app</div></div></div></div>
+                                <div class="app-btn" style="margin-top:auto;margin-bottom:1.4em">Continue</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="step-card reveal">
-                    <div class="step-num">02</div>
-                    <h3>Build your profile</h3>
-                    <p>Upload portfolio photos, add your services with prices, set your weekly hours. Skip the parts you&rsquo;ll fill in later.</p>
                 </div>
-                <div class="step-card reveal">
-                    <div class="step-num">03</div>
-                    <h3>Join your salon &amp; go live</h3>
-                    <p>Search for your salon and ask to join. Once you&rsquo;re on their team, bookings start landing.</p>
-                </div>
+                <p class="shot-caption">Pick your role when you sign up. Example screen.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sal-faq section-mint" id="faq">
+        <div class="container sal-faq-grid">
+            <div>
+                <span class="eyebrow">Good to know</span>
+                <h2 class="h2">Questions nail artists ask.</h2>
+                <p class="lede">Something else on your mind? Email <a href="mailto:support@joveear.ai">support@joveear.ai</a> or see the <a href="/support">support page</a>.</p>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item" open>
+                    <summary>Is Jov&eacute;e Link free for nail artists?
+                        <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                    </summary>
+                    <p>Yes. It&rsquo;s free to download and free to use, with no paperwork and no approval queue. Your clients pay no booking fee. If clients pay you in the app, Stripe&rsquo;s processing fee applies, and Jov&eacute;e Link currently adds no platform fee on top.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Do I need to work in a salon?
+                        <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                    </summary>
+                    <p>Artists connect to a salon before going live in the app. It keeps the community high quality and helps clients find you in the right place. Search for your salon and ask to join, or accept its invite. If your salon isn&rsquo;t on Jov&eacute;e Link yet, invite them or email support@joveear.ai.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How do I get paid?
+                        <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                    </summary>
+                    <p>Set up payouts through Stripe inside the app, and give your business and bank details to Stripe directly. After an appointment you send an itemized bill, the client pays in the app, and payouts land in your bank on your Stripe schedule. If a client pays in person, mark the appointment as paid.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can my clients pay later?
+                        <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                    </summary>
+                    <p>Yes. Clients can choose Klarna at checkout and get their set today, with Afterpay or Cash App Pay where available. For you it works like any other in-app payment. Klarna&rsquo;s standard terms apply to the client.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Who owns my photos and posts?
+                        <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                    </summary>
+                    <p>You do. You keep ownership of the posts, photos and portfolio work you share, and you give Jovee AR LLC permission to show them in the app and to promote the service, as the Terms of Service explain.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I choose which bookings I take?
+                        <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                    </summary>
+                    <p>Yes. You set which days you work, your hours and how many clients you take, and clients can only book inside that availability. You get a notification for every request and can confirm or decline it.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How do clients find me?
+                        <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                    </summary>
+                    <p>In the community feed when you post, through your salon on the map and on its page, and anywhere you share your profile link or QR code. Clients can also try looks on their own hand with AR Nail Preview from your profile.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Which languages does it support?
+                        <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                    </summary>
+                    <p>English, Spanish and Vietnamese.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Is Jov&eacute;e Link only in Charlotte?
+                        <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                    </summary>
+                    <p>Jov&eacute;e Link is live in Charlotte, NC and is growing city by city.</p>
+                </details>
             </div>
         </div>
     </section>
@@ -188,8 +1805,8 @@
     <!-- CTA -->
     <section class="cta-band">
         <div class="container">
-            <h2 class="h2">Ready when you are.</h2>
-            <p class="lede">Free to join. Takes ten minutes to set up. Your first booking is one download away.</p>
+            <h2 class="h2">Grow your craft with Charlotte&rsquo;s nail community.</h2>
+            <p class="lede">Free to join and quick to set up. Your next client is already scrolling. Available on iPhone and Android.</p>
             <div class="ctas">
                 <a href="https://apps.apple.com/us/app/jovee-link/id6755535426" target="_blank" rel="noopener noreferrer" class="btn-store" data-tt-track="artist_cta_appstore" aria-label="Download on the App Store">
                     <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
@@ -217,7 +1834,7 @@
                         <li><a href="/#community">Discussions</a></li>
                         <li><a href="/#community">Nail inspiration</a></li>
                         <li><a href="/try-on">AR nail try-on</a></li>
-                        <li><a href="https://www.joveear.ai/blog" target="_blank" rel="noopener noreferrer">Nail ideas &amp; guides</a></li>
+                        <li><a href="/blog">Nail ideas &amp; guides</a></li>
                         <li><a href="/for-clients">Find a nail artist in Charlotte</a></li>
                     </ul>
                 </div>
@@ -264,6 +1881,292 @@
     </footer>
 
     <script src="assets/v2/site.js?v=20261122"></script>
+    <script>
+    // Page: the section index.
+    // Desktop and tablets: the section names down the right edge, the one in view larger.
+    // Phones: small marks in the right margin, like the letters down the side of a phone's
+    // contact list. Tap them and the names open out beside your thumb; pick one, or press and
+    // slide and the page follows. A swipe that starts on the marks still scrolls the page.
+    (function () {
+        'use strict';
+        var root = document.documentElement, nav = document.querySelector('.nav');
+        function navH() { return nav ? nav.offsetHeight : 0; }
+        function measure() { root.style.setProperty('--nav-h', navH() + 'px'); }
+        measure();
+        window.addEventListener('resize', measure);
+        window.addEventListener('load', measure);
+        var body = document.querySelector('.sal-body'), idx = document.getElementById('page-index');
+        if (!body || !idx || !('IntersectionObserver' in window)) return;
+        var list = idx.querySelector('.idx-list'), rail = idx.querySelector('.idx-rail');
+        var links = [].slice.call(list.querySelectorAll('a'));
+        var ticks = rail ? [].slice.call(rail.children) : [];
+        var sections = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+        var n = links.length, current = -1, scrubbing = false, closeTimer = null, waved = false;
+        var phone = window.matchMedia ? window.matchMedia('(max-width: 640px)') : { matches: false };
+        function clamp(i) { return Math.max(0, Math.min(n - 1, i)); }
+        // where a section's top should sit after a jump: under the bar on big screens. On phones the
+        // bar gets out of the way for a jump (nav.js), so the section starts at the top of the screen
+        function landing() { return phone.matches ? 0 : navH(); }
+
+        function mark(i) {
+            if (i === current) return;
+            current = i;
+            for (var k = 0; k < n; k++) {
+                // the names either side grow a little, like the dock on a Mac
+                var on = k === i, near = Math.abs(k - i) === 1;
+                links[k].classList.toggle('is-on', on);
+                links[k].classList.toggle('is-near', near);
+                if (on) links[k].setAttribute('aria-current', 'true'); else links[k].removeAttribute('aria-current');
+                if (ticks[k]) { ticks[k].classList.toggle('is-on', on); ticks[k].classList.toggle('is-near', near); }
+            }
+        }
+        // the section in view is the last one whose top has passed a line a third of the way down
+        // the screen (under the top bar), so the name changes as the next heading comes into view
+        function pick() {
+            if (scrubbing) return;
+            var h = landing(), line = h + (window.innerHeight - h) * 0.3, at = 0;
+            for (var k = 0; k < n; k++) {
+                if (sections[k] && sections[k].getBoundingClientRect().top <= line) at = k;
+            }
+            mark(at);
+        }
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(function () { ticking = false; pick(); });
+        }, { passive: true });
+        window.addEventListener('resize', pick);
+        window.addEventListener('load', pick);
+        pick();
+        // the index shows only while the reader is among the features
+        new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                idx.classList.toggle('is-shown', e.isIntersecting);
+                if (!e.isIntersecting) close();
+                // once, the first time the marks come into view, a ripple runs down them
+                if (e.isIntersecting && rail && !waved) {
+                    waved = true;
+                    ticks.forEach(function (t, k) { t.style.setProperty('--k', k); });
+                    rail.classList.add('is-wave');
+                    setTimeout(function () { rail.classList.remove('is-wave'); }, 1400);
+                }
+            });
+        }, { rootMargin: '-35% 0px -35% 0px', threshold: 0 }).observe(body);
+
+        // straight there, no smooth scroll, so the page keeps up with the finger
+        function jump(i, arrive) {
+            var t = sections[i];
+            if (!t) return;
+            // the header (nav.js) stays out of the way while the page jumps
+            try { document.dispatchEvent(new CustomEvent('jl:jump')); } catch (err) {}
+            var was = root.style.scrollBehavior;
+            root.style.scrollBehavior = 'auto';
+            window.scrollTo(0, Math.round(t.getBoundingClientRect().top + window.pageYOffset - landing()));
+            root.style.scrollBehavior = was;
+            mark(i);
+            // a chosen section settles in, so the change of place reads as one move
+            if (arrive && phone.matches) {
+                t.classList.remove('is-arrive');
+                void t.offsetWidth;
+                t.classList.add('is-arrive');
+            }
+        }
+        body.addEventListener('animationend', function (e) {
+            if (e.animationName === 'sec-arrive' && e.target.closest) { var s = e.target.closest('.is-arrive'); if (s) s.classList.remove('is-arrive'); }
+        });
+
+        // Phones: the names panel. It opens with the touched section's name level with the finger.
+        var PAD = 10, panelTop = 0, rowH = 30;
+        function openAt(y, i) {
+            var box = idx.getBoundingClientRect();
+            // rows as tall as the screen allows, up to 30px, and never so tall that the panel
+            // cannot be placed with the first or the last name level with its mark
+            var pitch = ticks.length ? ticks[0].offsetHeight : 11;
+            rowH = Math.max(16, Math.min(30, Math.floor((box.height / 2 + (n - 1) / 2 * pitch - PAD - 6) / (n - 0.5))));
+            var h = n * rowH + 2 * PAD;
+            var top = Math.max(6, Math.min(y - box.top - PAD - (i + 0.5) * rowH, box.height - h - 6));
+            panelTop = box.top + top;
+            idx.style.setProperty('--idx-row', rowH + 'px');
+            list.style.top = Math.round(top) + 'px';
+            idx.classList.add('is-open');
+        }
+        var touchRow = -1;
+        function setTouchRow(i) {
+            if (i === touchRow) return;
+            if (links[touchRow]) links[touchRow].classList.remove('is-touch');
+            touchRow = i;
+            if (links[i]) links[i].classList.add('is-touch');
+        }
+        function close() { clearTimeout(closeTimer); setTouchRow(-1); idx.classList.remove('is-open'); }
+        function closeSoon(ms) { clearTimeout(closeTimer); closeTimer = setTimeout(close, ms); }
+        function tickAt(y) {
+            var r = rail.getBoundingClientRect(), s = getComputedStyle(rail);
+            var top = r.top + parseFloat(s.paddingTop), pitch = (r.height - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom)) / n;
+            return clamp(Math.floor((y - top) / pitch));
+        }
+        function rowAt(y) {
+            if (phone.matches) return clamp(Math.floor((y - panelTop - PAD) / rowH));
+            // tablets: the names are always on screen, so take the nearest one
+            var best = 0, dist = Infinity;
+            links.forEach(function (a, k) { var r = a.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - y); if (d < dist) { dist = d; best = k; } });
+            return best;
+        }
+        function setScrub(on) {
+            scrubbing = on;
+            idx.classList.toggle('is-scrub', on);
+        }
+
+        // One finger on the index.
+        //   Tablets: the names are on screen, so a touch on a name goes there and a drag follows.
+        //   Phones:  'pending'  finger down on the marks; too early to tell a press from a scroll
+        //            'scroll'   it moved straight away: the reader is scrolling, the page has it
+        //            'armed'    a press: the names are open, nothing has moved yet
+        //            'scrub'    the finger slid to another name: the page follows it
+        var mode = null, from = '', y0 = 0, row0 = -1, holdTimer = null, lastTouch = 0;
+        // a touch is followed by make-believe mouse events: the mouse rules below ignore those
+        function byTouch() { return Date.now() - lastTouch < 1200; }
+        function start(e) {
+            if (!e.touches || e.touches.length !== 1) return;
+            lastTouch = Date.now();
+            var y = e.touches[0].clientY;
+            clearTimeout(closeTimer);
+            clearTimeout(holdTimer);
+            if (!phone.matches) {
+                e.preventDefault();
+                mode = 'scrub';
+                setScrub(true);
+                jump(rowAt(y));
+                return;
+            }
+            y0 = y;
+            if (idx.classList.contains('is-open') && list.contains(e.target)) {
+                // the names are open: a finger on one is a choice
+                e.preventDefault();
+                from = 'list';
+                mode = 'armed';
+                row0 = rowAt(y);
+                setTouchRow(row0);
+                return;
+            }
+            // on the marks: wait a moment, so a swipe that starts here still scrolls the page
+            from = 'rail';
+            mode = 'pending';
+            holdTimer = setTimeout(function () {
+                if (mode !== 'pending') return;
+                mode = 'armed';
+                openAt(y0, tickAt(y0));
+                row0 = rowAt(y0);
+                setTouchRow(row0);
+            }, 110);
+        }
+        function move(e) {
+            if (!mode || !e.touches || !e.touches.length) return;
+            var y = e.touches[0].clientY;
+            if (mode === 'pending') {
+                if (Math.abs(y - y0) > 6) { mode = 'scroll'; clearTimeout(holdTimer); }
+                return;
+            }
+            if (mode === 'scroll') return;
+            if (e.cancelable) e.preventDefault();
+            var i = rowAt(y);
+            if (mode === 'armed') {
+                if (i === row0 && Math.abs(y - y0) < 8) return;
+                mode = 'scrub';
+                setScrub(true);
+                setTouchRow(-1);
+            }
+            if (i !== current) jump(i);
+        }
+        function end(e) {
+            clearTimeout(holdTimer);
+            lastTouch = Date.now();
+            var was = mode, cancelled = e && e.type === 'touchcancel';
+            mode = null;
+            if (!was) return;
+            if (was === 'scrub') {
+                setScrub(false);
+                if (phone.matches) closeSoon(700);
+            } else if (was === 'pending' && !cancelled) {
+                // a tap on the marks: the names open and stay open
+                openAt(y0, tickAt(y0));
+            } else if (was === 'armed' && from === 'list' && !cancelled) {
+                // a tap on a name: go there
+                jump(row0, true);
+                closeSoon(240);
+            }
+            if (was !== 'armed' || from === 'list') setTouchRow(-1);
+        }
+        idx.addEventListener('touchstart', start, { passive: false });
+        idx.addEventListener('touchmove', move, { passive: false });
+        idx.addEventListener('touchend', end);
+        idx.addEventListener('touchcancel', end);
+        // a touch anywhere else puts the names away
+        document.addEventListener('touchstart', function (e) {
+            if (idx.classList.contains('is-open') && !idx.contains(e.target)) close();
+        }, { passive: true });
+        // a mouse on a narrow window, and the keyboard
+        if (rail) rail.addEventListener('mouseenter', function (e) { if (phone.matches && !byTouch()) { clearTimeout(closeTimer); openAt(e.clientY, tickAt(e.clientY)); } });
+        list.addEventListener('mouseenter', function () { if (!byTouch()) clearTimeout(closeTimer); });
+        idx.addEventListener('mouseleave', function () { if (phone.matches && !byTouch()) closeSoon(250); });
+        list.addEventListener('click', function () { if (phone.matches) closeSoon(350); });
+        list.addEventListener('focusin', function () {
+            if (!phone.matches || idx.classList.contains('is-open')) return;
+            var r = idx.getBoundingClientRect();
+            openAt(r.top + r.height / 2, Math.max(0, current));
+        });
+        list.addEventListener('focusout', function () { if (phone.matches) closeSoon(250); });
+        function onBreakpoint() { close(); list.style.top = ''; }
+        if (phone.addEventListener) phone.addEventListener('change', onBreakpoint);
+        else if (phone.addListener) phone.addListener(onBreakpoint);
+
+        // Phones: "See everything it does" in the hero goes to the map; on wider screens, to the first section
+        var more = document.querySelector('.sal-hero-more'), map = document.getElementById('one-app');
+        function aimMore() { if (more && map) more.setAttribute('href', phone.matches ? '#one-app' : '#profile'); }
+        aimMore();
+        if (phone.addEventListener) phone.addEventListener('change', aimMore);
+        else if (phone.addListener) phone.addListener(aimMore);
+
+        // Phones: the "Everything your salon runs on" map opens a section the way an app opens a screen
+        var eco = document.querySelector('.eco-grid');
+        if (eco) eco.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('a[href^="#"]');
+            if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+            var id = a.getAttribute('href').slice(1), i = -1;
+            sections.forEach(function (s, k) { if (s && s.id === id) i = k; });
+            if (i < 0 || !phone.matches) return;
+            e.preventDefault();
+            jump(i, true);
+        });
+    })();
+
+    // On phones each feature shows its first three points, with the rest behind a button
+    (function () {
+        if (!window.matchMedia || !window.matchMedia('(max-width: 640px)').matches) return;
+        [].forEach.call(document.querySelectorAll('.feat-copy .feat-list'), function (list, n) {
+            var total = list.children.length;
+            if (total < 5) return;
+            if (!list.id) list.id = 'feat-points-' + n;
+            list.classList.add('is-clipped');
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'feat-more';
+            btn.setAttribute('aria-expanded', 'false');
+            btn.setAttribute('aria-controls', list.id);
+            btn.innerHTML = '<span>Show all ' + total + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+            btn.addEventListener('click', function () {
+                var open = list.classList.toggle('is-clipped') === false;
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                btn.firstChild.textContent = open ? 'Show less' : 'Show all ' + total;
+            });
+            list.parentNode.insertBefore(btn, list.nextSibling);
+        });
+    })();
+    // On phones the full list starts folded: one tap opens a group
+    if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) {
+        [].forEach.call(document.querySelectorAll('details.spec-row'), function (d) { d.open = false; });
+    }
+    </script>
     <script src="assets/v2/nav.js?v=20261122" defer></script>
 
     <!-- TikTok Pixel Code Start -->
@@ -281,6 +2184,7 @@
     }(window, document, 'ttq');
     </script>
     <!-- TikTok Pixel Code End -->
+    <script src="assets/v2/demo.js?v=20261206" defer></script>
     <script src="assets/v2/app-prompt.js" defer></script>
   <script src="/assets/v2/track.js?v=20261127" defer></script>
 </body>
