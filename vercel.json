@@ -97,7 +97,7 @@
       ]
     },
     {
-      "source": "/assets/((?!fonts/|v2/site|v2/nav|v2/app-prompt|v2/track|v2/demo|v2/home).*)",
+      "source": "/assets/((?!fonts/|v2/site|v2/nav|v2/app-prompt|v2/track|v2/demo|v2/home|v2/pages|v2/guides).*)",
       "headers": [
         {
           "key": "Cache-Control",

@@ -10,11 +10,29 @@
     // phone, plus the store links. Shown once, then remembered — a prompt
     // that reappears on every page view is an ad, not a help.
     // ---------------------------------------------------------------
-    // self-contained styles: index.html carries its own inline CSS and does
-    // not load site.css, so the prompt ships its own
-    var style = document.createElement('style');
-    style.textContent = "/* ===================================================================\n   APP PROMPT \u2014 shown shortly after arrival, once per visitor\n   =================================================================== */\n.app-prompt-backdrop {\n    position: fixed;\n    inset: 0;\n    z-index: 200;\n    background: rgba(13, 35, 64, 0.55);\n    backdrop-filter: blur(4px);\n    -webkit-backdrop-filter: blur(4px);\n    opacity: 0;\n    pointer-events: none;\n    transition: opacity 0.35s var(--ease, cubic-bezier(.4,0,.2,1));\n}\n.app-prompt-backdrop.show { opacity: 1; pointer-events: auto; }\n\n.app-prompt {\n    position: fixed;\n    z-index: 201;\n    left: 50%;\n    top: 50%;\n    transform: translate(-50%, -46%) scale(0.98);\n    width: min(560px, calc(100vw - 32px));\n    background: var(--white, #ffffff);\n    border-radius: var(--r-lg, 20px);\n    box-shadow: 0 24px 64px rgba(13, 35, 64, 0.28);\n    padding: var(--sp-10, 40px) var(--sp-10, 40px) var(--sp-8, 32px);\n    opacity: 0;\n    pointer-events: none;\n    transition: opacity 0.35s var(--ease, cubic-bezier(.4,0,.2,1)), transform 0.35s var(--ease, cubic-bezier(.4,0,.2,1));\n}\n.app-prompt.show { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }\n\n.app-prompt-close {\n    position: absolute;\n    top: 14px;\n    right: 14px;\n    width: 34px;\n    height: 34px;\n    border: 0;\n    border-radius: 50%;\n    background: var(--gray-50, #f5f5f5);\n    color: var(--gray-700, #4d5157);\n    cursor: pointer;\n    display: grid;\n    place-items: center;\n    transition: background 0.2s var(--ease, cubic-bezier(.4,0,.2,1));\n}\n.app-prompt-close:hover { background: var(--gray-100, #dddedf); }\n.app-prompt-close svg { width: 16px; height: 16px; }\n\n.app-prompt .eyebrow { margin-bottom: var(--sp-3, 12px); }\n.app-prompt h2 { font-size: 28px; line-height: 1.2; margin: 0 0 var(--sp-3, 12px); color: var(--brand-navy, #0d2340); }\n.app-prompt p { color: var(--gray-700, #4d5157); margin: 0 0 var(--sp-6, 24px); font-size: 15px; }\n\n.app-prompt-body { display: flex; gap: var(--sp-8, 32px); align-items: center; }\n.app-prompt-qr {\n    flex: none;\n    width: 132px;\n    padding: 10px;\n    border: 1px solid var(--gray-100, #dddedf);\n    border-radius: var(--r-md, 12px);\n    background: var(--white, #ffffff);\n}\n.app-prompt-qr img { display: block; width: 100%; height: auto; }\n.app-prompt-qr-cap {\n    display: block;\n    margin-top: 8px;\n    font-size: 11px;\n    line-height: 1.4;\n    text-align: center;\n    color: var(--gray-500, #7a7e84);\n}\n.app-prompt-stores { display: flex; flex-direction: column; gap: var(--sp-3, 12px); flex: 1; min-width: 0; }\n.app-prompt-list { list-style: none; padding: 0; margin: 0 0 var(--sp-5, 20px); }\n.app-prompt-list li {\n    display: flex;\n    gap: 9px;\n    align-items: flex-start;\n    font-size: 14px;\n    color: var(--gray-700, #4d5157);\n    margin-bottom: 7px;\n}\n.app-prompt-list svg { flex: none; width: 15px; height: 15px; margin-top: 3px; color: var(--brand-teal, #0d7568); }\n.app-prompt-later {\n    display: block;\n    margin: var(--sp-5, 20px) auto 0;\n    background: none;\n    border: 0;\n    color: var(--gray-500, #7a7e84);\n    font-size: 13px;\n    cursor: pointer;\n    text-decoration: underline;\n    text-underline-offset: 3px;\n}\n.app-prompt-later:hover { color: var(--gray-800, #383b40); }\n\n/* The QR is only useful on a device that is not the phone you'd scan with. */\n@media (max-width: 760px) {\n    .app-prompt { padding: var(--sp-8, 32px) var(--sp-6, 24px) var(--sp-6, 24px); }\n    .app-prompt h2 { font-size: 23px; }\n    .app-prompt-body { display: block; }\n    .app-prompt-qr-wrap { display: none; }\n    .app-prompt-stores { flex-direction: column; }\n}\n@media (prefers-reduced-motion: reduce) {\n    .app-prompt, .app-prompt-backdrop { transition: none; }\n}";
-    document.head.appendChild(style);
+    // Styles live in /assets/v2/app-prompt.css (minified with the rest; index.html
+    // does not load site.css, so the prompt brings its own stylesheet). It is only
+    // fetched for visitors who have not closed the prompt yet, and the prompt waits
+    // for it, so it never shows unstyled. The ?v= stamp follows this script's tag.
+    var VER = (function () {
+        var s = document.currentScript && document.currentScript.src;
+        var m = s && s.match(/[?&]v=([^&]+)/);
+        return m ? '?v=' + m[1] : '';
+    })();
+    var cssReady = null;
+    function loadCss() {
+        if (!cssReady) {
+            cssReady = new Promise(function (resolve) {
+                var link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = '/assets/v2/app-prompt.css' + VER;
+                link.onload = function () { resolve(true); };
+                link.onerror = function () { resolve(false); };   // no styles, no prompt: never show it unstyled
+                document.head.appendChild(link);
+            });
+        }
+        return cssReady;
+    }
 
     var APP_PROMPT_KEY = 'jl_app_prompt_v1';
     var APP_STORE = 'https://apps.apple.com/us/app/jovee-link/id6755535426';
@@ -102,7 +120,8 @@
     }
 
     if (!promptSeen()) {
+        loadCss();
         // a beat after arrival, so it does not fight the page painting
-        setTimeout(buildAppPrompt, 1400);
+        setTimeout(function () { loadCss().then(function (ok) { if (ok) buildAppPrompt(); }); }, 1400);
     }
 })();
