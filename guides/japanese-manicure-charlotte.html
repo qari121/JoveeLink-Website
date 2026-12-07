@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <!-- Same GA4 + Google Ads snippet as every other page -->
+    <!-- Google Tag Manager GTM-5977X8Z4: the dataLayer, gtag() and gtag('js') lines it needs are in the Google tag block below -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5977X8Z4"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ERKQ239G6V"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -14,7 +16,7 @@
         gtag('config', 'AW-18434585912');
       }
     </script>
-    <title>Japanese Manicure: What It Is and Who Does It in Charlotte</title>
+    <title>Japanese Manicure in Charlotte | Jovée Link</title>
     <meta name="description" content="A Japanese manicure buffs nourishing paste and powder into bare nails for a polish-free shine. How it works, who it suits and where to get one in Charlotte.">
     <link rel="canonical" href="https://www.joveelink.com/guides/japanese-manicure-charlotte">
     <meta property="og:type" content="article">
@@ -152,131 +154,7 @@
   ]
 }
     </script>
-    <style>
-        /* ---------- Guides: the same look as the blog posts ---------- */
-        /* ---------- Blog ---------- */
-        .blog-hero { padding: var(--sp-16) 0 var(--sp-10); background: linear-gradient(180deg, #fcfefd 0%, var(--brand-mint) 100%); }
-        .blog-hero .h1 { font-size: clamp(36px, 4.6vw, 56px); margin: var(--sp-3) 0 var(--sp-4); }
-        .blog-hero .lede { max-width: 60ch; margin: 0; }
-        .blog-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 var(--sp-5); }
-        .blog-filter button { font: 500 14px/1 var(--font-body); padding: 11px 16px; min-height: 40px; border-radius: 999px; border: 1px solid #cfe6e1; background: #fff; color: var(--text-strong); cursor: pointer; transition: background 0.2s var(--ease), color 0.2s var(--ease); }
-        .blog-filter button:hover { border-color: var(--brand-teal); }
-        .blog-filter button[aria-pressed="true"] { background: var(--brand-navy, #0d2340); border-color: var(--brand-navy, #0d2340); color: #fff; }
-        .blog-filter button:focus-visible, .post-card a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 2px; }
-        .blog-list { padding: var(--sp-12) 0 var(--sp-20); }
-        .blog-list .blog-guides-head { margin-bottom: var(--sp-4); }
-        .blog-count { margin: 0 0 var(--sp-6); font-size: 14px; color: var(--text-body); }
-        .blog-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-        .post-card[hidden] { display: none; }
-        .post-card a { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid #dcebe8; border-radius: 20px; overflow: hidden; color: inherit; transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
-        .post-card a:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(13, 35, 64, 0.1); }
-        .post-card-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--brand-mint); }
-        /* brand card = the Jovée Link reels card (deep teal, glow, rings, the app-icon mark), sized to whatever box it sits in.
-           Both card fonts are cut down to the letters on the card (Poppins Bold: "Welcome to the nail"; Instrument Serif italic: "community.").
-           Change the card's words and they must be cut again, under a NEW file name: /assets/fonts/ is cached for a year (vercel.json). */
-        @font-face { font-family: "Poppins Card"; font-style: normal; font-weight: 700; font-display: swap; src: url("/assets/fonts/poppins-700-card.woff2") format("woff2"); }
-        @font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("/assets/fonts/instrument-serif-italic-card.woff2") format("woff2"); }
-        .cover-brand { position: relative; overflow: hidden; container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4cqmin; padding: 5cqmin; background: radial-gradient(circle at 50% 30%, #3e7676 0, #2e6464 20cqmin, #245558 48cqmin, #235357 100%); color: #fff; text-align: center; }
-        .cover-brand::before, .cover-brand::after { content: ""; position: absolute; left: 50%; top: 42%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 1.5px solid rgba(160, 225, 225, 0.13); pointer-events: none; }
-        .cover-brand::before { width: min(100cqw, 108cqh); }
-        .cover-brand::after { width: min(160cqw, 180cqh); }
-        .cover-brand > * { position: relative; }
-        .cb-mark { width: min(32cqmin, 30cqw); height: auto; margin-bottom: 2cqmin; filter: drop-shadow(0 0 3cqmin rgba(170, 240, 235, 0.42)); }
-        .cb-line { font-family: "Poppins Card", var(--font-head); font-weight: 700; font-size: min(12.5cqmin, 10.5cqw); line-height: 1.02; letter-spacing: -0.02em; }
-        .cb-line em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.16em; letter-spacing: -0.01em; color: #f5bed1; }
-        .cb-sub { font-family: var(--font-body); font-weight: 400; font-size: max(9px, min(5cqmin, 4cqw)); line-height: 1.38; color: rgba(214, 248, 249, 0.92); }
-        .post-card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
-        .post-badge { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-teal); background: #e6f4f1; padding: 5px 10px; border-radius: 999px; margin-bottom: 12px; }
-        .post-card h2 { font-family: var(--font-head); font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--text-strong); margin: 0 0 10px; }
-        .post-card p { margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: var(--text-body); }
-        .post-meta { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; color: #6b737c; }
-        .post-read { margin-left: auto; font-weight: 600; color: var(--brand-teal); }
-        .post-card--feature { grid-column: span 2; }
-        .post-card--feature a { flex-direction: row; }
-        .post-card--feature .post-card-img { width: 46%; aspect-ratio: auto; min-height: 100%; }
-        .post-card--feature .post-card-body { padding: 30px 32px; justify-content: center; }
-        .post-card--feature h2 { font-size: clamp(22px, 2.2vw, 28px); }
-        .blog-empty { padding: 40px 0; text-align: center; color: var(--text-body); }
-        .blog-guides { padding: var(--sp-12) 0 0; }
-        .blog-guides-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: var(--sp-6); }
-        .blog-guides-head h2 { font-family: var(--font-head); font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; color: var(--text-strong); margin: 0; }
-        .blog-guides-head a { color: var(--brand-teal); font-weight: 600; white-space: nowrap; }
-
-        .post-hero { padding: var(--sp-12) 0 var(--sp-8); background: linear-gradient(180deg, #fcfefd 0%, var(--brand-mint) 100%); }
-        .post-hero .container { max-width: 900px; }
-        .crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: #5f6b78; margin-bottom: var(--sp-5); }
-        .crumbs a { color: var(--brand-teal); font-weight: 600; display: inline-block; padding: 4px 0; }
-        .crumbs span[aria-hidden] { color: #a3abb4; }
-        .post-hero h1 { font-family: var(--font-head); font-size: clamp(32px, 4.2vw, 50px); line-height: 1.12; letter-spacing: -0.02em; color: var(--text-strong); margin: 0; }
-        .post-info { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: var(--sp-5); font-size: 14px; color: #5f6b78; }
-        .post-cover-wrap { max-width: 900px; margin: 0 auto; padding: 0 var(--gutter, 24px); }
-        .post-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 24px; margin-top: calc(-1 * var(--sp-2)); box-shadow: 0 18px 40px rgba(13, 35, 64, 0.1); }
-        .post-cover.cover-brand { display: flex; }
-        .post-body { max-width: 720px; margin: 0 auto; padding: var(--sp-10) var(--gutter, 24px) var(--sp-4); font-size: 18px; line-height: 1.75; color: var(--text-body); box-sizing: content-box; }
-        .post-body h2 { font-family: var(--font-head); font-size: clamp(24px, 2.6vw, 30px); line-height: 1.25; font-weight: 600; color: var(--text-strong); margin: 44px 0 14px; letter-spacing: -0.01em; }
-        .post-body h3 { font-family: var(--font-head); font-size: 20px; line-height: 1.35; font-weight: 600; color: var(--text-strong); margin: 30px 0 8px; }
-        .post-body p { margin: 0 0 18px; }
-        .post-body ul { margin: 0 0 24px; padding-left: 22px; }
-        .post-body li { margin-bottom: 10px; padding-left: 4px; }
-        .post-body li::marker { color: var(--brand-teal); }
-        .post-cta { max-width: 720px; margin: var(--sp-10) auto 0; padding: 0 var(--gutter, 24px); box-sizing: content-box; }
-        .post-cta-box { background: linear-gradient(160deg, var(--brand-navy, #0d2340) 0%, var(--navy-900, #0a1b33) 60%, #0d4f49 100%); color: #fff; border-radius: 24px; padding: 32px; }
-        .post-cta-box h2 { font-family: var(--font-head); font-size: 26px; line-height: 1.25; font-weight: 600; color: #fff; margin: 0 0 10px; }
-        .post-cta-box p { margin: 0 0 22px; color: rgba(255, 255, 255, 0.8); font-size: 16px; line-height: 1.6; }
-        .post-cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-        .post-cta-row .ctas { display: contents; }
-        .post-cta-box .btn-store { background: var(--white); color: var(--navy-900); }
-        .post-cta-box .btn-store-text strong { color: var(--navy-900); }
-        .post-cta-try { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #fff; color: var(--text-strong); font-weight: 600; font-size: 15px; }
-        .post-cta-try svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-        .post-more { margin-top: var(--sp-16); padding: var(--sp-16) 0 var(--sp-20); background: var(--brand-mint); }
-        .post-more-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: var(--sp-8); }
-        .post-more-head h2 { font-family: var(--font-head); font-size: clamp(26px, 3vw, 34px); font-weight: 600; color: var(--text-strong); margin: 0; }
-        .post-more-head a { color: var(--brand-teal); font-weight: 600; white-space: nowrap; }
-        @media (max-width: 1000px) {
-            .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-        @media (max-width: 640px) {
-            .blog-hero { padding: var(--sp-10) 0 var(--sp-8); }
-            .blog-filter { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--gutter, 24px)) var(--sp-4); padding: 0 var(--gutter, 24px) 4px; scrollbar-width: none; }
-            .blog-filter::-webkit-scrollbar { display: none; }
-            .blog-filter button { flex: none; }
-            .blog-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-            .post-card--feature { grid-column: auto; }
-            .post-card--feature a { flex-direction: column; }
-            .post-card--feature .post-card-img { width: 100%; aspect-ratio: 16 / 10; min-height: 0; }
-            .post-card--feature .post-card-body { padding: 20px 22px 22px; }
-            .post-hero { padding: var(--sp-8) 0 var(--sp-6); }
-            .post-cover { aspect-ratio: 4 / 3; border-radius: 18px; }
-            .post-body { font-size: 17px; padding-top: var(--sp-8); }
-            .post-cta-box { padding: 26px 22px; }
-            .post-more { margin-top: var(--sp-12); padding: var(--sp-12) 0 var(--sp-16); }
-        }
-        .post-body a { color: var(--brand-teal); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(13, 117, 104, 0.35); text-underline-offset: 3px; }
-        .post-body a:hover { text-decoration-color: var(--brand-teal); }
-        .post-body strong { color: var(--text-strong); font-weight: 600; }
-        .guide-table { margin: 8px 0 26px; overflow-x: auto; border: 1px solid #dcebe8; border-radius: 16px; -webkit-overflow-scrolling: touch; }
-        .guide-table table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
-        .guide-table th, .guide-table td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid #e6efed; }
-        .guide-table thead th { background: var(--brand-mint); font-family: var(--font-head); font-weight: 600; color: var(--text-strong); font-size: 14px; }
-        .guide-table tbody th { font-weight: 600; color: var(--text-strong); background: #fbfdfc; white-space: nowrap; }
-        .guide-table tbody tr:last-child th, .guide-table tbody tr:last-child td { border-bottom: 0; }
-        .guide-faq { display: grid; gap: 12px; margin: 6px 0 26px; }
-        .guide-q { background: var(--brand-mint); border: 1px solid #cfe6e1; border-radius: 16px; padding: 16px 18px; }
-        .guide-q h3 { margin: 0 0 6px; font-size: 17px; }
-        .guide-q p { margin: 0; font-size: 16px; line-height: 1.6; }
-        .guide-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
-        .guide-ctas .btn-outline { background: #fff; color: var(--navy-900); border-color: #fff; }
-        .guide-hub { padding: var(--sp-12) 0 var(--sp-20); }
-        .guide-hub .blog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .guide-cover { aspect-ratio: 1200 / 630; }
-        .guide-fig { margin: 10px 0 28px; }
-        .guide-fig img { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--brand-mint); }
-        .guide-hub-more { margin: var(--sp-10) 0 0; font-size: 16px; color: var(--text-body); }
-        .guide-hub-more a { color: var(--brand-teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-        @media (max-width: 1000px) { .guide-hub .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (max-width: 640px) { .guide-hub .blog-grid { grid-template-columns: minmax(0, 1fr); } .guide-q { padding: 14px 16px; } .guide-cover { aspect-ratio: 4 / 3; } }
-    </style>
+    <link rel="stylesheet" href="/assets/v2/guides.css?v=20261207">
     <style>@media (max-width: 640px) and (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 </head>
 <body>
@@ -411,7 +289,7 @@
                         <div class="post-card-body">
                             <span class="post-badge">Guide</span>
                             <h2>Builder Gel vs Gel-X vs Acrylic: Which Set Suits You?</h2>
-                            <p>What each set is, how they compare on strength, wear and removal, and how to choose.</p>
+                            <p>Three popular sets that can look alike in photos but wear very differently. This guide compares strength, wear and removal, so you can pick the one that fits your nails and your routine.</p>
                             <div class="post-meta"><span>5 min read</span><span class="post-read" aria-hidden="true">Read the guide &rarr;</span></div>
                         </div>
                     </a>
@@ -422,7 +300,7 @@
                         <div class="post-card-body">
                             <span class="post-badge">Guide</span>
                             <h2>Russian Manicure Near Me: How to Find a Safe Tech in Charlotte</h2>
-                            <p>What the e-file technique involves, the safety questions to ask and how to pick a tech you trust.</p>
+                            <p>A detailed cuticle technique done with an electric file. It needs a skilled tech, so this guide covers what happens at the appointment, the safety questions to ask and how to pick a tech you trust.</p>
                             <div class="post-meta"><span>4 min read</span><span class="post-read" aria-hidden="true">Read the guide &rarr;</span></div>
                         </div>
                     </a>
