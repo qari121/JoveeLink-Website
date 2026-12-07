@@ -81,6 +81,8 @@
         [].forEach.call(root.querySelectorAll(DEMO), function (d) {
             [].forEach.call(d.querySelectorAll(CONTROLS), function (el) { el.classList.add('demo-tap'); });
             PICK.forEach(function (p) { [].forEach.call(d.querySelectorAll(p[0]), function (el) { el.classList.add('demo-tap'); }); });
+            // "See all" pills read as links
+            [].forEach.call(d.querySelectorAll('.app-pill'), function (el) { if (/^see all$/i.test((el.textContent || '').trim())) el.classList.add('demo-tap'); });
         });
     }
     mark(document);
@@ -115,6 +117,6 @@
             }
         }
         // 3. anything else drawn as a button
-        if (t.closest(CONTROLS)) note();
+        if (t.closest(CONTROLS) || t.closest('.demo-tap')) note();
     });
 })();
