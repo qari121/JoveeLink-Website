@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Minifies the shared JS and CSS for joveelink.com (Semrush Site Audit: 34 "unminified JavaScript and CSS" warnings).
+# Needs Node.js. Run from the repo root.
+#
+# ONE-TIME SETUP: keep the readable files in assets/v2/src/ and ship the minified ones at the same paths as today,
+# so no HTML page has to change its <script>/<link> paths:
+#   mkdir -p assets/v2/src
+#   git mv assets/v2/site.css assets/v2/site.js assets/v2/nav.js assets/v2/track.js assets/v2/app-prompt.js assets/v2/demo.js assets/v2/src/
+#
+# EVERY TIME one of those files changes: edit the copy in assets/v2/src/, run this script, then bump the ?v= value
+# on the <script>/<link> tags so browsers fetch the new file.
+#
+# Tested 6 Dec 2026 on branch clients-pros-blog-dec06: menus, app prompt, try-on, GA4/Ads events and the demo buttons behave the same before and after.
+set -euo pipefail
+
+SRC=assets/v2/src
+OUT=assets/v2
+
+for f in site.js nav.js track.js app-prompt.js demo.js; do
+  npx --yes esbuild@0.24.0 "$SRC/$f" --minify --outfile="$OUT/$f" --log-level=warning
+done
+npx --yes esbuild@0.24.0 "$SRC/site.css" --minify --outfile="$OUT/site.css" --log-level=warning
+
+echo "Minified:"
+for f in site.css site.js nav.js track.js app-prompt.js demo.js; do
+  printf "  %-14s %7s -> %7s bytes\n" "$f" "$(wc -c < "$SRC/$f")" "$(wc -c < "$OUT/$f")"
+done

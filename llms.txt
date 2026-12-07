@@ -1,0 +1,37 @@
+# Jovée Link
+
+> Jovée Link is Charlotte's nail community. Clients, nail artists and salon owners in Charlotte, North Carolina share nail ideas, find each other, book nail appointments and try designs on their own hand with AR. The app is free on iPhone and Android.
+
+- Based in Charlotte, NC, and built for Charlotte first.
+- For clients: a map of Charlotte salons and nail artists, artist portfolios with photos of their work, prices, specialties and reviews, messaging with your artist (including reference photos), booking an artist's open times or letting the salon pick an artist, and AR nail try-on.
+- For nail artists: a portfolio, services, a schedule and a community of clients and peers.
+- For salons: tools from walk-in check-in to bookings, team management, checkout, end-of-day sales, artist pay statements, customer campaigns by text and email, inventory and a dashboard.
+- App languages: English, Vietnamese and Spanish.
+- Jovée Link is a nail community. It is not connected to any dating app called Jovee.
+
+## Pages
+
+- [Home](https://www.joveelink.com/): what Jovée Link is and who it is for
+- [For clients](https://www.joveelink.com/for-clients): finding and booking a nail artist in Charlotte
+- [For nail artists](https://www.joveelink.com/for-artists): portfolios, bookings and community for nail professionals
+- [For salons](https://www.joveelink.com/for-salons): the salon tools, from check-in to pay statements
+- [AR nail try-on](https://www.joveelink.com/try-on): try nail designs on your own hand in the browser
+- [Blog](https://www.joveelink.com/blog): nail ideas, trends and technique guides from the Jovée community in Charlotte
+- [Support](https://www.joveelink.com/support): help and contact
+
+## Guides
+
+- [Builder Gel vs Gel-X vs Acrylic](https://www.joveelink.com/guides/builder-gel-vs-gel-x-vs-acrylic): what each set is and how to choose
+- [Japanese Manicure in Charlotte](https://www.joveelink.com/guides/japanese-manicure-charlotte): the polish-free buffing treatment and who offers it
+- [Russian Manicure Near Me](https://www.joveelink.com/guides/russian-manicure-near-me-charlotte): how to find a safe e-file tech in Charlotte
+
+## Get the app
+
+- [App Store (iPhone)](https://apps.apple.com/us/app/jovee-link/id6755535426)
+- [Google Play (Android)](https://play.google.com/store/apps/details?id=com.joveelink.app)
+
+## Optional
+
+- [Jovée AR](https://www.joveear.ai/): sister site with the AR try-on and a nail ideas blog
+- [Jovée AR blog](https://www.joveear.ai/blog): nail ideas, trends and technique guides for Charlotte
+- Contact: support@joveear.ai

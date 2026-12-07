@@ -30,18 +30,19 @@
     <meta name="theme-color" content="#0d7568">
     <link rel="preload" href="/assets/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/v2/site.css?v=20261122">
+    <link rel="stylesheet" href="/assets/v2/site.css?v=20261206">
     <style>
         /* ---------- Blog ---------- */
         .blog-hero { padding: var(--sp-16) 0 var(--sp-10); background: linear-gradient(180deg, #fcfefd 0%, var(--brand-mint) 100%); }
         .blog-hero .h1 { font-size: clamp(36px, 4.6vw, 56px); margin: var(--sp-3) 0 var(--sp-4); }
         .blog-hero .lede { max-width: 60ch; margin: 0; }
-        .blog-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--sp-8); }
+        .blog-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 var(--sp-5); }
         .blog-filter button { font: 500 14px/1 var(--font-body); padding: 11px 16px; min-height: 40px; border-radius: 999px; border: 1px solid #cfe6e1; background: #fff; color: var(--text-strong); cursor: pointer; transition: background 0.2s var(--ease), color 0.2s var(--ease); }
         .blog-filter button:hover { border-color: var(--brand-teal); }
         .blog-filter button[aria-pressed="true"] { background: var(--brand-navy, #0d2340); border-color: var(--brand-navy, #0d2340); color: #fff; }
         .blog-filter button:focus-visible, .post-card a:focus-visible, .crumbs a:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 2px; }
         .blog-list { padding: var(--sp-12) 0 var(--sp-20); }
+        .blog-list .blog-guides-head { margin-bottom: var(--sp-4); }
         .blog-count { margin: 0 0 var(--sp-6); font-size: 14px; color: var(--text-body); }
         .blog-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
         .post-card[hidden] { display: none; }
@@ -62,6 +63,11 @@
         .post-card--feature .post-card-body { padding: 30px 32px; justify-content: center; }
         .post-card--feature h2 { font-size: clamp(22px, 2.2vw, 28px); }
         .blog-empty { padding: 40px 0; text-align: center; color: var(--text-body); }
+        .blog-guides { padding: var(--sp-12) 0 0; }
+        .blog-guides-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: var(--sp-6); }
+        .blog-guides-head h2 { font-family: var(--font-head); font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; color: var(--text-strong); margin: 0; }
+        .blog-guides-head a { color: var(--brand-teal); font-weight: 600; white-space: nowrap; }
+        .guide-card-top { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; background: radial-gradient(120% 140% at 0% 0%, #1b8b7d 0%, #0d5f57 40%, #0d2340 100%); color: #fff; font-family: var(--font-head); font-size: 22px; font-weight: 600; text-align: center; padding: 20px; line-height: 1.25; }
 
         .post-hero { padding: var(--sp-12) 0 var(--sp-8); background: linear-gradient(180deg, #fcfefd 0%, var(--brand-mint) 100%); }
         .post-hero .container { max-width: 900px; }
@@ -102,7 +108,7 @@
         }
         @media (max-width: 640px) {
             .blog-hero { padding: var(--sp-10) 0 var(--sp-8); }
-            .blog-filter { flex-wrap: nowrap; overflow-x: auto; margin: var(--sp-6) calc(-1 * var(--gutter, 24px)) 0; padding: 0 var(--gutter, 24px) 4px; scrollbar-width: none; }
+            .blog-filter { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--gutter, 24px)) var(--sp-4); padding: 0 var(--gutter, 24px) 4px; scrollbar-width: none; }
             .blog-filter::-webkit-scrollbar { display: none; }
             .blog-filter button { flex: none; }
             .blog-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -359,7 +365,8 @@
                         <li><a href="/#community">Discussions</a></li>
                         <li><a href="/#community">Nail inspiration</a></li>
                         <li><a href="/try-on">AR nail try-on</a></li>
-                        <li><a href="/blog">Nail ideas &amp; guides</a></li>
+                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/guides">Nail guides</a></li>
                         <li><a href="/for-clients">Find a nail artist in Charlotte</a></li>
                     </ul>
                 </div>
@@ -405,8 +412,8 @@
         </div>
     </footer>
 
-    <script src="/assets/v2/site.js?v=20261122"></script>
-    <script src="/assets/v2/nav.js?v=20261122" defer></script>
+    <script src="/assets/v2/site.js?v=20261206"></script>
+    <script src="/assets/v2/nav.js?v=20261206" defer></script>
 
     <!-- TikTok Pixel -->
     <script>
@@ -422,6 +429,6 @@
       }
     }(window, document, 'ttq');
     </script>
-  <script src="/assets/v2/track.js?v=20261127" defer></script>
+  <script src="/assets/v2/track.js?v=20261206" defer></script>
 </body>
 </html>
