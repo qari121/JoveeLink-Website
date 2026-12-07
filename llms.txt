@@ -32,6 +32,5 @@
 
 ## Optional
 
-- [Jovée AR](https://www.joveear.ai/): sister site with the AR try-on and a nail ideas blog
-- [Jovée AR blog](https://www.joveear.ai/blog): nail ideas, trends and technique guides for Charlotte
+- [Jovée AR](https://www.joveear.ai/): sister site with the AR try-on
 - Contact: support@joveear.ai
