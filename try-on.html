@@ -15,13 +15,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Virtual nail try-on | Jovée Link</title>
     <meta name="description" content="Try nail colors and shapes on your own hands before you book. Works in your browser, no app or account needed.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.joveelink.com/try-on">
+    <meta property="og:title" content="Virtual nail try-on | Jovée Link">
+    <meta property="og:description" content="Try nail colors and shapes on your own hands before you book. Works in your browser, no app or account needed.">
+    <meta property="og:image" content="https://www.joveelink.com/assets/og-home.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A nail artist and her client at the manicure table in a bright Charlotte salon">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Virtual nail try-on | Jovée Link">
+    <meta name="twitter:description" content="Try nail colors and shapes on your own hands before you book. Works in your browser, no app or account needed.">
+    <meta name="twitter:image" content="https://www.joveelink.com/assets/og-home.jpg">
     <link rel="canonical" href="https://www.joveelink.com/try-on">
     <link rel="icon" type="image/png" href="assets/logo-icon.png">
     <link rel="preconnect" href="https://www.joveear.ai">
     <link rel="preload" href="/assets/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/v2/site.css?v=20261122">
+    <link rel="stylesheet" href="assets/v2/site.css?v=20261207">
     <style>
+        /* Tips + FAQ under How it works (developer brief, Dec 2026, job 6) */
+        .tryon-tips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-8); max-width: 980px; }
+        .tryon-tips li { position: relative; padding-left: 22px; color: var(--text-body); line-height: 1.6; }
+        .tryon-tips li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--brand-teal); }
+        .tryon-faq { max-width: 820px; }
+        @media (max-width: 760px) { .tryon-tips { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } }
         /* Page-specific */
         .tryon-hero {
             background: linear-gradient(160deg, var(--brand-navy) 0%, #11304f 55%, var(--teal-950) 100%);
@@ -164,9 +182,10 @@
             <nav class="nav-links" aria-label="Primary">
                 <a href="/#community">Community</a>
                 <a href="/for-clients">For clients</a>
-                <a href="/for-artists">For professionals</a>
+                <a href="/for-artists">For artists</a>
                 <a href="/for-salons">For salons</a>
                 <a href="/try-on" aria-current="page" data-tt-track="nav_ar_tryon">AR Try On</a>
+                <a href="/blog" data-tt-track="nav_blog">Blog</a>
             </nav>
             <div class="nav-cta">
                 <a href="/#belong" class="btn btn-primary btn-sm" data-tt-track="nav_join">
@@ -184,9 +203,10 @@
     <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
         <a href="/#community"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="mm-txt"><strong>Community</strong><small>Discussions, inspiration and your people</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
         <a href="/for-clients"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><span class="mm-txt"><strong>For clients</strong><small>Find a nail artist and book</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-        <a href="/for-artists"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg></span><span class="mm-txt"><strong>For professionals</strong><small>Your portfolio, clients and bookings</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="/for-artists"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg></span><span class="mm-txt"><strong>For artists</strong><small>Your portfolio, clients and bookings</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
         <a href="/for-salons"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg></span><span class="mm-txt"><strong>For salons</strong><small>Run your salon in one free app</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
         <a href="/try-on" aria-current="page" data-tt-track="nav_ar_tryon"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span><span class="mm-txt"><strong>AR Try On</strong><small>See a look on your own hands</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="/blog" data-tt-track="nav_blog"><span class="mm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><span class="mm-txt"><strong>Blog</strong><small>Nail ideas, trends and guides</small></span><svg class="mm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
         <div class="mm-foot">
             <p>Join the community. Free on iPhone and Android.</p>
             <div class="mm-stores">
@@ -264,6 +284,64 @@
         </div>
     </section>
 
+    <!-- TIPS (developer brief, Dec 2026, job 6) -->
+    <section class="tryon-more">
+        <div class="container">
+            <div class="section-head">
+                <h2 class="h2">Tips for a better try-on</h2>
+            </div>
+            <ul class="tryon-tips">
+                <li>Use good, even light. Daylight from a window works best.</li>
+                <li>Hold your hand flat with your fingers slightly apart and your nails facing the camera.</li>
+                <li>Keep your whole hand in the frame and move it slowly.</li>
+                <li>A plain background behind your hand helps the camera find your nails.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- FAQ (developer brief, Dec 2026, job 6) -->
+    <section class="tryon-more">
+        <div class="container">
+            <div class="section-head">
+                <h2 class="h2">Questions about virtual nail try-on</h2>
+            </div>
+            <div class="tryon-faq">
+                <div class="faq-list">
+                    <details class="faq-item" open>
+                        <summary>Do I need the app or an account?
+                            <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                        </summary>
+                        <p>No. The try-on runs in your browser. You only need the Jov&eacute;e Link app when you want to book a nail artist.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Is my camera video saved or uploaded?
+                            <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                        </summary>
+                        <p>No. The video is processed on your phone and never sent anywhere.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What can I try on?
+                            <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                        </summary>
+                        <p>Polish colors and 3D nail shapes. You can also pick up a color from anything your camera sees, like your outfit or a lipstick.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Will my nails look exactly like this?
+                            <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                        </summary>
+                        <p>The try-on gives you a close idea of the color and shape on your own hands. Lighting, your natural nails and the products your artist uses all make a difference, so take a screenshot and show it to your artist.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How do I book the look I like?
+                            <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                        </summary>
+                        <p>Open the Jov&eacute;e Link app, find a nail artist near you who does that kind of work and book a time. You can pay before or after your appointment.</p>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- PHONE / APP BAND -->
     <section class="phone-band">
         <div class="container">
@@ -273,7 +351,7 @@
                 </div>
                 <div>
                     <h2 class="h2"><span class="on-wide">Open it on your phone</span><span class="on-phone">Get the app</span></h2>
-                    <p><span class="on-wide">Scan the code to open this page on your phone, where the camera is. </span>The app is where you find a nail artist near you, message them, book a time and pay after your appointment.</p>
+                    <p><span class="on-wide">Scan the code to open this page on your phone, where the camera is. </span>The app is where you find a nail artist near you, message them, book a time and pay before or after your appointment, whichever suits you.</p>
                     <div class="ctas">
                         <a href="https://apps.apple.com/us/app/jovee-link/id6755535426" target="_blank" rel="noopener noreferrer" class="btn-store" data-tt-track="tryon_appstore" aria-label="Download on the App Store">
                             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
@@ -303,12 +381,13 @@
                         <li><a href="/#community">Discussions</a></li>
                         <li><a href="/#community">Nail inspiration</a></li>
                         <li><a href="/try-on">AR nail try-on</a></li>
-                        <li><a href="https://www.joveear.ai/blog" target="_blank" rel="noopener noreferrer">Nail ideas &amp; guides</a></li>
+                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/guides">Nail guides</a></li>
                         <li><a href="/for-clients">Find a nail artist in Charlotte</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h3 class="footer-h">For professionals</h3>
+                    <h3 class="footer-h">For artists</h3>
                     <ul>
                         <li><a href="/for-artists">Your profile &amp; portfolio</a></li>
                         <li><a href="/for-artists">Appointments</a></li>
@@ -349,8 +428,8 @@
         </div>
     </footer>
 
-    <script src="assets/v2/nav.js?v=20261122" defer></script>
+    <script src="assets/v2/nav.js?v=20261207" defer></script>
     <script src="assets/v2/app-prompt.js" defer></script>
-  <script src="/assets/v2/track.js?v=20261127" defer></script>
+  <script src="/assets/v2/track.js?v=20261207" defer></script>
 </body>
 </html>
